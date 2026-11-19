@@ -1,0 +1,5 @@
+{"round": 1, "vpn": "9901", "vlan": 3091, "add": "ok", "band_status": 1, "band_elapsed": 40.7, "actual_rate": 300, "desc": null}
+{"round": 2, "vpn": "9902", "vlan": 3092, "add": "ok", "band_status": "TIMEOUT(150s)", "band_elapsed": 152.0, "actual_rate": 300, "desc": null}
+{"round": 3, "vpn": "9903", "vlan": 3093, "add": "ok", "band_status": "TIMEOUT(150s)", "band_elapsed": 151.8, "actual_rate": 300, "desc": null}
+{"round": 4, "vpn": "9904", "vlan": 3094, "add": "ok", "band_status": "TIMEOUT(150s)", "band_elapsed": 151.9, "actual_rate": 300, "desc": null}
+{"round": 5, "vpn": "9905", "vlan": 3095, "add": "ok", "band_status": "TIMEOUT(150s)", "band_elapsed": 151.8, "actual_rate": 300, "desc": null}

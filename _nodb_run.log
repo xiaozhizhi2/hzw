@@ -1,0 +1,7 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.4, pytest-8.4.1, pluggy-1.6.0
+rootdir: D:\cbc\enet-v2-internal-supporting-tools\automate_test
+configfile: pytest.ini
+plugins: base-url-2.1.0, html-4.1.1, json-report-1.5.0, metadata-3.1.1, playwright-0.7.0, rerunfailures-15.1, timeout-2.4.0
+collected 1 item
+

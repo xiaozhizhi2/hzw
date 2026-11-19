@@ -1,0 +1,989 @@
+{
+ "describeNode": {
+  "createdTime": "2026-11-09T03:28:51Z",
+  "updatedTime": "2026-11-10T06:54:51Z",
+  "id": "c895db98-90bd-4610-90ce-16aa558be192",
+  "name": "cu-sharedCPE",
+  "osType": "eNetOS",
+  "syncState": "Synchronized",
+  "onlineState": "Up",
+  "bindState": "Managed",
+  "serviceState": "Normal",
+  "alertState": 200,
+  "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+  "description": null,
+  "location": {
+   "address": null,
+   "longitude": null,
+   "latitude": null,
+   "country": "China",
+   "provinceState": "Shanghai",
+   "city": "Shanghai"
+  },
+  "circuitId": null,
+  "tags": [
+   {
+    "id": "b2f4c0e3-10a0-43b1-bd91-9c866cb1b311",
+    "nodeId": "c895db98-90bd-4610-90ce-16aa558be192",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "key": "sxt_nni_ip",
+    "value": "172.168.213.11",
+    "description": "商信通测试ip"
+   }
+  ],
+  "createdBy": "sun_global@cbctech.com",
+  "updatedBy": "CBC Connect Core",
+  "additionalInfo": {
+   "organizationName": "CU Fabric"
+  },
+  "pop": null,
+  "site": {
+   "id": "c484d354-9f83-11f1-a8c6-0242ac210003",
+   "name": "Shanghai",
+   "description": null
+  },
+  "interfaceStandard": {
+   "wwan0": false,
+   "wwan1": false,
+   "wlm0": false,
+   "usb0": false,
+   "ethernetCount": 1
+  },
+  "eNetLiteInterfaceStandard": null,
+  "interfaces": [
+   {
+    "createdBy": null,
+    "updatedBy": null,
+    "additionalInfo": {
+     "nodeName": "cu-sharedCPE",
+     "organizationName": "CU Fabric"
+    },
+    "createdTime": null,
+    "updatedTime": null,
+    "nodeId": "c895db98-90bd-4610-90ce-16aa558be192",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "id": "ee3af785-db57-4dbe-a6c0-92b6cdb9816f",
+    "name": "eth0",
+    "tunnelInfo": null,
+    "vrrpGroup": null,
+    "vMac": null,
+    "bizType": "InterfaceEthernet",
+    "wlType": "WAN",
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": null,
+      "servingPublicAddress": null,
+      "ipv4": "172.17.12.24/24",
+      "ipv4External": null,
+      "ipv6": null,
+      "ipv6External": null
+     }
+    ],
+    "vrf": {
+     "id": null,
+     "name": null
+    },
+    "rate": {
+     "in": 0,
+     "out": 0,
+     "direction": null
+    },
+    "mtu": null,
+    "description": null,
+    "isConfigured": true
+   },
+   {
+    "createdBy": null,
+    "updatedBy": null,
+    "additionalInfo": {
+     "nodeName": "cu-sharedCPE",
+     "organizationName": "CU Fabric"
+    },
+    "createdTime": null,
+    "updatedTime": null,
+    "nodeId": "c895db98-90bd-4610-90ce-16aa558be192",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "id": "0cb023a7-b1af-4045-b216-95010d92293e",
+    "name": "lo",
+    "tunnelInfo": null,
+    "vrrpGroup": null,
+    "vMac": null,
+    "bizType": "InterfaceLoopback",
+    "wlType": null,
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": null,
+      "servingPublicAddress": null,
+      "ipv4": "100.127.0.17/32",
+      "ipv4External": null,
+      "ipv6": null,
+      "ipv6External": null
+     }
+    ],
+    "vrf": null,
+    "rate": null,
+    "mtu": null,
+    "description": null,
+    "isConfigured": null
+   }
+  ],
+  "vrf": [],
+  "deviceInfo": {
+   "devId": "90873190-9197-41eb-9f93-203ba624b230",
+   "devSn": "0S5ZXRBMKTXJK",
+   "devModel": "VX",
+   "devAlias": "VX",
+   "nbiUrl": "http://172.17.9.194:3000",
+   "sbiSchema": "2308_enetos.yang",
+   "deviceType": "ecr",
+   "hwCapability": {},
+   "swCapability": {},
+   "cfg": {
+    "hwSku": null,
+    "swSku": null,
+    "bandwidth": null,
+    "expiredTime": null
+   }
+  },
+  "preSharedSecret": "799D5Bv8Op8iTg4syRvOnqj5gkNzGOQOJodI",
+  "isManaged": true,
+  "hasZtnaCtrl": false,
+  "groups": null,
+  "templateId": "c31db060-6482-466d-8ffe-b6f61c816225",
+  "maintenance": null,
+  "configParam": {},
+  "SyncOnNextOnline": null
+ },
+ "listSystemBasic": {
+  "total": 1,
+  "rows": [
+   {
+    "createdBy": "sun_global@cbctech.com",
+    "createdTime": "2026-11-09T03:28:51Z",
+    "updatedBy": "sun_global@cbctech.com",
+    "updatedTime": "2026-11-09T03:28:52Z",
+    "additionalInfo": {
+     "nodeName": "cu-sharedCPE",
+     "organizationName": "CU Fabric"
+    },
+    "id": "fdfc2152-9129-471b-b252-0f6adb50ad9b",
+    "nodeId": "c895db98-90bd-4610-90ce-16aa558be192",
+    "name": "systemBasic",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "hostname": "cu-sharedCPE"
+   }
+  ]
+ },
+ "listInterfaceEthernet": {
+  "total": 1,
+  "rows": [
+   {
+    "createdBy": "sun_global@cbctech.com",
+    "createdTime": "2026-11-09T03:28:51Z",
+    "updatedBy": "sun_global@cbctech.com",
+    "updatedTime": "2026-11-09T06:01:22Z",
+    "additionalInfo": {
+     "nodeName": "cu-sharedCPE",
+     "organizationName": "CU Fabric"
+    },
+    "id": "ee3af785-db57-4dbe-a6c0-92b6cdb9816f",
+    "fullName": "eth0",
+    "nodeId": "c895db98-90bd-4610-90ce-16aa558be192",
+    "bizType": "InterfaceEthernet",
+    "wlType": "WAN",
+    "vlan": null,
+    "description": null,
+    "vrf": {
+     "id": null,
+     "name": "default"
+    },
+    "firewall": null,
+    "tcpMss": null,
+    "rate": {
+     "in": 0,
+     "out": 0,
+     "direction": null
+    },
+    "mtu": null,
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": null,
+      "servingPublicAddress": null,
+      "ipv4": "172.17.12.24/24",
+      "defaultRouteV4": null,
+      "ipv4External": null,
+      "ipv6": null,
+      "defaultRouteV6": null,
+      "ipv6External": null
+     }
+    ],
+    "circuitId": null,
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "name": "eth0",
+    "isConfigured": true
+   }
+  ]
+ },
+ "listConnection": {
+  "total": 0,
+  "rows": []
+ },
+ "listConnectionProtocol": {
+  "total": 0,
+  "rows": []
+ },
+ "listNodeRoutes": {
+  "total": 1,
+  "rows": [
+   {
+    "createdBy": "CBC Connect Core",
+    "createdTime": "2026-11-09T07:34:06Z",
+    "updatedBy": "CBC Connect Core",
+    "updatedTime": "2026-11-10T06:54:07Z",
+    "additionalInfo": {
+     "nodeName": "cu-sharedCPE",
+     "organizationName": "CU Fabric"
+    },
+    "id": "e39584f3-ffa9-4c0d-b96a-f1941c9dc79c",
+    "nodeId": "c895db98-90bd-4610-90ce-16aa558be192",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "vrf": {
+     "id": null,
+     "name": "default"
+    },
+    "type": "static",
+    "routes": []
+   }
+  ]
+ },
+ "listNodeV6Routes": {
+  "total": 0,
+  "rows": []
+ },
+ "listNat": {
+  "total": 0,
+  "rows": []
+ },
+ "listNodeFirewalls": {
+  "total": 2,
+  "rows": [
+   {
+    "createdBy": "sun_global@cbctech.com",
+    "createdTime": "2026-11-09T03:28:52Z",
+    "updatedBy": "sun_global@cbctech.com",
+    "updatedTime": "2026-11-09T03:28:52Z",
+    "additionalInfo": {
+     "nodeName": "cu-sharedCPE",
+     "organizationName": "CU Fabric"
+    },
+    "id": "1edb6b0a-55ec-4a29-bb4a-e5540eea03c0",
+    "nodeId": "c895db98-90bd-4610-90ce-16aa558be192",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "name": "WanFWLocalStateV2",
+    "description": null,
+    "rules": [
+     {
+      "ruleId": 1,
+      "disable": false,
+      "srcAddresses": [
+       "43.254.241.0/24",
+       "203.114.246.0/24",
+       "103.229.217.116/32",
+       "103.229.216.66/32",
+       "103.23.163.80/30",
+       "43.254.248.128/27",
+       "111.118.207.152/30",
+       "111.118.202.164/30",
+       "111.118.205.40/29",
+       "103.229.217.32/27",
+       "110.43.199.200/29",
+       "43.254.240.0/24",
+       "111.118.205.184/30",
+       "103.229.219.224/28",
+       "45.125.76.240/28",
+       "103.30.49.224/28",
+       "103.30.48.208/28",
+       "118.228.153.64/27",
+       "103.114.192.176/29",
+       "172.16.0.0/12",
+       "192.168.0.0/16",
+       "10.0.0.0/8",
+       "100.64.0.0/10"
+      ],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "6188"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "SSH"
+     },
+     {
+      "ruleId": 2,
+      "disable": false,
+      "srcAddresses": [
+       "43.254.241.0/24",
+       "203.114.246.0/24",
+       "103.229.217.116/32",
+       "103.229.216.66/32",
+       "103.23.163.80/30",
+       "43.254.248.128/27",
+       "111.118.207.152/30",
+       "111.118.202.164/30",
+       "111.118.205.40/29",
+       "103.229.217.32/27",
+       "110.43.199.200/29",
+       "43.254.240.0/24",
+       "111.118.205.184/30",
+       "103.229.219.224/28",
+       "45.125.76.240/28",
+       "103.30.49.224/28",
+       "103.30.48.208/28",
+       "118.228.153.64/27",
+       "103.114.192.176/29",
+       "172.16.0.0/12",
+       "192.168.0.0/16",
+       "10.0.0.0/8",
+       "100.64.0.0/10"
+      ],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "8080"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "IPM-GUI"
+     },
+     {
+      "ruleId": 3,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [
+       "123"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "NTP"
+     },
+     {
+      "ruleId": 4,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [
+       "1812"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "radius"
+     },
+     {
+      "ruleId": 5,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [
+       "1813"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "radius"
+     },
+     {
+      "ruleId": 6,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "45110-45112"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "ZTNA"
+     },
+     {
+      "ruleId": 7,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "gre",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "GRE"
+     },
+     {
+      "ruleId": 8,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "l2tp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "l2tp"
+     },
+     {
+      "ruleId": 9,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "1701"
+      ],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "l2tp"
+     },
+     {
+      "ruleId": 10,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "1723"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "pptp"
+     },
+     {
+      "ruleId": 11,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "53"
+      ],
+      "protocol": "tcp_udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "dns"
+     },
+     {
+      "ruleId": 12,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "icmp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "icmp"
+     },
+     {
+      "ruleId": 13,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "179"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "bgp"
+     },
+     {
+      "ruleId": 14,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [
+       "179"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "bgp"
+     },
+     {
+      "ruleId": 15,
+      "disable": false,
+      "srcAddresses": [
+       "43.254.241.0/24",
+       "203.114.246.0/24",
+       "103.229.217.116/32",
+       "103.229.216.66/32",
+       "103.23.163.80/30",
+       "43.254.248.128/27",
+       "111.118.207.152/30",
+       "111.118.202.164/30",
+       "111.118.205.40/29",
+       "103.229.217.32/27",
+       "110.43.199.200/29",
+       "43.254.240.0/24",
+       "111.118.205.184/30",
+       "103.229.219.224/28",
+       "45.125.76.240/28",
+       "103.30.49.224/28",
+       "103.30.48.208/28",
+       "118.228.153.64/27",
+       "103.114.192.176/29",
+       "172.16.0.0/12",
+       "192.168.0.0/16",
+       "10.0.0.0/8",
+       "100.64.0.0/10"
+      ],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "22"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "SSH"
+     },
+     {
+      "ruleId": 16,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "ipsec",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "IPsec"
+     },
+     {
+      "ruleId": 17,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "ah",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "IPsec-AH"
+     },
+     {
+      "ruleId": 18,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "esp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "IPsec-ESP"
+     },
+     {
+      "ruleId": 19,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "500",
+       "4500"
+      ],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "IPsec-AH-UDP500 and 4500"
+     },
+     {
+      "ruleId": 20,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "5201"
+      ],
+      "protocol": "tcp_udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "iperf3 server default listening port 5201"
+     },
+     {
+      "ruleId": 21,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "5001"
+      ],
+      "protocol": "tcp_udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "iperf2  server default listening port 5001"
+     },
+     {
+      "ruleId": 22,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [
+       "8090"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "STMS8090"
+     },
+     {
+      "ruleId": 23,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [
+       "5188"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "STMS5188"
+     },
+     {
+      "ruleId": 24,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [
+       "80"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "curl80"
+     },
+     {
+      "ruleId": 25,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [
+       "443"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "cur443"
+     },
+     {
+      "ruleId": 26,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [
+       "10000-65535"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "openvpn udp"
+     },
+     {
+      "ruleId": 27,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "10000-65535"
+      ],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "openvpn udp"
+     },
+     {
+      "ruleId": 28,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "all",
+      "schedule": null,
+      "action": "accept",
+      "state": [
+       "established"
+      ],
+      "description": null
+     },
+     {
+      "ruleId": 29,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "all",
+      "schedule": null,
+      "action": "drop",
+      "state": [
+       "invalid"
+      ],
+      "description": null
+     },
+     {
+      "ruleId": 30,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "all",
+      "schedule": null,
+      "action": "accept",
+      "state": [
+       "related"
+      ],
+      "description": null
+     },
+     {
+      "ruleId": 31,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "161"
+      ],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "Allow_udp_161"
+     }
+    ],
+    "recommendTypeList": [
+     "WAN"
+    ]
+   },
+   {
+    "createdBy": "sun_global@cbctech.com",
+    "createdTime": "2026-11-09T03:28:52Z",
+    "updatedBy": "sun_global@cbctech.com",
+    "updatedTime": "2026-11-09T03:28:52Z",
+    "additionalInfo": {
+     "nodeName": "cu-sharedCPE",
+     "organizationName": "CU Fabric"
+    },
+    "id": "a315c011-ff57-4217-bf85-637410841b8d",
+    "nodeId": "c895db98-90bd-4610-90ce-16aa558be192",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "name": "SSH_Sec_Policy",
+    "description": null,
+    "rules": [
+     {
+      "ruleId": 1,
+      "disable": false,
+      "srcAddresses": [
+       "43.254.241.0/24",
+       "203.114.246.0/24",
+       "103.229.217.116/32",
+       "103.229.216.66/32",
+       "103.23.163.80/30",
+       "43.254.248.128/27",
+       "111.118.207.152/30",
+       "111.118.202.164/30",
+       "111.118.205.40/29",
+       "103.229.217.32/27",
+       "110.43.199.200/29",
+       "43.254.240.0/24",
+       "111.118.205.184/30",
+       "103.229.219.224/28",
+       "45.125.76.240/28",
+       "103.30.49.224/28",
+       "103.30.48.208/28",
+       "118.228.153.64/27",
+       "103.114.192.176/29",
+       "172.16.0.0/12",
+       "192.168.0.0/16",
+       "10.0.0.0/8",
+       "100.64.0.0/10"
+      ],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "6188"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": null
+     },
+     {
+      "ruleId": 2,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "6188"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "drop",
+      "state": [],
+      "description": null
+     },
+     {
+      "ruleId": 3,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "all",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": null
+     }
+    ],
+    "recommendTypeList": [
+     "Bridge",
+     "LAN"
+    ]
+   }
+  ]
+ },
+ "listNodeInterfaceFirewalls": {
+  "total": 1,
+  "rows": [
+   {
+    "createdBy": "sun_global@cbctech.com",
+    "createdTime": "2026-11-09T03:28:52Z",
+    "updatedBy": "sun_global@cbctech.com",
+    "updatedTime": "2026-11-09T03:28:52Z",
+    "additionalInfo": {
+     "nodeName": "cu-sharedCPE",
+     "organizationName": "CU Fabric"
+    },
+    "id": "89dec543-b186-4557-89ae-5e6dd612a5f9",
+    "nodeId": "c895db98-90bd-4610-90ce-16aa558be192",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "name": "WanFWLocalStateV2-eth0-InterfaceEthernet-local",
+    "firewall": {
+     "id": "1edb6b0a-55ec-4a29-bb4a-e5540eea03c0",
+     "name": "WanFWLocalStateV2"
+    },
+    "interfaceBindings": [
+     {
+      "interfaceObject": {
+       "id": "ee3af785-db57-4dbe-a6c0-92b6cdb9816f",
+       "address": null,
+       "name": "eth0",
+       "bizType": null
+      },
+      "direction": "local"
+     }
+    ]
+   }
+  ]
+ },
+ "listNodeOspf": {
+  "total": 0,
+  "rows": []
+ },
+ "listNodeBgp": {
+  "total": 0,
+  "rows": []
+ },
+ "listNodeTrack": {
+  "total": 0,
+  "rows": []
+ },
+ "listNodeMultiTrack": {
+  "total": 0,
+  "rows": []
+ },
+ "listNodeDpi": {
+  "total": 0,
+  "rows": []
+ },
+ "listVrf": {
+  "total": 0,
+  "rows": []
+ },
+ "listIPSecVPN": {
+  "total": 0,
+  "rows": []
+ },
+ "listNodeTags": {
+  "total": 1,
+  "rows": [
+   {
+    "createdBy": "0783a75f-b233-41b4-b348-1f2c109c042b",
+    "updatedBy": "0783a75f-b233-41b4-b348-1f2c109c042b",
+    "additionalInfo": {},
+    "createdTime": "2026-11-09T06:02:40Z",
+    "updatedTime": "2026-11-09T06:02:40Z",
+    "id": "b2f4c0e3-10a0-43b1-bd91-9c866cb1b311",
+    "nodeId": "c895db98-90bd-4610-90ce-16aa558be192",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "key": "sxt_nni_ip",
+    "value": "172.168.213.11",
+    "description": "商信通测试ip"
+   }
+  ]
+ }
+}

@@ -1,0 +1,947 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.4, pytest-8.4.1, pluggy-1.6.0 -- D:\cbc\enet-v2-internal-supporting-tools\automate_test\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.11.4', 'Platform': 'Windows-10-10.0.26200-SP0', 'Packages': {'pytest': '8.4.1', 'pluggy': '1.6.0'}, 'Plugins': {'base-url': '2.1.0', 'html': '4.1.1', 'json-report': '1.5.0', 'metadata': '3.1.1', 'playwright': '0.7.0', 'rerunfailures': '15.1', 'timeout': '2.4.0'}, 'Base URL': ''}
+rootdir: D:\cbc\enet-v2-internal-supporting-tools\automate_test
+configfile: pytest.ini
+plugins: base-url-2.1.0, html-4.1.1, json-report-1.5.0, metadata-3.1.1, playwright-0.7.0, rerunfailures-15.1, timeout-2.4.0
+collecting ... collected 1 item
+
+tests/api/test_sharedbox.py::TestE2ELifecycle::test_full_lifecycle FAILED [100%][Captured stdout - tests/api/test_sharedbox.py::TestE2ELifecycle::test_full_lifecycle - teardown]
+
+[API 性能报告] 已生成: report\api\ApiPerformanceReport_20261116_172543.html
+
+
+
+================================== FAILURES ===================================
+____________________ TestE2ELifecycle.test_full_lifecycle _____________________
+
+self = <urllib3.connection.HTTPConnection object at 0x000001CF86E3FA10>
+
+    def _new_conn(self) -> socket.socket:
+        """Establish a socket connection and set nodelay settings on it.
+    
+        :return: New socket connection.
+        """
+        try:
+>           sock = connection.create_connection(
+                (self._dns_host, self.port),
+                self.timeout,
+                source_address=self.source_address,
+                socket_options=self.socket_options,
+            )
+
+self       = <urllib3.connection.HTTPConnection object at 0x000001CF86E3FA10>
+
+.venv\Lib\site-packages\urllib3\connection.py:198: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\urllib3\util\connection.py:85: in create_connection
+    raise err
+        address    = ('172.17.9.192', 9205)
+        af         = <AddressFamily.AF_INET: 2>
+        canonname  = ''
+        err        = None
+        family     = <AddressFamily.AF_UNSPEC: 0>
+        host       = '172.17.9.192'
+        port       = 9205
+        proto      = 0
+        res        = (<AddressFamily.AF_INET: 2>, <SocketKind.SOCK_STREAM: 1>, 0, '', ('172.17.9.192', 9205))
+        sa         = ('172.17.9.192', 9205)
+        sock       = <socket.socket [closed] fd=-1, family=2, type=1, proto=0>
+        socket_options = [(6, 1, 1)]
+        socktype   = <SocketKind.SOCK_STREAM: 1>
+        source_address = None
+        timeout    = 20
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+address = ('172.17.9.192', 9205), timeout = 20, source_address = None
+socket_options = [(6, 1, 1)]
+
+    def create_connection(
+        address: tuple[str, int],
+        timeout: _TYPE_TIMEOUT = _DEFAULT_TIMEOUT,
+        source_address: tuple[str, int] | None = None,
+        socket_options: _TYPE_SOCKET_OPTIONS | None = None,
+    ) -> socket.socket:
+        """Connect to *address* and return the socket object.
+    
+        Convenience function.  Connect to *address* (a 2-tuple ``(host,
+        port)``) and return the socket object.  Passing the optional
+        *timeout* parameter will set the timeout on the socket instance
+        before attempting to connect.  If no *timeout* is supplied, the
+        global default timeout setting returned by :func:`socket.getdefaulttimeout`
+        is used.  If *source_address* is set it must be a tuple of (host, port)
+        for the socket to bind as a source address before making the connection.
+        An host of '' or port 0 tells the OS to use the default.
+        """
+    
+        host, port = address
+        if host.startswith("["):
+            host = host.strip("[]")
+        err = None
+    
+        # Using the value from allowed_gai_family() in the context of getaddrinfo lets
+        # us select whether to work with IPv4 DNS records, IPv6 records, or both.
+        # The original create_connection function always returns all records.
+        family = allowed_gai_family()
+    
+        try:
+            host.encode("idna")
+        except UnicodeError:
+            raise LocationParseError(f"'{host}', label empty or too long") from None
+    
+        for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+            af, socktype, proto, canonname, sa = res
+            sock = None
+            try:
+                sock = socket.socket(af, socktype, proto)
+    
+                # If provided, set socket level options before connecting.
+                _set_socket_options(sock, socket_options)
+    
+                if timeout is not _DEFAULT_TIMEOUT:
+                    sock.settimeout(timeout)
+                if source_address:
+                    sock.bind(source_address)
+>               sock.connect(sa)
+E               TimeoutError: timed out
+
+address    = ('172.17.9.192', 9205)
+af         = <AddressFamily.AF_INET: 2>
+canonname  = ''
+err        = None
+family     = <AddressFamily.AF_UNSPEC: 0>
+host       = '172.17.9.192'
+port       = 9205
+proto      = 0
+res        = (<AddressFamily.AF_INET: 2>, <SocketKind.SOCK_STREAM: 1>, 0, '', ('172.17.9.192', 9205))
+sa         = ('172.17.9.192', 9205)
+sock       = <socket.socket [closed] fd=-1, family=2, type=1, proto=0>
+socket_options = [(6, 1, 1)]
+socktype   = <SocketKind.SOCK_STREAM: 1>
+source_address = None
+timeout    = 20
+
+.venv\Lib\site-packages\urllib3\util\connection.py:73: TimeoutError
+
+The above exception was the direct cause of the following exception:
+
+self = <urllib3.connectionpool.HTTPConnectionPool object at 0x000001CF86E3E890>
+method = 'GET'
+url = '/enetxus/mgr/v2/nodes/eccb19cd-9fba-4b2d-a98d-6905ee375a11', body = None
+headers = {'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-aliv...region":"*","accountId":"*","isName":true,"resource":"*"}]', 'OrganizationId': '*', 'Content-Type': 'application/json'}
+retries = Retry(total=0, connect=None, read=False, redirect=None, status=None)
+redirect = False, assert_same_host = False
+timeout = Timeout(connect=20, read=20, total=None), pool_timeout = None
+release_conn = False, chunked = False, body_pos = None, preload_content = False
+decode_content = False, response_kw = {}
+parsed_url = Url(scheme=None, auth=None, host=None, port=None, path='/enetxus/mgr/v2/nodes/eccb19cd-9fba-4b2d-a98d-6905ee375a11', query=None, fragment=None)
+destination_scheme = None, conn = None, release_this_conn = True
+http_tunnel_required = False, err = None, clean_exit = False
+
+    def urlopen(  # type: ignore[override]
+        self,
+        method: str,
+        url: str,
+        body: _TYPE_BODY | None = None,
+        headers: typing.Mapping[str, str] | None = None,
+        retries: Retry | bool | int | None = None,
+        redirect: bool = True,
+        assert_same_host: bool = True,
+        timeout: _TYPE_TIMEOUT = _DEFAULT_TIMEOUT,
+        pool_timeout: int | None = None,
+        release_conn: bool | None = None,
+        chunked: bool = False,
+        body_pos: _TYPE_BODY_POSITION | None = None,
+        preload_content: bool = True,
+        decode_content: bool = True,
+        **response_kw: typing.Any,
+    ) -> BaseHTTPResponse:
+        """
+        Get a connection from the pool and perform an HTTP request. This is the
+        lowest level call for making a request, so you'll need to specify all
+        the raw details.
+    
+        .. note::
+    
+           More commonly, it's appropriate to use a convenience method
+           such as :meth:`request`.
+    
+        .. note::
+    
+           `release_conn` will only behave as expected if
+           `preload_content=False` because we want to make
+           `preload_content=False` the default behaviour someday soon without
+           breaking backwards compatibility.
+    
+        :param method:
+            HTTP request method (such as GET, POST, PUT, etc.)
+    
+        :param url:
+            The URL to perform the request on.
+    
+        :param body:
+            Data to send in the request body, either :class:`str`, :class:`bytes`,
+            an iterable of :class:`str`/:class:`bytes`, or a file-like object.
+    
+        :param headers:
+            Dictionary of custom headers to send, such as User-Agent,
+            If-None-Match, etc. If None, pool headers are used. If provided,
+            these headers completely replace any pool-specific headers.
+    
+        :param retries:
+            Configure the number of retries to allow before raising a
+            :class:`~urllib3.exceptions.MaxRetryError` exception.
+    
+            If ``None`` (default) will retry 3 times, see ``Retry.DEFAULT``. Pass a
+            :class:`~urllib3.util.retry.Retry` object for fine-grained control
+            over different types of retries.
+            Pass an integer number to retry connection errors that many times,
+            but no other types of errors. Pass zero to never retry.
+    
+            If ``False``, then retries are disabled and any exception is raised
+            immediately. Also, instead of raising a MaxRetryError on redirects,
+            the redirect response will be returned.
+    
+        :type retries: :class:`~urllib3.util.retry.Retry`, False, or an int.
+    
+        :param redirect:
+            If True, automatically handle redirects (status codes 301, 302,
+            303, 307, 308). Each redirect counts as a retry. Disabling retries
+            will disable redirect, too.
+    
+        :param assert_same_host:
+            If ``True``, will make sure that the host of the pool requests is
+            consistent else will raise HostChangedError. When ``False``, you can
+            use the pool on an HTTP proxy and request foreign hosts.
+    
+        :param timeout:
+            If specified, overrides the default timeout for this one
+            request. It may be a float (in seconds) or an instance of
+            :class:`urllib3.util.Timeout`.
+    
+        :param pool_timeout:
+            If set and the pool is set to block=True, then this method will
+            block for ``pool_timeout`` seconds and raise EmptyPoolError if no
+            connection is available within the time period.
+    
+        :param bool preload_content:
+            If True, the response's body will be preloaded into memory.
+    
+        :param bool decode_content:
+            If True, will attempt to decode the body based on the
+            'content-encoding' header.
+    
+        :param release_conn:
+            If False, then the urlopen call will not release the connection
+            back into the pool once a response is received (but will release if
+            you read the entire contents of the response such as when
+            `preload_content=True`). This is useful if you're not preloading
+            the response's content immediately. You will need to call
+            ``r.release_conn()`` on the response ``r`` to return the connection
+            back into the pool. If None, it takes the value of ``preload_content``
+            which defaults to ``True``.
+    
+        :param bool chunked:
+            If True, urllib3 will send the body using chunked transfer
+            encoding. Otherwise, urllib3 will send the body using the standard
+            content-length form. Defaults to False.
+    
+        :param int body_pos:
+            Position to seek to in file-like body in the event of a retry or
+            redirect. Typically this won't need to be set because urllib3 will
+            auto-populate the value when needed.
+        """
+        parsed_url = parse_url(url)
+        destination_scheme = parsed_url.scheme
+    
+        if headers is None:
+            headers = self.headers
+    
+        if not isinstance(retries, Retry):
+            retries = Retry.from_int(retries, redirect=redirect, default=self.retries)
+    
+        if release_conn is None:
+            release_conn = preload_content
+    
+        # Check host
+        if assert_same_host and not self.is_same_host(url):
+            raise HostChangedError(self, url, retries)
+    
+        # Ensure that the URL we're connecting to is properly encoded
+        if url.startswith("/"):
+            url = to_str(_encode_target(url))
+        else:
+            url = to_str(parsed_url.url)
+    
+        conn = None
+    
+        # Track whether `conn` needs to be released before
+        # returning/raising/recursing. Update this variable if necessary, and
+        # leave `release_conn` constant throughout the function. That way, if
+        # the function recurses, the original value of `release_conn` will be
+        # passed down into the recursive call, and its value will be respected.
+        #
+        # See issue #651 [1] for details.
+        #
+        # [1] <https://github.com/urllib3/urllib3/issues/651>
+        release_this_conn = release_conn
+    
+        http_tunnel_required = connection_requires_http_tunnel(
+            self.proxy, self.proxy_config, destination_scheme
+        )
+    
+        # Merge the proxy headers. Only done when not using HTTP CONNECT. We
+        # have to copy the headers dict so we can safely change it without those
+        # changes being reflected in anyone else's copy.
+        if not http_tunnel_required:
+            headers = headers.copy()  # type: ignore[attr-defined]
+            headers.update(self.proxy_headers)  # type: ignore[union-attr]
+    
+        # Must keep the exception bound to a separate variable or else Python 3
+        # complains about UnboundLocalError.
+        err = None
+    
+        # Keep track of whether we cleanly exited the except block. This
+        # ensures we do proper cleanup in finally.
+        clean_exit = False
+    
+        # Rewind body position, if needed. Record current position
+        # for future rewinds in the event of a redirect/retry.
+        body_pos = set_file_position(body, body_pos)
+    
+        try:
+            # Request a connection from the queue.
+            timeout_obj = self._get_timeout(timeout)
+            conn = self._get_conn(timeout=pool_timeout)
+    
+            conn.timeout = timeout_obj.connect_timeout  # type: ignore[assignment]
+    
+            # Is this a closed/new connection that requires CONNECT tunnelling?
+            if self.proxy is not None and http_tunnel_required and conn.is_closed:
+                try:
+                    self._prepare_proxy(conn)
+                except (BaseSSLError, OSError, SocketTimeout) as e:
+                    self._raise_timeout(
+                        err=e, url=self.proxy.url, timeout_value=conn.timeout
+                    )
+                    raise
+    
+            # If we're going to release the connection in ``finally:``, then
+            # the response doesn't need to know about the connection. Otherwise
+            # it will also try to release it and we'll have a double-release
+            # mess.
+            response_conn = conn if not release_conn else None
+    
+            # Make the request on the HTTPConnection object
+>           response = self._make_request(
+                conn,
+                method,
+                url,
+                timeout=timeout_obj,
+                body=body,
+                headers=headers,
+                chunked=chunked,
+                retries=retries,
+                response_conn=response_conn,
+                preload_content=preload_content,
+                decode_content=decode_content,
+                **response_kw,
+            )
+
+assert_same_host = False
+body       = None
+body_pos   = None
+chunked    = False
+clean_exit = False
+conn       = None
+decode_content = False
+destination_scheme = None
+err        = None
+headers    = {'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-aliv...region":"*","accountId":"*","isName":true,"resource":"*"}]', 'OrganizationId': '*', 'Content-Type': 'application/json'}
+http_tunnel_required = False
+method     = 'GET'
+new_e      = ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x000001CF86E3FA10>, 'Connection to 172.17.9.192 timed out. (connect timeout=20)')
+parsed_url = Url(scheme=None, auth=None, host=None, port=None, path='/enetxus/mgr/v2/nodes/eccb19cd-9fba-4b2d-a98d-6905ee375a11', query=None, fragment=None)
+pool_timeout = None
+preload_content = False
+redirect   = False
+release_conn = False
+release_this_conn = True
+response_conn = <urllib3.connection.HTTPConnection object at 0x000001CF86E3FA10>
+response_kw = {}
+retries    = Retry(total=0, connect=None, read=False, redirect=None, status=None)
+self       = <urllib3.connectionpool.HTTPConnectionPool object at 0x000001CF86E3E890>
+timeout    = Timeout(connect=20, read=20, total=None)
+timeout_obj = Timeout(connect=20, read=20, total=None)
+url        = '/enetxus/mgr/v2/nodes/eccb19cd-9fba-4b2d-a98d-6905ee375a11'
+
+.venv\Lib\site-packages\urllib3\connectionpool.py:787: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\urllib3\connectionpool.py:493: in _make_request
+    conn.request(
+        body       = None
+        chunked    = False
+        conn       = <urllib3.connection.HTTPConnection object at 0x000001CF86E3FA10>
+        decode_content = False
+        enforce_content_length = True
+        headers    = {'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-aliv...region":"*","accountId":"*","isName":true,"resource":"*"}]', 'OrganizationId': '*', 'Content-Type': 'application/json'}
+        method     = 'GET'
+        preload_content = False
+        response_conn = <urllib3.connection.HTTPConnection object at 0x000001CF86E3FA10>
+        retries    = Retry(total=0, connect=None, read=False, redirect=None, status=None)
+        self       = <urllib3.connectionpool.HTTPConnectionPool object at 0x000001CF86E3E890>
+        timeout    = Timeout(connect=20, read=20, total=None)
+        timeout_obj = Timeout(connect=20, read=20, total=None)
+        url        = '/enetxus/mgr/v2/nodes/eccb19cd-9fba-4b2d-a98d-6905ee375a11'
+.venv\Lib\site-packages\urllib3\connection.py:494: in request
+    self.endheaders()
+        body       = None
+        chunked    = False
+        chunks     = None
+        chunks_and_cl = ChunksAndContentLength(chunks=None, content_length=None)
+        content_length = None
+        decode_content = False
+        enforce_content_length = True
+        header     = 'Content-Type'
+        header_keys = frozenset({'accept', 'accept-encoding', 'connection', 'content-type', 'organizationid', 'permissionarn', ...})
+        headers    = {'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-aliv...region":"*","accountId":"*","isName":true,"resource":"*"}]', 'OrganizationId': '*', 'Content-Type': 'application/json'}
+        method     = 'GET'
+        preload_content = False
+        self       = <urllib3.connection.HTTPConnection object at 0x000001CF86E3FA10>
+        skip_accept_encoding = True
+        skip_host  = False
+        url        = '/enetxus/mgr/v2/nodes/eccb19cd-9fba-4b2d-a98d-6905ee375a11'
+        value      = 'application/json'
+C:\Users\黄志文\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1281: in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+        encode_chunked = False
+        message_body = None
+        self       = <urllib3.connection.HTTPConnection object at 0x000001CF86E3FA10>
+C:\Users\黄志文\AppData\Local\Programs\Python\Python311\Lib\http\client.py:1041: in _send_output
+    self.send(msg)
+        encode_chunked = False
+        message_body = None
+        msg        = b'GET /enetxus/mgr/v2/nodes/eccb19cd-9fba-4b2d-a98d-6905ee375a11 HTTP/1.1\r\nHost: 172.17.9.192:9205\r\nUser-Agent: py...ion":"*","accountId":"*","isName":true,"resource":"*"}]\r\nOrganizationId: *\r\nContent-Type: application/json\r\n\r\n'
+        self       = <urllib3.connection.HTTPConnection object at 0x000001CF86E3FA10>
+C:\Users\黄志文\AppData\Local\Programs\Python\Python311\Lib\http\client.py:979: in send
+    self.connect()
+        data       = b'GET /enetxus/mgr/v2/nodes/eccb19cd-9fba-4b2d-a98d-6905ee375a11 HTTP/1.1\r\nHost: 172.17.9.192:9205\r\nUser-Agent: py...ion":"*","accountId":"*","isName":true,"resource":"*"}]\r\nOrganizationId: *\r\nContent-Type: application/json\r\n\r\n'
+        self       = <urllib3.connection.HTTPConnection object at 0x000001CF86E3FA10>
+.venv\Lib\site-packages\urllib3\connection.py:325: in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+        self       = <urllib3.connection.HTTPConnection object at 0x000001CF86E3FA10>
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <urllib3.connection.HTTPConnection object at 0x000001CF86E3FA10>
+
+    def _new_conn(self) -> socket.socket:
+        """Establish a socket connection and set nodelay settings on it.
+    
+        :return: New socket connection.
+        """
+        try:
+            sock = connection.create_connection(
+                (self._dns_host, self.port),
+                self.timeout,
+                source_address=self.source_address,
+                socket_options=self.socket_options,
+            )
+        except socket.gaierror as e:
+            raise NameResolutionError(self.host, self, e) from e
+        except SocketTimeout as e:
+>           raise ConnectTimeoutError(
+                self,
+                f"Connection to {self.host} timed out. (connect timeout={self.timeout})",
+            ) from e
+E           urllib3.exceptions.ConnectTimeoutError: (<urllib3.connection.HTTPConnection object at 0x000001CF86E3FA10>, 'Connection to 172.17.9.192 timed out. (connect timeout=20)')
+
+self       = <urllib3.connection.HTTPConnection object at 0x000001CF86E3FA10>
+
+.venv\Lib\site-packages\urllib3\connection.py:207: ConnectTimeoutError
+
+The above exception was the direct cause of the following exception:
+
+self = <requests.adapters.HTTPAdapter object at 0x000001CF86EEDDD0>
+request = <PreparedRequest [GET]>, stream = False
+timeout = Timeout(connect=20, read=20, total=None), verify = True, cert = None
+proxies = OrderedDict([('doubao_office_cli_forward', 'https://www.doubao.com/alice/office/sandbox/cli/proxy'), ('doubao_office_forward', 'https://www.doubao.com/alice/office/sandbox/lark_cli/proxy')])
+
+    def send(
+        self, request, stream=False, timeout=None, verify=True, cert=None, proxies=None
+    ):
+        """Sends PreparedRequest object. Returns Response object.
+    
+        :param request: The :class:`PreparedRequest <PreparedRequest>` being sent.
+        :param stream: (optional) Whether to stream the request content.
+        :param timeout: (optional) How long to wait for the server to send
+            data before giving up, as a float, or a :ref:`(connect timeout,
+            read timeout) <timeouts>` tuple.
+        :type timeout: float or tuple or urllib3 Timeout object
+        :param verify: (optional) Either a boolean, in which case it controls whether
+            we verify the server's TLS certificate, or a string, in which case it
+            must be a path to a CA bundle to use
+        :param cert: (optional) Any user-provided SSL certificate to be trusted.
+        :param proxies: (optional) The proxies dictionary to apply to the request.
+        :rtype: requests.Response
+        """
+    
+        try:
+            conn = self.get_connection_with_tls_context(
+                request, verify, proxies=proxies, cert=cert
+            )
+        except LocationValueError as e:
+            raise InvalidURL(e, request=request)
+    
+        self.cert_verify(conn, request.url, verify, cert)
+        url = self.request_url(request, proxies)
+        self.add_headers(
+            request,
+            stream=stream,
+            timeout=timeout,
+            verify=verify,
+            cert=cert,
+            proxies=proxies,
+        )
+    
+        chunked = not (request.body is None or "Content-Length" in request.headers)
+    
+        if isinstance(timeout, tuple):
+            try:
+                connect, read = timeout
+                timeout = TimeoutSauce(connect=connect, read=read)
+            except ValueError:
+                raise ValueError(
+                    f"Invalid timeout {timeout}. Pass a (connect, read) timeout tuple, "
+                    f"or a single float to set both timeouts to the same value."
+                )
+        elif isinstance(timeout, TimeoutSauce):
+            pass
+        else:
+            timeout = TimeoutSauce(connect=timeout, read=timeout)
+    
+        try:
+>           resp = conn.urlopen(
+                method=request.method,
+                url=url,
+                body=request.body,
+                headers=request.headers,
+                redirect=False,
+                assert_same_host=False,
+                preload_content=False,
+                decode_content=False,
+                retries=self.max_retries,
+                timeout=timeout,
+                chunked=chunked,
+            )
+
+cert       = None
+chunked    = False
+conn       = <urllib3.connectionpool.HTTPConnectionPool object at 0x000001CF86E3E890>
+proxies    = OrderedDict([('doubao_office_cli_forward', 'https://www.doubao.com/alice/office/sandbox/cli/proxy'), ('doubao_office_forward', 'https://www.doubao.com/alice/office/sandbox/lark_cli/proxy')])
+request    = <PreparedRequest [GET]>
+self       = <requests.adapters.HTTPAdapter object at 0x000001CF86EEDDD0>
+stream     = False
+timeout    = Timeout(connect=20, read=20, total=None)
+url        = '/enetxus/mgr/v2/nodes/eccb19cd-9fba-4b2d-a98d-6905ee375a11'
+verify     = True
+
+.venv\Lib\site-packages\requests\adapters.py:667: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\urllib3\connectionpool.py:841: in urlopen
+    retries = retries.increment(
+        assert_same_host = False
+        body       = None
+        body_pos   = None
+        chunked    = False
+        clean_exit = False
+        conn       = None
+        decode_content = False
+        destination_scheme = None
+        err        = None
+        headers    = {'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-aliv...region":"*","accountId":"*","isName":true,"resource":"*"}]', 'OrganizationId': '*', 'Content-Type': 'application/json'}
+        http_tunnel_required = False
+        method     = 'GET'
+        new_e      = ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x000001CF86E3FA10>, 'Connection to 172.17.9.192 timed out. (connect timeout=20)')
+        parsed_url = Url(scheme=None, auth=None, host=None, port=None, path='/enetxus/mgr/v2/nodes/eccb19cd-9fba-4b2d-a98d-6905ee375a11', query=None, fragment=None)
+        pool_timeout = None
+        preload_content = False
+        redirect   = False
+        release_conn = False
+        release_this_conn = True
+        response_conn = <urllib3.connection.HTTPConnection object at 0x000001CF86E3FA10>
+        response_kw = {}
+        retries    = Retry(total=0, connect=None, read=False, redirect=None, status=None)
+        self       = <urllib3.connectionpool.HTTPConnectionPool object at 0x000001CF86E3E890>
+        timeout    = Timeout(connect=20, read=20, total=None)
+        timeout_obj = Timeout(connect=20, read=20, total=None)
+        url        = '/enetxus/mgr/v2/nodes/eccb19cd-9fba-4b2d-a98d-6905ee375a11'
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = Retry(total=0, connect=None, read=False, redirect=None, status=None)
+method = 'GET'
+url = '/enetxus/mgr/v2/nodes/eccb19cd-9fba-4b2d-a98d-6905ee375a11'
+response = None
+error = ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x000001CF86E3FA10>, 'Connection to 172.17.9.192 timed out. (connect timeout=20)')
+_pool = <urllib3.connectionpool.HTTPConnectionPool object at 0x000001CF86E3E890>
+_stacktrace = <traceback object at 0x000001CF86E3C980>
+
+    def increment(
+        self,
+        method: str | None = None,
+        url: str | None = None,
+        response: BaseHTTPResponse | None = None,
+        error: Exception | None = None,
+        _pool: ConnectionPool | None = None,
+        _stacktrace: TracebackType | None = None,
+    ) -> Self:
+        """Return a new Retry object with incremented retry counters.
+    
+        :param response: A response object, or None, if the server did not
+            return a response.
+        :type response: :class:`~urllib3.response.BaseHTTPResponse`
+        :param Exception error: An error encountered during the request, or
+            None if the response was received successfully.
+    
+        :return: A new ``Retry`` object.
+        """
+        if self.total is False and error:
+            # Disabled, indicate to re-raise the error.
+            raise reraise(type(error), error, _stacktrace)
+    
+        total = self.total
+        if total is not None:
+            total -= 1
+    
+        connect = self.connect
+        read = self.read
+        redirect = self.redirect
+        status_count = self.status
+        other = self.other
+        cause = "unknown"
+        status = None
+        redirect_location = None
+    
+        if error and self._is_connection_error(error):
+            # Connect retry?
+            if connect is False:
+                raise reraise(type(error), error, _stacktrace)
+            elif connect is not None:
+                connect -= 1
+    
+        elif error and self._is_read_error(error):
+            # Read retry?
+            if read is False or method is None or not self._is_method_retryable(method):
+                raise reraise(type(error), error, _stacktrace)
+            elif read is not None:
+                read -= 1
+    
+        elif error:
+            # Other retry?
+            if other is not None:
+                other -= 1
+    
+        elif response and response.get_redirect_location():
+            # Redirect retry?
+            if redirect is not None:
+                redirect -= 1
+            cause = "too many redirects"
+            response_redirect_location = response.get_redirect_location()
+            if response_redirect_location:
+                redirect_location = response_redirect_location
+            status = response.status
+    
+        else:
+            # Incrementing because of a server error like a 500 in
+            # status_forcelist and the given method is in the allowed_methods
+            cause = ResponseError.GENERIC_ERROR
+            if response and response.status:
+                if status_count is not None:
+                    status_count -= 1
+                cause = ResponseError.SPECIFIC_ERROR.format(status_code=response.status)
+                status = response.status
+    
+        history = self.history + (
+            RequestHistory(method, url, error, status, redirect_location),
+        )
+    
+        new_retry = self.new(
+            total=total,
+            connect=connect,
+            read=read,
+            redirect=redirect,
+            status=status_count,
+            other=other,
+            history=history,
+        )
+    
+        if new_retry.is_exhausted():
+            reason = error or ResponseError(cause)
+>           raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='172.17.9.192', port=9205): Max retries exceeded with url: /enetxus/mgr/v2/nodes/eccb19cd-9fba-4b2d-a98d-6905ee375a11 (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x000001CF86E3FA10>, 'Connection to 172.17.9.192 timed out. (connect timeout=20)'))
+
+_pool      = <urllib3.connectionpool.HTTPConnectionPool object at 0x000001CF86E3E890>
+_stacktrace = <traceback object at 0x000001CF86E3C980>
+cause      = 'unknown'
+connect    = None
+error      = ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x000001CF86E3FA10>, 'Connection to 172.17.9.192 timed out. (connect timeout=20)')
+history    = (RequestHistory(method='GET', url='/enetxus/mgr/v2/nodes/eccb19cd-9fba-4b2d-a98d-6905ee375a11', error=ConnectTimeoutEr...00001CF86E3FA10>, 'Connection to 172.17.9.192 timed out. (connect timeout=20)'), status=None, redirect_location=None),)
+method     = 'GET'
+new_retry  = Retry(total=-1, connect=None, read=False, redirect=None, status=None)
+other      = None
+read       = False
+reason     = ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x000001CF86E3FA10>, 'Connection to 172.17.9.192 timed out. (connect timeout=20)')
+redirect   = None
+redirect_location = None
+response   = None
+self       = Retry(total=0, connect=None, read=False, redirect=None, status=None)
+status     = None
+status_count = None
+total      = -1
+url        = '/enetxus/mgr/v2/nodes/eccb19cd-9fba-4b2d-a98d-6905ee375a11'
+
+.venv\Lib\site-packages\urllib3\util\retry.py:519: MaxRetryError
+
+During handling of the above exception, another exception occurred:
+
+self = <test_sharedbox.TestE2ELifecycle object at 0x000001CF86FB9ED0>
+client = <lib.api.cu_sdwan_sharedbox.SharedBoxClient object at 0x000001CF86FAE850>
+
+    def test_full_lifecycle(self, client):
+        rid_add = unique_rid()
+        vpn = "9" + rid_add[-3:]
+        # 正确角色：boxSerNum=共享 CPE（cpe01），gwDevID=POP 网关（172.17.12.26）
+        box = make_box(rid_add, sn=CPE01_SN, gw=config.SHAREBOX_GW_DEV_ID,
+                       portName="eth0", custVPNID=vpn)
+        # 1) 开通成功
+        client.add([box])
+        assert client.wait_terminal(rid_add, timeout=180)["processID"] == PROCESS_SUCCESS
+    
+        # 2) 重复 VPN -> 失败（同报文重发，仅 RequestID 不同）
+        #    失败回滚会误删共享 NAC 策略，随后按当前 Path 重建
+        rid_dup = unique_rid()
+        dup_box = dict(box, RequestID=rid_dup)
+        client.add([dup_box])
+        assert client.wait_terminal(rid_dup, timeout=120)["processID"] == PROCESS_FAILED
+>       ensure_nac_policy(CPE01_NODE, vpn)
+
+box        = {'RequestID': 'AT1a5f6c563', 'boxSerNum': '0S89BZCJ3BYP0', 'custVPNID': '9563', 'gwDevID': '172.17.12.26', ...}
+client     = <lib.api.cu_sdwan_sharedbox.SharedBoxClient object at 0x000001CF86FAE850>
+dup_box    = {'RequestID': 'ATe5c51956b', 'boxSerNum': '0S89BZCJ3BYP0', 'custVPNID': '9563', 'gwDevID': '172.17.12.26', ...}
+rid_add    = 'AT1a5f6c563'
+rid_dup    = 'ATe5c51956b'
+self       = <test_sharedbox.TestE2ELifecycle object at 0x000001CF86FB9ED0>
+vpn        = '9563'
+
+tests\api\test_sharedbox.py:372: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\api\test_sharedbox.py:156: in ensure_nac_policy
+    wait_synchronized(node_id)
+        _conn      = <pymysql.connections.Connection object at 0x000001CF86F9B290>
+        _cur       = <pymysql.cursors.Cursor object at 0x000001CF86E67E10>
+        app        = {'additionalInfo': {'nodeName': 'atest-sharedcpe01', 'organizationName': 'CU Fabric'}, 'applicationType': 'Subnet', 'createdBy': 'CBC Connect Core', 'createdTime': '2026-11-16T07:32:56Z', ...}
+        apps       = [{'additionalInfo': {'nodeName': 'atest-sharedcpe01', 'organizationName': 'CU Fabric'}, 'applicationType': 'FQDN', 'cr...CU Fabric'}, 'applicationType': 'Subnet', 'createdBy': 'CBC Connect Core', 'createdTime': '2026-11-16T07:32:56Z', ...}]
+        body       = {'id': '5e77125b-7b5b-461e-bb5d-961e0e35a89c', 'inboundInterfaces': [{'bizType': 'InterfaceEthernet', 'id': 'eb131a11-f93d-4b76-a236-a213a04fd2e1', 'name': 'eth0'}], 'isAllInboundInterface': False, 'isLocalInboundInterface': False, ...}
+        datetime   = <module 'datetime' from 'C:\\Users\\黄志文\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\datetime.py'>
+        eth0       = {'additionalInfo': {'nodeName': 'atest-sharedcpe01', 'organizationName': 'CU Fabric'}, 'bizType': 'InterfaceEthernet', 'circuitId': None, 'createdBy': 'CBC Connect Core', ...}
+        group      = 'subscriber_a7bac776a962'
+        i          = 2
+        mappings   = [{'ipRangeList': [], 'name': 'subscriber_8b776098dc15'}, {'ipRangeList': [], 'name': 'subscriber_a7bac776a962'}]
+        new_id     = '5e77125b-7b5b-461e-bb5d-961e0e35a89c'
+        node_id    = 'eccb19cd-9fba-4b2d-a98d-6905ee375a11'
+        path       = {'additionalInfo': {'nodeName': 'atest-sharedcpe01', 'organizationName': 'CU Fabric'}, 'createdBy': 'CBC Connect Core', 'createdTime': '2026-11-16T09:21:37Z', 'description': 'CU9563 VPN9563', ...}
+        paths      = [{'additionalInfo': {'nodeName': 'atest-sharedcpe01', 'organizationName': 'CU Fabric'}, 'createdBy': 'CBC Connect Core', 'createdTime': '2026-11-16T09:21:37Z', 'description': 'CU9563 VPN9563', ...}]
+        policies   = []
+        pymysql    = <module 'pymysql' from 'D:\\cbc\\enet-v2-internal-supporting-tools\\automate_test\\.venv\\Lib\\site-packages\\pymysql\\__init__.py'>
+        r          = <Response [201]>
+        rules      = [{'application': {'id': '95e6e068-aab0-4aa5-aed4-3f4529786128', 'name': 'fqdn'}, 'path': {'id': 'bb399629-b156-4a41-b5...{'id': 'bb399629-b156-4a41-b5ce-6fc570b5cc0a', 'name': 'VPN9563', 'pathId': 1}, 'ruleId': 2, 'sourceSubnets': [], ...}]
+        vpn        = '9563'
+tests\api\test_sharedbox.py:164: in wait_synchronized
+    d = requests.get(f"{MGR_BASE}/nodes/{node_id}", headers=MGR_HEADERS, timeout=20).json()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        d          = {'SyncOnNextOnline': None, 'additionalInfo': {'organizationName': 'CU Fabric'}, 'alertState': 200, 'bindState': 'Managed', ...}
+        end        = 1794821180.7626407
+        node_id    = 'eccb19cd-9fba-4b2d-a98d-6905ee375a11'
+        time       = <module 'time' (built-in)>
+        timeout    = 240
+.venv\Lib\site-packages\requests\api.py:73: in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        kwargs     = {'headers': {'Content-Type': 'application/json', 'OrganizationId': '*', 'Permissionarn': '[{"region":"*","accountId":"*","isName":true,"resource":"*"}]'}, 'timeout': 20}
+        params     = None
+        url        = 'http://172.17.9.192:9205/enetxus/mgr/v2/nodes/eccb19cd-9fba-4b2d-a98d-6905ee375a11'
+.venv\Lib\site-packages\requests\api.py:59: in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        kwargs     = {'headers': {'Content-Type': 'application/json', 'OrganizationId': '*', 'Permissionarn': '[{"region":"*","accountId":"*","isName":true,"resource":"*"}]'}, 'params': None, 'timeout': 20}
+        method     = 'get'
+        session    = <requests.sessions.Session object at 0x000001CF86F23310>
+        url        = 'http://172.17.9.192:9205/enetxus/mgr/v2/nodes/eccb19cd-9fba-4b2d-a98d-6905ee375a11'
+conftest.py:203: in guarded_request
+    response = original_request(self, method, url, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        args       = ()
+        kwargs     = {'headers': {'Content-Type': 'application/json', 'OrganizationId': '*', 'Permissionarn': '[{"region":"*","accountId":"*","isName":true,"resource":"*"}]'}, 'params': None, 'timeout': 20}
+        method     = 'get'
+        original_request = <function _api_perf_collector.<locals>.perf_request at 0x000001CF86E7CF40>
+        self       = <requests.sessions.Session object at 0x000001CF86F23310>
+        url        = 'http://172.17.9.192:9205/enetxus/mgr/v2/nodes/eccb19cd-9fba-4b2d-a98d-6905ee375a11'
+conftest.py:135: in perf_request
+    response = original_request(self, method, url, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        all_headers = {'Accept': '*/*', 'Accept-Encoding': 'gzip, deflate', 'Connection': 'keep-alive', 'Content-Type': 'application/json', ...}
+        args       = ()
+        body       = None
+        elapsed_ms = 20034.98770017177
+        final_url  = 'http://172.17.9.192:9205/enetxus/mgr/v2/nodes/eccb19cd-9fba-4b2d-a98d-6905ee375a11'
+        headers    = {'Content-Type': 'application/json', 'OrganizationId': '*', 'Permissionarn': '[{"region":"*","accountId":"*","isName":true,"resource":"*"}]'}
+        kwargs     = {'headers': {'Content-Type': 'application/json', 'OrganizationId': '*', 'Permissionarn': '[{"region":"*","accountId":"*","isName":true,"resource":"*"}]'}, 'params': None, 'timeout': 20}
+        method     = 'get'
+        original_request = <function Session.request at 0x000001CF86D84FE0>
+        prepared   = <PreparedRequest [GET]>
+        prepared_body = None
+        req        = <Request [get]>
+        response   = None
+        self       = <requests.sessions.Session object at 0x000001CF86F23310>
+        start      = 2387964.8381707
+        url        = 'http://172.17.9.192:9205/enetxus/mgr/v2/nodes/eccb19cd-9fba-4b2d-a98d-6905ee375a11'
+.venv\Lib\site-packages\requests\sessions.py:589: in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        allow_redirects = True
+        auth       = None
+        cert       = None
+        cookies    = None
+        data       = None
+        files      = None
+        headers    = {'Content-Type': 'application/json', 'OrganizationId': '*', 'Permissionarn': '[{"region":"*","accountId":"*","isName":true,"resource":"*"}]'}
+        hooks      = None
+        json       = None
+        method     = 'get'
+        params     = None
+        prep       = <PreparedRequest [GET]>
+        proxies    = {'doubao_office_cli_forward': 'https://www.doubao.com/alice/office/sandbox/cli/proxy', 'doubao_office_forward': 'https://www.doubao.com/alice/office/sandbox/lark_cli/proxy'}
+        req        = <Request [GET]>
+        self       = <requests.sessions.Session object at 0x000001CF86F23310>
+        send_kwargs = {'allow_redirects': True, 'cert': None, 'proxies': OrderedDict([('doubao_office_cli_forward', 'https://www.doubao.com/...oxy'), ('doubao_office_forward', 'https://www.doubao.com/alice/office/sandbox/lark_cli/proxy')]), 'stream': False, ...}
+        settings   = {'cert': None, 'proxies': OrderedDict([('doubao_office_cli_forward', 'https://www.doubao.com/alice/office/sandbox/cli/...ubao_office_forward', 'https://www.doubao.com/alice/office/sandbox/lark_cli/proxy')]), 'stream': False, 'verify': True}
+        stream     = None
+        timeout    = 20
+        url        = 'http://172.17.9.192:9205/enetxus/mgr/v2/nodes/eccb19cd-9fba-4b2d-a98d-6905ee375a11'
+        verify     = None
+.venv\Lib\site-packages\requests\sessions.py:703: in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        adapter    = <requests.adapters.HTTPAdapter object at 0x000001CF86EEDDD0>
+        allow_redirects = True
+        hooks      = {'response': []}
+        kwargs     = {'cert': None, 'proxies': OrderedDict([('doubao_office_cli_forward', 'https://www.doubao.com/alice/office/sandbox/cli/..._office_forward', 'https://www.doubao.com/alice/office/sandbox/lark_cli/proxy')]), 'stream': False, 'timeout': 20, ...}
+        request    = <PreparedRequest [GET]>
+        self       = <requests.sessions.Session object at 0x000001CF86F23310>
+        start      = 2387964.8391216
+        stream     = False
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <requests.adapters.HTTPAdapter object at 0x000001CF86EEDDD0>
+request = <PreparedRequest [GET]>, stream = False
+timeout = Timeout(connect=20, read=20, total=None), verify = True, cert = None
+proxies = OrderedDict([('doubao_office_cli_forward', 'https://www.doubao.com/alice/office/sandbox/cli/proxy'), ('doubao_office_forward', 'https://www.doubao.com/alice/office/sandbox/lark_cli/proxy')])
+
+    def send(
+        self, request, stream=False, timeout=None, verify=True, cert=None, proxies=None
+    ):
+        """Sends PreparedRequest object. Returns Response object.
+    
+        :param request: The :class:`PreparedRequest <PreparedRequest>` being sent.
+        :param stream: (optional) Whether to stream the request content.
+        :param timeout: (optional) How long to wait for the server to send
+            data before giving up, as a float, or a :ref:`(connect timeout,
+            read timeout) <timeouts>` tuple.
+        :type timeout: float or tuple or urllib3 Timeout object
+        :param verify: (optional) Either a boolean, in which case it controls whether
+            we verify the server's TLS certificate, or a string, in which case it
+            must be a path to a CA bundle to use
+        :param cert: (optional) Any user-provided SSL certificate to be trusted.
+        :param proxies: (optional) The proxies dictionary to apply to the request.
+        :rtype: requests.Response
+        """
+    
+        try:
+            conn = self.get_connection_with_tls_context(
+                request, verify, proxies=proxies, cert=cert
+            )
+        except LocationValueError as e:
+            raise InvalidURL(e, request=request)
+    
+        self.cert_verify(conn, request.url, verify, cert)
+        url = self.request_url(request, proxies)
+        self.add_headers(
+            request,
+            stream=stream,
+            timeout=timeout,
+            verify=verify,
+            cert=cert,
+            proxies=proxies,
+        )
+    
+        chunked = not (request.body is None or "Content-Length" in request.headers)
+    
+        if isinstance(timeout, tuple):
+            try:
+                connect, read = timeout
+                timeout = TimeoutSauce(connect=connect, read=read)
+            except ValueError:
+                raise ValueError(
+                    f"Invalid timeout {timeout}. Pass a (connect, read) timeout tuple, "
+                    f"or a single float to set both timeouts to the same value."
+                )
+        elif isinstance(timeout, TimeoutSauce):
+            pass
+        else:
+            timeout = TimeoutSauce(connect=timeout, read=timeout)
+    
+        try:
+            resp = conn.urlopen(
+                method=request.method,
+                url=url,
+                body=request.body,
+                headers=request.headers,
+                redirect=False,
+                assert_same_host=False,
+                preload_content=False,
+                decode_content=False,
+                retries=self.max_retries,
+                timeout=timeout,
+                chunked=chunked,
+            )
+    
+        except (ProtocolError, OSError) as err:
+            raise ConnectionError(err, request=request)
+    
+        except MaxRetryError as e:
+            if isinstance(e.reason, ConnectTimeoutError):
+                # TODO: Remove this in 3.0.0: see #2811
+                if not isinstance(e.reason, NewConnectionError):
+>                   raise ConnectTimeout(e, request=request)
+E                   requests.exceptions.ConnectTimeout: HTTPConnectionPool(host='172.17.9.192', port=9205): Max retries exceeded with url: /enetxus/mgr/v2/nodes/eccb19cd-9fba-4b2d-a98d-6905ee375a11 (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x000001CF86E3FA10>, 'Connection to 172.17.9.192 timed out. (connect timeout=20)'))
+
+cert       = None
+chunked    = False
+conn       = <urllib3.connectionpool.HTTPConnectionPool object at 0x000001CF86E3E890>
+proxies    = OrderedDict([('doubao_office_cli_forward', 'https://www.doubao.com/alice/office/sandbox/cli/proxy'), ('doubao_office_forward', 'https://www.doubao.com/alice/office/sandbox/lark_cli/proxy')])
+request    = <PreparedRequest [GET]>
+self       = <requests.adapters.HTTPAdapter object at 0x000001CF86EEDDD0>
+stream     = False
+timeout    = Timeout(connect=20, read=20, total=None)
+url        = '/enetxus/mgr/v2/nodes/eccb19cd-9fba-4b2d-a98d-6905ee375a11'
+verify     = True
+
+.venv\Lib\site-packages\requests\adapters.py:688: ConnectTimeout
+-------------------------- Captured stdout teardown ---------------------------
+
+[API 性能报告] 已生成: report\api\ApiPerformanceReport_20261116_172543.html
+=========================== short test summary info ===========================
+FAILED tests/api/test_sharedbox.py::TestE2ELifecycle::test_full_lifecycle - r...
+======================== 1 failed in 312.78s (0:05:12) ========================

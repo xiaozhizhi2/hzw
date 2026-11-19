@@ -1,0 +1,7360 @@
+{
+ "describeNode": {
+  "createdTime": "2025-12-15T09:12:01Z",
+  "updatedTime": "2026-11-11T08:41:24Z",
+  "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+  "name": "cu-cbgw15",
+  "osType": "eNetOS",
+  "syncState": "Unsynchronized",
+  "onlineState": "Up",
+  "bindState": "Managed",
+  "serviceState": "Normal",
+  "alertState": 200,
+  "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+  "description": "cross border gw",
+  "location": {
+   "address": "",
+   "longitude": 0,
+   "latitude": 0,
+   "country": null,
+   "provinceState": null,
+   "city": null
+  },
+  "circuitId": "1555",
+  "tags": [],
+  "createdBy": "rnd@test.com",
+  "updatedBy": "rnd@test.com",
+  "additionalInfo": {
+   "organizationName": "CU Fabric"
+  },
+  "pop": {
+   "id": null,
+   "name": null,
+   "description": null
+  },
+  "site": {
+   "id": "c4feff54-9f83-11f1-a8c6-0242ac210003",
+   "name": "cbgw15",
+   "description": null
+  },
+  "interfaceStandard": {
+   "wwan0": false,
+   "wwan1": false,
+   "wlm0": false,
+   "usb0": false,
+   "ethernetCount": 2
+  },
+  "eNetLiteInterfaceStandard": null,
+  "interfaces": [
+   {
+    "createdBy": null,
+    "updatedBy": null,
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "createdTime": null,
+    "updatedTime": null,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "id": "2d18e060-3de0-4ef7-a836-3ff5024252e9",
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0002-to-cu-cbgw15_1",
+    "tunnelInfo": {
+     "id": "9de0a0a3-73d1-4524-a4c2-27c583301848",
+     "name": "tun3",
+     "protocolType": "GOI",
+     "description": "测试1-0"
+    },
+    "vrrpGroup": null,
+    "vMac": null,
+    "bizType": "Connection",
+    "wlType": null,
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": null,
+      "servingPublicAddress": null,
+      "ipv4": "192.165.55.178/30",
+      "ipv4External": null,
+      "ipv6": null,
+      "ipv6External": null
+     }
+    ],
+    "vrf": {
+     "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+     "name": "CU1015_1_260119"
+    },
+    "rate": {
+     "in": 0,
+     "out": 2,
+     "direction": "Out"
+    },
+    "mtu": 1459,
+    "description": "测试1-0",
+    "isConfigured": null
+   },
+   {
+    "createdBy": null,
+    "updatedBy": null,
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "createdTime": null,
+    "updatedTime": null,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "id": "1b75186b-1a7a-42c0-8607-ff21a64a5b64",
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0002-to-cu-cbgw15_2",
+    "tunnelInfo": {
+     "id": "9e379887-43f7-4f1a-ba24-348d162d2bbb",
+     "name": "tun4",
+     "protocolType": "GRE",
+     "description": "测试2-1"
+    },
+    "vrrpGroup": null,
+    "vMac": null,
+    "bizType": "Connection",
+    "wlType": null,
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": null,
+      "servingPublicAddress": null,
+      "ipv4": "182.12.3.2/30",
+      "ipv4External": null,
+      "ipv6": null,
+      "ipv6External": null
+     }
+    ],
+    "vrf": {
+     "id": "cf7d7b43-3b80-449b-bab6-f63f701a202a",
+     "name": "CU1015_0_260119"
+    },
+    "rate": {
+     "in": 0,
+     "out": 2,
+     "direction": "Out"
+    },
+    "mtu": 1440,
+    "description": "测试2-1",
+    "isConfigured": null
+   },
+   {
+    "createdBy": null,
+    "updatedBy": null,
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "createdTime": null,
+    "updatedTime": null,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "id": "eb877e38-ec57-48fa-88ca-be05394aa871",
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0003-to-cu-cbgw15_1",
+    "tunnelInfo": {
+     "id": "d68588ac-218d-43b8-b11e-5c223ddfa488",
+     "name": "tun5",
+     "protocolType": "GOI",
+     "description": "测试1-0"
+    },
+    "vrrpGroup": null,
+    "vMac": null,
+    "bizType": "Connection",
+    "wlType": null,
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": null,
+      "servingPublicAddress": null,
+      "ipv4": "12.13.14.158/30",
+      "ipv4External": null,
+      "ipv6": null,
+      "ipv6External": null
+     }
+    ],
+    "vrf": {
+     "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+     "name": "CU1015_1_260119"
+    },
+    "rate": {
+     "in": 0,
+     "out": 2,
+     "direction": "Out"
+    },
+    "mtu": 1459,
+    "description": "测试1-0",
+    "isConfigured": null
+   },
+   {
+    "createdBy": null,
+    "updatedBy": null,
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "createdTime": null,
+    "updatedTime": null,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "id": "e85cb693-90a5-4315-a390-d64772a9e967",
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0003-to-cu-cbgw15_2",
+    "tunnelInfo": {
+     "id": "d18ead07-e6be-4fa1-b141-fc733c16fd3e",
+     "name": "tun6",
+     "protocolType": "GRE",
+     "description": "测试2-1"
+    },
+    "vrrpGroup": null,
+    "vMac": null,
+    "bizType": "Connection",
+    "wlType": null,
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": null,
+      "servingPublicAddress": null,
+      "ipv4": "101.0.0.14/30",
+      "ipv4External": null,
+      "ipv6": null,
+      "ipv6External": null
+     }
+    ],
+    "vrf": {
+     "id": "cf7d7b43-3b80-449b-bab6-f63f701a202a",
+     "name": "CU1015_0_260119"
+    },
+    "rate": {
+     "in": 0,
+     "out": 2,
+     "direction": "Out"
+    },
+    "mtu": 1440,
+    "description": "测试2-1",
+    "isConfigured": null
+   },
+   {
+    "createdBy": null,
+    "updatedBy": null,
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "createdTime": null,
+    "updatedTime": null,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "id": "e69fd1b6-1632-488b-922d-677cff52d422",
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0004-to-cu-cbgw15_1",
+    "tunnelInfo": {
+     "id": "0411a9ee-c917-43be-9d67-f6cb3a2b809d",
+     "name": "tun7",
+     "protocolType": "GOI",
+     "description": "测试1-0"
+    },
+    "vrrpGroup": null,
+    "vMac": null,
+    "bizType": "Connection",
+    "wlType": null,
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": null,
+      "servingPublicAddress": null,
+      "ipv4": "192.166.55.242/30",
+      "ipv4External": null,
+      "ipv6": null,
+      "ipv6External": null
+     }
+    ],
+    "vrf": {
+     "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+     "name": "CU1015_1_260119"
+    },
+    "rate": {
+     "in": 0,
+     "out": 2,
+     "direction": "Out"
+    },
+    "mtu": 1459,
+    "description": "测试1-0",
+    "isConfigured": null
+   },
+   {
+    "createdBy": null,
+    "updatedBy": null,
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "createdTime": null,
+    "updatedTime": null,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "id": "e1ae99e0-3731-499a-ac89-6f025037d958",
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0004-to-cu-cbgw15_2",
+    "tunnelInfo": {
+     "id": "58a7e4f4-041f-4e8f-b872-aca39ed72eea",
+     "name": "tun8",
+     "protocolType": "GRE",
+     "description": "测试2-1"
+    },
+    "vrrpGroup": null,
+    "vMac": null,
+    "bizType": "Connection",
+    "wlType": null,
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": null,
+      "servingPublicAddress": null,
+      "ipv4": "192.0.0.22/30",
+      "ipv4External": null,
+      "ipv6": null,
+      "ipv6External": null
+     }
+    ],
+    "vrf": {
+     "id": "cf7d7b43-3b80-449b-bab6-f63f701a202a",
+     "name": "CU1015_0_260119"
+    },
+    "rate": {
+     "in": 0,
+     "out": 2,
+     "direction": "Out"
+    },
+    "mtu": 1440,
+    "description": "测试2-1",
+    "isConfigured": null
+   },
+   {
+    "createdBy": null,
+    "updatedBy": null,
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "createdTime": null,
+    "updatedTime": null,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "id": "7af278f7-696f-40d1-9041-376e7db58a8e",
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0005-to-cu-cbgw15_1",
+    "tunnelInfo": {
+     "id": "4042cb4d-4000-4636-83e9-7ffa7ef3341b",
+     "name": "tun9",
+     "protocolType": "GOI",
+     "description": "测试1-0"
+    },
+    "vrrpGroup": null,
+    "vMac": null,
+    "bizType": "Connection",
+    "wlType": null,
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": null,
+      "servingPublicAddress": null,
+      "ipv4": "10.10.0.26/30",
+      "ipv4External": null,
+      "ipv6": null,
+      "ipv6External": null
+     }
+    ],
+    "vrf": {
+     "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+     "name": "CU1015_1_260119"
+    },
+    "rate": {
+     "in": 0,
+     "out": 2,
+     "direction": "Out"
+    },
+    "mtu": 1459,
+    "description": "测试1-0",
+    "isConfigured": null
+   },
+   {
+    "createdBy": null,
+    "updatedBy": null,
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "createdTime": null,
+    "updatedTime": null,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "id": "b07684fe-7739-4598-ac39-d7fc6f298022",
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0005-to-cu-cbgw15_2",
+    "tunnelInfo": {
+     "id": "08fc5472-d6ce-49b4-be43-d41eb3238447",
+     "name": "tun10",
+     "protocolType": "GRE",
+     "description": "测试2-1"
+    },
+    "vrrpGroup": null,
+    "vMac": null,
+    "bizType": "Connection",
+    "wlType": null,
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": null,
+      "servingPublicAddress": null,
+      "ipv4": "101.0.0.42/30",
+      "ipv4External": null,
+      "ipv6": null,
+      "ipv6External": null
+     }
+    ],
+    "vrf": {
+     "id": "cf7d7b43-3b80-449b-bab6-f63f701a202a",
+     "name": "CU1015_0_260119"
+    },
+    "rate": {
+     "in": 0,
+     "out": 2,
+     "direction": "Out"
+    },
+    "mtu": 1440,
+    "description": "测试2-1",
+    "isConfigured": null
+   },
+   {
+    "createdBy": null,
+    "updatedBy": null,
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "createdTime": null,
+    "updatedTime": null,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "id": "28bd92bb-cb61-4c02-96d6-10dfd1cdbcbc",
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETOS0001-to-cu-cbgw15_1",
+    "tunnelInfo": {
+     "id": "6c668361-4853-4ba6-9f28-810ba03047e1",
+     "name": "tun1",
+     "protocolType": "GOI",
+     "description": "测试1-0"
+    },
+    "vrrpGroup": null,
+    "vMac": null,
+    "bizType": "Connection",
+    "wlType": null,
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": null,
+      "servingPublicAddress": null,
+      "ipv4": "192.165.55.174/30",
+      "ipv4External": null,
+      "ipv6": null,
+      "ipv6External": null
+     }
+    ],
+    "vrf": {
+     "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+     "name": "CU1015_1_260119"
+    },
+    "rate": {
+     "in": 0,
+     "out": 2,
+     "direction": "Out"
+    },
+    "mtu": 1459,
+    "description": "测试1-0",
+    "isConfigured": null
+   },
+   {
+    "createdBy": null,
+    "updatedBy": null,
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "createdTime": null,
+    "updatedTime": null,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "id": "f4ab5cc6-9ad1-43d6-ab0a-0728e41f37e3",
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETOS0001-to-cu-cbgw15_2",
+    "tunnelInfo": {
+     "id": "5837fac6-5591-4e42-abf4-e7fb6e2502c1",
+     "name": "tun2",
+     "protocolType": "GRE",
+     "description": "测试2-1"
+    },
+    "vrrpGroup": null,
+    "vMac": null,
+    "bizType": "Connection",
+    "wlType": null,
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": null,
+      "servingPublicAddress": null,
+      "ipv4": "192.0.0.6/30",
+      "ipv4External": null,
+      "ipv6": null,
+      "ipv6External": null
+     }
+    ],
+    "vrf": {
+     "id": "cf7d7b43-3b80-449b-bab6-f63f701a202a",
+     "name": "CU1015_0_260119"
+    },
+    "rate": {
+     "in": 0,
+     "out": 2,
+     "direction": "Out"
+    },
+    "mtu": 1440,
+    "description": "测试2-1",
+    "isConfigured": null
+   },
+   {
+    "createdBy": null,
+    "updatedBy": null,
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "createdTime": null,
+    "updatedTime": null,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "id": "5a8d9937-7066-434b-8928-cd1acb461637",
+    "name": "cu-cbgw15-To-mxlTest6",
+    "tunnelInfo": {
+     "id": "5864687e-d197-42c9-8f0e-53d0f71f49bd",
+     "name": "tun0",
+     "protocolType": "GOI",
+     "description": "133"
+    },
+    "vrrpGroup": null,
+    "vMac": null,
+    "bizType": "Connection",
+    "wlType": null,
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": null,
+      "servingPublicAddress": null,
+      "ipv4": "12.13.14.213/30",
+      "ipv4External": null,
+      "ipv6": null,
+      "ipv6External": null
+     }
+    ],
+    "vrf": {
+     "id": null,
+     "name": null
+    },
+    "rate": {
+     "in": 0,
+     "out": 0,
+     "direction": null
+    },
+    "mtu": 1323,
+    "description": "133",
+    "isConfigured": null
+   },
+   {
+    "createdBy": null,
+    "updatedBy": null,
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "createdTime": null,
+    "updatedTime": null,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "id": "39a501d2-90a8-42b2-ab55-f33a130efd53",
+    "name": "dum1",
+    "tunnelInfo": null,
+    "vrrpGroup": null,
+    "vMac": null,
+    "bizType": "InterfaceDummy",
+    "wlType": null,
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": null,
+      "servingPublicAddress": null,
+      "ipv4": "5.5.5.6/24",
+      "ipv4External": null,
+      "ipv6": null,
+      "ipv6External": null
+     }
+    ],
+    "vrf": {
+     "id": null,
+     "name": null
+    },
+    "rate": null,
+    "mtu": null,
+    "description": "",
+    "isConfigured": null
+   },
+   {
+    "createdBy": null,
+    "updatedBy": null,
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "createdTime": null,
+    "updatedTime": null,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "id": "0722ac02-0415-4e03-b64a-cd2f051b36af",
+    "name": "eth0",
+    "tunnelInfo": null,
+    "vrrpGroup": null,
+    "vMac": null,
+    "bizType": "InterfaceEthernet",
+    "wlType": "WAN",
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": null,
+      "servingPublicAddress": null,
+      "ipv4": "172.17.12.15/24",
+      "ipv4External": "12.17.12.15/32",
+      "ipv6": null,
+      "ipv6External": null
+     }
+    ],
+    "vrf": {
+     "id": null,
+     "name": null
+    },
+    "rate": {
+     "in": 0,
+     "out": 0,
+     "direction": null
+    },
+    "mtu": 1500,
+    "description": "",
+    "isConfigured": true
+   },
+   {
+    "createdBy": null,
+    "updatedBy": null,
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "createdTime": null,
+    "updatedTime": null,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "id": "93691114-5987-4e1e-86cb-5a4b650419b1",
+    "name": "eth1",
+    "tunnelInfo": null,
+    "vrrpGroup": null,
+    "vMac": null,
+    "bizType": "InterfaceEthernet",
+    "wlType": null,
+    "ipFamily": null,
+    "ipAddresses": [],
+    "vrf": null,
+    "rate": null,
+    "mtu": null,
+    "description": null,
+    "isConfigured": true
+   },
+   {
+    "createdBy": null,
+    "updatedBy": null,
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "createdTime": null,
+    "updatedTime": null,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "id": "4def6482-fed5-443c-8db8-373d585f7e9d",
+    "name": "eth1.13",
+    "tunnelInfo": null,
+    "vrrpGroup": null,
+    "vMac": null,
+    "bizType": "InterfaceEthernet",
+    "wlType": "WAN",
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": null,
+      "servingPublicAddress": null,
+      "ipv4": "1.2.3.4/24",
+      "ipv4External": "5.6.7.8/32",
+      "ipv6": null,
+      "ipv6External": null
+     }
+    ],
+    "vrf": {
+     "id": null,
+     "name": null
+    },
+    "rate": {
+     "in": 0,
+     "out": 0,
+     "direction": null
+    },
+    "mtu": 1500,
+    "description": "test1",
+    "isConfigured": true
+   },
+   {
+    "createdBy": null,
+    "updatedBy": null,
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "createdTime": null,
+    "updatedTime": null,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "id": "9f84ce9f-b5e5-4558-89fe-8a5a5294b69d",
+    "name": "eth1.14",
+    "tunnelInfo": null,
+    "vrrpGroup": null,
+    "vMac": null,
+    "bizType": "InterfaceEthernet",
+    "wlType": "LAN",
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": "IPv4",
+      "servingPublicAddress": null,
+      "ipv4": "11.21.1.14/24",
+      "ipv4External": null,
+      "ipv6": null,
+      "ipv6External": null
+     }
+    ],
+    "vrf": {
+     "id": "f27c750a-f91b-481c-b765-766df0e8bedf",
+     "name": "CU1035_0_260114"
+    },
+    "rate": {
+     "in": 103,
+     "out": 103,
+     "direction": "In/Out"
+    },
+    "mtu": 1500,
+    "description": "CU1035_0 eth1.14",
+    "isConfigured": true
+   },
+   {
+    "createdBy": null,
+    "updatedBy": null,
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "createdTime": null,
+    "updatedTime": null,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "id": "2d3aa5bc-ffb5-4e2e-9ab6-d5f85894eb34",
+    "name": "eth1.188",
+    "tunnelInfo": null,
+    "vrrpGroup": null,
+    "vMac": null,
+    "bizType": "InterfaceEthernet",
+    "wlType": "WAN",
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": "IPv4",
+      "servingPublicAddress": null,
+      "ipv4": "10.208.188.2/30",
+      "ipv4External": null,
+      "ipv6": null,
+      "ipv6External": null
+     }
+    ],
+    "vrf": {
+     "id": null,
+     "name": null
+    },
+    "rate": {
+     "in": 0,
+     "out": 150,
+     "direction": "Out"
+    },
+    "mtu": 1500,
+    "description": "CU8888 eth1.188",
+    "isConfigured": true
+   },
+   {
+    "createdBy": null,
+    "updatedBy": null,
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "createdTime": null,
+    "updatedTime": null,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "id": "1e8e719f-71af-43d2-9909-e585666cfb58",
+    "name": "eth1.2102",
+    "tunnelInfo": null,
+    "vrrpGroup": null,
+    "vMac": null,
+    "bizType": "InterfaceEthernet",
+    "wlType": "LAN",
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": "IPv4",
+      "servingPublicAddress": null,
+      "ipv4": "100.66.2.130/24",
+      "ipv4External": null,
+      "ipv6": null,
+      "ipv6External": null
+     }
+    ],
+    "vrf": {
+     "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+     "name": "CU1015_1_260119"
+    },
+    "rate": {
+     "in": 103,
+     "out": 103,
+     "direction": "In/Out"
+    },
+    "mtu": 1500,
+    "description": "CU1015_1 eth1.2102",
+    "isConfigured": true
+   },
+   {
+    "createdBy": null,
+    "updatedBy": null,
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "createdTime": null,
+    "updatedTime": null,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "id": "2a596037-cae2-4dd7-8798-3158890beaaf",
+    "name": "eth1.7",
+    "tunnelInfo": null,
+    "vrrpGroup": null,
+    "vMac": null,
+    "bizType": "InterfaceEthernet",
+    "wlType": "LAN",
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": "IPv4",
+      "servingPublicAddress": null,
+      "ipv4": "11.21.11.26/24",
+      "ipv4External": null,
+      "ipv6": null,
+      "ipv6External": null
+     }
+    ],
+    "vrf": {
+     "id": "cf7d7b43-3b80-449b-bab6-f63f701a202a",
+     "name": "CU1015_0_260119"
+    },
+    "rate": {
+     "in": 103,
+     "out": 103,
+     "direction": "In/Out"
+    },
+    "mtu": 1500,
+    "description": "CU1015_0 eth1.7",
+    "isConfigured": true
+   },
+   {
+    "createdBy": null,
+    "updatedBy": null,
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "createdTime": null,
+    "updatedTime": null,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "id": "f3f9043a-c963-44fa-ae76-ac3334936583",
+    "name": "ifb0",
+    "tunnelInfo": null,
+    "vrrpGroup": null,
+    "vMac": null,
+    "bizType": "InterfaceInput",
+    "wlType": null,
+    "ipFamily": null,
+    "ipAddresses": [],
+    "vrf": null,
+    "rate": null,
+    "mtu": null,
+    "description": null,
+    "isConfigured": null
+   },
+   {
+    "createdBy": null,
+    "updatedBy": null,
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "createdTime": null,
+    "updatedTime": null,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "id": "8b4e87a1-6d6a-4ce3-b04b-8f02bb2aab3c",
+    "name": "ifb1",
+    "tunnelInfo": null,
+    "vrrpGroup": null,
+    "vMac": null,
+    "bizType": "InterfaceInput",
+    "wlType": null,
+    "ipFamily": null,
+    "ipAddresses": [],
+    "vrf": null,
+    "rate": null,
+    "mtu": null,
+    "description": null,
+    "isConfigured": null
+   },
+   {
+    "createdBy": null,
+    "updatedBy": null,
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "createdTime": null,
+    "updatedTime": null,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "id": "4ae96531-f756-4e1e-a6a8-a6b0b31280a8",
+    "name": "ifb2",
+    "tunnelInfo": null,
+    "vrrpGroup": null,
+    "vMac": null,
+    "bizType": "InterfaceInput",
+    "wlType": null,
+    "ipFamily": null,
+    "ipAddresses": [],
+    "vrf": null,
+    "rate": null,
+    "mtu": null,
+    "description": null,
+    "isConfigured": null
+   },
+   {
+    "createdBy": null,
+    "updatedBy": null,
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "createdTime": null,
+    "updatedTime": null,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "id": "f1c73d6a-ed51-49f9-a776-c80fa44eb4c2",
+    "name": "lo",
+    "tunnelInfo": null,
+    "vrrpGroup": null,
+    "vMac": null,
+    "bizType": "InterfaceLoopback",
+    "wlType": null,
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": null,
+      "servingPublicAddress": null,
+      "ipv4": "3.3.3.25/32",
+      "ipv4External": null,
+      "ipv6": null,
+      "ipv6External": null
+     }
+    ],
+    "vrf": null,
+    "rate": null,
+    "mtu": null,
+    "description": null,
+    "isConfigured": null
+   }
+  ],
+  "vrf": [
+   {
+    "id": "cf7d7b43-3b80-449b-bab6-f63f701a202a",
+    "name": "CU1015_0_260119"
+   },
+   {
+    "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+    "name": "CU1015_1_260119"
+   },
+   {
+    "id": "f27c750a-f91b-481c-b765-766df0e8bedf",
+    "name": "CU1035_0_260114"
+   }
+  ],
+  "deviceInfo": {
+   "devId": "3d24fe04-4b83-4765-99b5-2332d24b4add",
+   "devSn": "0NW5QZWQK61BY",
+   "devModel": "VX",
+   "devAlias": "VX",
+   "nbiUrl": "http://172.17.9.194:3000",
+   "sbiSchema": "2308_enetos.yang",
+   "deviceType": "ecr",
+   "hwCapability": {},
+   "swCapability": {},
+   "cfg": null
+  },
+  "preSharedSecret": "SrVlXoZW5RD8PhAg1SY1y5yw5dAwa7mzhE3A",
+  "isManaged": true,
+  "hasZtnaCtrl": false,
+  "groups": null,
+  "templateId": "1a876665-ee1d-4156-8e30-d89ec22c82c4",
+  "maintenance": null,
+  "configParam": {},
+  "SyncOnNextOnline": null
+ },
+ "listSystemBasic": {
+  "total": 1,
+  "rows": [
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2025-12-15T09:12:01Z",
+    "updatedBy": "rnd@test.com",
+    "updatedTime": "2025-12-15T09:12:02Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "cb5f743a-86fe-4cc8-85e9-a900657bf321",
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "name": "cu-cbgw15",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "hostname": "cu-cbgw15"
+   }
+  ]
+ },
+ "listInterfaceEthernet": {
+  "total": 7,
+  "rows": [
+   {
+    "createdBy": "CBC Connect Core",
+    "createdTime": "2026-11-06T09:54:35Z",
+    "updatedBy": "CBC Connect Core",
+    "updatedTime": "2026-11-06T10:14:07Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "2d3aa5bc-ffb5-4e2e-9ab6-d5f85894eb34",
+    "fullName": "eth1.188",
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "bizType": "InterfaceEthernet",
+    "wlType": "WAN",
+    "vlan": 188,
+    "description": "CU8888 eth1.188",
+    "vrf": {
+     "id": null,
+     "name": "default"
+    },
+    "firewall": null,
+    "tcpMss": null,
+    "rate": {
+     "in": 0,
+     "out": 150,
+     "direction": "Out"
+    },
+    "mtu": 1500,
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": "IPv4",
+      "servingPublicAddress": null,
+      "ipv4": "10.208.188.2/30",
+      "defaultRouteV4": null,
+      "ipv4External": null,
+      "ipv6": null,
+      "defaultRouteV6": null,
+      "ipv6External": null
+     }
+    ],
+    "circuitId": null,
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "name": "eth1",
+    "isConfigured": true
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-01-14T09:49:57Z",
+    "updatedBy": "CBC Connect Core",
+    "updatedTime": "2026-11-05T07:39:25Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "9f84ce9f-b5e5-4558-89fe-8a5a5294b69d",
+    "fullName": "eth1.14",
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "bizType": "InterfaceEthernet",
+    "wlType": "LAN",
+    "vlan": 14,
+    "description": "CU1035_0 eth1.14",
+    "vrf": {
+     "id": "f27c750a-f91b-481c-b765-766df0e8bedf",
+     "name": "CU1035_0_260114"
+    },
+    "firewall": null,
+    "tcpMss": 1280,
+    "rate": {
+     "in": 103,
+     "out": 103,
+     "direction": "In/Out"
+    },
+    "mtu": 1500,
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": "IPv4",
+      "servingPublicAddress": null,
+      "ipv4": "11.21.1.14/24",
+      "defaultRouteV4": null,
+      "ipv4External": null,
+      "ipv6": null,
+      "defaultRouteV6": null,
+      "ipv6External": null
+     }
+    ],
+    "circuitId": null,
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "name": "eth1",
+    "isConfigured": true
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-01-19T03:20:20Z",
+    "updatedBy": "CBC Connect Core",
+    "updatedTime": "2026-11-05T07:39:24Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "1e8e719f-71af-43d2-9909-e585666cfb58",
+    "fullName": "eth1.2102",
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "bizType": "InterfaceEthernet",
+    "wlType": "LAN",
+    "vlan": 2102,
+    "description": "CU1015_1 eth1.2102",
+    "vrf": {
+     "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+     "name": "CU1015_1_260119"
+    },
+    "firewall": null,
+    "tcpMss": 1280,
+    "rate": {
+     "in": 103,
+     "out": 103,
+     "direction": "In/Out"
+    },
+    "mtu": 1500,
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": "IPv4",
+      "servingPublicAddress": null,
+      "ipv4": "100.66.2.130/24",
+      "defaultRouteV4": null,
+      "ipv4External": null,
+      "ipv6": null,
+      "defaultRouteV6": null,
+      "ipv6External": null
+     }
+    ],
+    "circuitId": null,
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "name": "eth1",
+    "isConfigured": true
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-01-19T03:20:19Z",
+    "updatedBy": "CBC Connect Core",
+    "updatedTime": "2026-11-05T07:39:24Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "2a596037-cae2-4dd7-8798-3158890beaaf",
+    "fullName": "eth1.7",
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "bizType": "InterfaceEthernet",
+    "wlType": "LAN",
+    "vlan": 7,
+    "description": "CU1015_0 eth1.7",
+    "vrf": {
+     "id": "cf7d7b43-3b80-449b-bab6-f63f701a202a",
+     "name": "CU1015_0_260119"
+    },
+    "firewall": null,
+    "tcpMss": 1280,
+    "rate": {
+     "in": 103,
+     "out": 103,
+     "direction": "In/Out"
+    },
+    "mtu": 1500,
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": "IPv4",
+      "servingPublicAddress": null,
+      "ipv4": "11.21.11.26/24",
+      "defaultRouteV4": null,
+      "ipv4External": null,
+      "ipv6": null,
+      "defaultRouteV6": null,
+      "ipv6External": null
+     }
+    ],
+    "circuitId": null,
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "name": "eth1",
+    "isConfigured": true
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-03-02T06:11:47Z",
+    "updatedBy": "CBC Connect Core",
+    "updatedTime": "2026-11-05T07:39:24Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "4def6482-fed5-443c-8db8-373d585f7e9d",
+    "fullName": "eth1.13",
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "bizType": "InterfaceEthernet",
+    "wlType": "WAN",
+    "vlan": 13,
+    "description": "test1",
+    "vrf": {
+     "id": null,
+     "name": "default"
+    },
+    "firewall": {
+     "id": "31376fe6-eac4-4bf0-8a4d-2d5463f24168",
+     "name": "0WanFWLocal"
+    },
+    "tcpMss": null,
+    "rate": {
+     "in": 0,
+     "out": 0,
+     "direction": null
+    },
+    "mtu": 1500,
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": null,
+      "servingPublicAddress": null,
+      "ipv4": "1.2.3.4/24",
+      "defaultRouteV4": null,
+      "ipv4External": "5.6.7.8/32",
+      "ipv6": null,
+      "defaultRouteV6": null,
+      "ipv6External": null
+     }
+    ],
+    "circuitId": null,
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "name": "eth1",
+    "isConfigured": true
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2025-12-15T09:12:01Z",
+    "updatedBy": "rnd@test.com",
+    "updatedTime": "2026-03-03T09:30:56Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "0722ac02-0415-4e03-b64a-cd2f051b36af",
+    "fullName": "eth0",
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "bizType": "InterfaceEthernet",
+    "wlType": "WAN",
+    "vlan": null,
+    "description": null,
+    "vrf": {
+     "id": null,
+     "name": "default"
+    },
+    "firewall": null,
+    "tcpMss": null,
+    "rate": {
+     "in": 0,
+     "out": 0,
+     "direction": null
+    },
+    "mtu": 1500,
+    "ipFamily": "IPv4",
+    "ipAddresses": [
+     {
+      "ipFamily": null,
+      "servingPublicAddress": null,
+      "ipv4": "172.17.12.15/24",
+      "defaultRouteV4": null,
+      "ipv4External": "12.17.12.15/32",
+      "ipv6": null,
+      "defaultRouteV6": null,
+      "ipv6External": null
+     }
+    ],
+    "circuitId": null,
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "name": "eth0",
+    "isConfigured": true
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2025-12-15T09:12:01Z",
+    "updatedBy": "rnd@test.com",
+    "updatedTime": "2025-12-15T09:12:02Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "93691114-5987-4e1e-86cb-5a4b650419b1",
+    "fullName": "eth1",
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "bizType": "InterfaceEthernet",
+    "wlType": null,
+    "vlan": null,
+    "description": null,
+    "vrf": {
+     "id": null,
+     "name": "default"
+    },
+    "firewall": null,
+    "tcpMss": null,
+    "rate": {
+     "in": 0,
+     "out": 0,
+     "direction": null
+    },
+    "mtu": null,
+    "ipFamily": null,
+    "ipAddresses": [],
+    "circuitId": null,
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "name": "eth1",
+    "isConfigured": true
+   }
+  ]
+ },
+ "listConnection": {
+  "total": 11,
+  "rows": [
+   {
+    "createdBy": "rnd@test.com",
+    "updatedBy": "rnd@test.com",
+    "createdTime": "2026-09-16T10:26:44Z",
+    "updatedTime": "2026-09-16T10:26:46Z",
+    "additionalInfo": {
+     "organizationName": "CU1015251216"
+    },
+    "id": "b07684fe-7739-4598-ac39-d7fc6f298022",
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0005-to-cu-cbgw15_2",
+    "ipFamily": "IPv4",
+    "autoAlloc": {
+     "ipv4": true,
+     "ipv6": false
+    },
+    "aaNode": {
+     "id": "acbafbd4-2d0e-44d2-9d36-4f29a0527e7e",
+     "name": "CU1015-CB-CPE-CU1015ENETLITE0005",
+     "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+    },
+    "aaTunnel": {
+     "ipv4": "101.0.0.41/30",
+     "ipv6": null
+    },
+    "zzNode": {
+     "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+     "name": "cu-cbgw15",
+     "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+    },
+    "zzTunnel": {
+     "ipv4": "101.0.0.42/30",
+     "ipv6": null
+    },
+    "bizType": "Connection",
+    "rate": 2,
+    "peerMonitor": true,
+    "description": "测试2-1",
+    "circuitId": null,
+    "protocol": {
+     "id": "6b891e58-89bc-4bae-8544-f34733caa4d2",
+     "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0005-to-cu-cbgw15_2-GRE",
+     "type": "GRE"
+    },
+    "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0",
+    "ipmList": [
+     {
+      "id": "8216ef07-75c6-42af-8826-191825ddbca6",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0005-to-cu-cbgw15_2_A",
+      "nodeId": "acbafbd4-2d0e-44d2-9d36-4f29a0527e7e",
+      "type": "overlay",
+      "lostRate": null
+     },
+     {
+      "id": "3af4fc4a-be25-4fb8-ae58-be7fcac29b95",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0005-to-cu-cbgw15_2_U1",
+      "nodeId": "acbafbd4-2d0e-44d2-9d36-4f29a0527e7e",
+      "type": "underlay",
+      "lostRate": null
+     },
+     {
+      "id": "a8f72ebe-70c4-4fdb-b347-26a89438126a",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0005-to-cu-cbgw15_2_Z",
+      "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+      "type": "overlay",
+      "lostRate": "100.00"
+     }
+    ],
+    "isCheckConnectionDown": true
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "updatedBy": "rnd@test.com",
+    "createdTime": "2026-09-16T10:26:34Z",
+    "updatedTime": "2026-09-16T10:26:39Z",
+    "additionalInfo": {
+     "organizationName": "CU1015251216"
+    },
+    "id": "7af278f7-696f-40d1-9041-376e7db58a8e",
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0005-to-cu-cbgw15_1",
+    "ipFamily": "IPv4",
+    "autoAlloc": {
+     "ipv4": true,
+     "ipv6": false
+    },
+    "aaNode": {
+     "id": "acbafbd4-2d0e-44d2-9d36-4f29a0527e7e",
+     "name": "CU1015-CB-CPE-CU1015ENETLITE0005",
+     "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+    },
+    "aaTunnel": {
+     "ipv4": "10.10.0.25/30",
+     "ipv6": null
+    },
+    "zzNode": {
+     "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+     "name": "cu-cbgw15",
+     "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+    },
+    "zzTunnel": {
+     "ipv4": "10.10.0.26/30",
+     "ipv6": null
+    },
+    "bizType": "Connection",
+    "rate": 2,
+    "peerMonitor": true,
+    "description": "测试1-0",
+    "circuitId": null,
+    "protocol": {
+     "id": "a53780a0-0b85-47f6-8d87-4ac4e54108ff",
+     "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0005-to-cu-cbgw15_1-GRE-Over-IPSec",
+     "type": "GOI"
+    },
+    "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0",
+    "ipmList": [
+     {
+      "id": "eff0bf3b-1633-44af-a185-cced498a4493",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0005-to-cu-cbgw15_1_A",
+      "nodeId": "acbafbd4-2d0e-44d2-9d36-4f29a0527e7e",
+      "type": "overlay",
+      "lostRate": null
+     },
+     {
+      "id": "511f8d8e-4cb8-4213-918a-16c2cd3bdad0",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0005-to-cu-cbgw15_1_U1",
+      "nodeId": "acbafbd4-2d0e-44d2-9d36-4f29a0527e7e",
+      "type": "underlay",
+      "lostRate": null
+     },
+     {
+      "id": "7ea18285-56b3-4d5b-af8c-2b13a4cac25b",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0005-to-cu-cbgw15_1_Z",
+      "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+      "type": "overlay",
+      "lostRate": "100.00"
+     }
+    ],
+    "isCheckConnectionDown": true
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "updatedBy": "rnd@test.com",
+    "createdTime": "2026-09-16T10:25:58Z",
+    "updatedTime": "2026-09-16T10:26:00Z",
+    "additionalInfo": {
+     "organizationName": "CU1015251216"
+    },
+    "id": "e1ae99e0-3731-499a-ac89-6f025037d958",
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0004-to-cu-cbgw15_2",
+    "ipFamily": "IPv4",
+    "autoAlloc": {
+     "ipv4": true,
+     "ipv6": false
+    },
+    "aaNode": {
+     "id": "e7915e75-b8af-4f6b-b8a7-284e4fba8ca7",
+     "name": "CU1015-CB-CPE-CU1015ENETLITE0004",
+     "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+    },
+    "aaTunnel": {
+     "ipv4": "192.0.0.21/30",
+     "ipv6": null
+    },
+    "zzNode": {
+     "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+     "name": "cu-cbgw15",
+     "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+    },
+    "zzTunnel": {
+     "ipv4": "192.0.0.22/30",
+     "ipv6": null
+    },
+    "bizType": "Connection",
+    "rate": 2,
+    "peerMonitor": true,
+    "description": "测试2-1",
+    "circuitId": null,
+    "protocol": {
+     "id": "eec44380-f591-485a-9de7-1ee046b02e6c",
+     "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0004-to-cu-cbgw15_2-GRE",
+     "type": "GRE"
+    },
+    "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0",
+    "ipmList": [
+     {
+      "id": "a5aa5c6c-d29e-46e7-84c2-769a94924c87",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0004-to-cu-cbgw15_2_Z",
+      "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+      "type": "overlay",
+      "lostRate": "100.00"
+     },
+     {
+      "id": "9426bc0d-759a-47b8-a18c-fc87fb1924bc",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0004-to-cu-cbgw15_2_A",
+      "nodeId": "e7915e75-b8af-4f6b-b8a7-284e4fba8ca7",
+      "type": "overlay",
+      "lostRate": null
+     },
+     {
+      "id": "6a3b0746-29bc-4701-a6e6-bcaf21c42c60",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0004-to-cu-cbgw15_2_U1",
+      "nodeId": "e7915e75-b8af-4f6b-b8a7-284e4fba8ca7",
+      "type": "underlay",
+      "lostRate": null
+     }
+    ],
+    "isCheckConnectionDown": true
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "updatedBy": "rnd@test.com",
+    "createdTime": "2026-09-16T10:25:47Z",
+    "updatedTime": "2026-09-16T10:25:53Z",
+    "additionalInfo": {
+     "organizationName": "CU1015251216"
+    },
+    "id": "e69fd1b6-1632-488b-922d-677cff52d422",
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0004-to-cu-cbgw15_1",
+    "ipFamily": "IPv4",
+    "autoAlloc": {
+     "ipv4": true,
+     "ipv6": false
+    },
+    "aaNode": {
+     "id": "e7915e75-b8af-4f6b-b8a7-284e4fba8ca7",
+     "name": "CU1015-CB-CPE-CU1015ENETLITE0004",
+     "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+    },
+    "aaTunnel": {
+     "ipv4": "192.166.55.241/30",
+     "ipv6": null
+    },
+    "zzNode": {
+     "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+     "name": "cu-cbgw15",
+     "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+    },
+    "zzTunnel": {
+     "ipv4": "192.166.55.242/30",
+     "ipv6": null
+    },
+    "bizType": "Connection",
+    "rate": 2,
+    "peerMonitor": true,
+    "description": "测试1-0",
+    "circuitId": null,
+    "protocol": {
+     "id": "64ff0b16-3b4c-49b4-8ae4-4cefcfd5157a",
+     "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0004-to-cu-cbgw15_1-GRE-Over-IPSec",
+     "type": "GOI"
+    },
+    "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0",
+    "ipmList": [
+     {
+      "id": "b420d445-7e23-48fa-9e1c-4ab669c4e198",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0004-to-cu-cbgw15_1_Z",
+      "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+      "type": "overlay",
+      "lostRate": "100.00"
+     },
+     {
+      "id": "7db28dfc-3849-457e-a958-a4338910702b",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0004-to-cu-cbgw15_1_U1",
+      "nodeId": "e7915e75-b8af-4f6b-b8a7-284e4fba8ca7",
+      "type": "underlay",
+      "lostRate": null
+     },
+     {
+      "id": "82c0fc22-c546-4aa5-ade6-81d51cf91113",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0004-to-cu-cbgw15_1_A",
+      "nodeId": "e7915e75-b8af-4f6b-b8a7-284e4fba8ca7",
+      "type": "overlay",
+      "lostRate": null
+     }
+    ],
+    "isCheckConnectionDown": true
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "updatedBy": "rnd@test.com",
+    "createdTime": "2026-08-26T06:36:43Z",
+    "updatedTime": "2026-08-26T06:36:46Z",
+    "additionalInfo": {
+     "organizationName": "CU1015251216"
+    },
+    "id": "e85cb693-90a5-4315-a390-d64772a9e967",
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0003-to-cu-cbgw15_2",
+    "ipFamily": "IPv4",
+    "autoAlloc": {
+     "ipv4": true,
+     "ipv6": false
+    },
+    "aaNode": {
+     "id": "0cfa44bf-2ca4-40d2-92e4-486f58de307d",
+     "name": "CU1015-CB-CPE-CU1015ENETLITE0003",
+     "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+    },
+    "aaTunnel": {
+     "ipv4": "101.0.0.13/30",
+     "ipv6": null
+    },
+    "zzNode": {
+     "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+     "name": "cu-cbgw15",
+     "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+    },
+    "zzTunnel": {
+     "ipv4": "101.0.0.14/30",
+     "ipv6": null
+    },
+    "bizType": "Connection",
+    "rate": 2,
+    "peerMonitor": true,
+    "description": "测试2-1",
+    "circuitId": null,
+    "protocol": {
+     "id": "963b600b-ed89-4f4c-bdb8-6f3957ab97f7",
+     "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0003-to-cu-cbgw15_2-GRE",
+     "type": "GRE"
+    },
+    "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0",
+    "ipmList": [
+     {
+      "id": "354da1e4-caef-4dde-993a-4990b17e706b",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0003-to-cu-cbgw15_2_U1",
+      "nodeId": "0cfa44bf-2ca4-40d2-92e4-486f58de307d",
+      "type": "underlay",
+      "lostRate": null
+     },
+     {
+      "id": "b1805714-a4c2-4049-8746-e909158e9a19",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0003-to-cu-cbgw15_2_Z",
+      "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+      "type": "overlay",
+      "lostRate": "100.00"
+     },
+     {
+      "id": "54694a6a-a10c-4d8c-b74c-30a93340ef8f",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0003-to-cu-cbgw15_2_A",
+      "nodeId": "0cfa44bf-2ca4-40d2-92e4-486f58de307d",
+      "type": "overlay",
+      "lostRate": null
+     }
+    ],
+    "isCheckConnectionDown": true
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "updatedBy": "rnd@test.com",
+    "createdTime": "2026-08-26T06:36:33Z",
+    "updatedTime": "2026-08-26T06:36:39Z",
+    "additionalInfo": {
+     "organizationName": "CU1015251216"
+    },
+    "id": "eb877e38-ec57-48fa-88ca-be05394aa871",
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0003-to-cu-cbgw15_1",
+    "ipFamily": "IPv4",
+    "autoAlloc": {
+     "ipv4": true,
+     "ipv6": false
+    },
+    "aaNode": {
+     "id": "0cfa44bf-2ca4-40d2-92e4-486f58de307d",
+     "name": "CU1015-CB-CPE-CU1015ENETLITE0003",
+     "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+    },
+    "aaTunnel": {
+     "ipv4": "12.13.14.157/30",
+     "ipv6": null
+    },
+    "zzNode": {
+     "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+     "name": "cu-cbgw15",
+     "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+    },
+    "zzTunnel": {
+     "ipv4": "12.13.14.158/30",
+     "ipv6": null
+    },
+    "bizType": "Connection",
+    "rate": 2,
+    "peerMonitor": true,
+    "description": "测试1-0",
+    "circuitId": null,
+    "protocol": {
+     "id": "457b3c6f-6221-4376-8ddc-64b60f0e009d",
+     "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0003-to-cu-cbgw15_1-GRE-Over-IPSec",
+     "type": "GOI"
+    },
+    "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0",
+    "ipmList": [
+     {
+      "id": "58a409f2-10f8-449b-8d26-20a3860aa17f",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0003-to-cu-cbgw15_1_U1",
+      "nodeId": "0cfa44bf-2ca4-40d2-92e4-486f58de307d",
+      "type": "underlay",
+      "lostRate": null
+     },
+     {
+      "id": "40ad462c-b644-4239-8aab-ac04bd23b17d",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0003-to-cu-cbgw15_1_A",
+      "nodeId": "0cfa44bf-2ca4-40d2-92e4-486f58de307d",
+      "type": "overlay",
+      "lostRate": null
+     },
+     {
+      "id": "1088834a-346e-4c82-90e0-5119292d5b86",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0003-to-cu-cbgw15_1_Z",
+      "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+      "type": "overlay",
+      "lostRate": "100.00"
+     }
+    ],
+    "isCheckConnectionDown": true
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "updatedBy": "rnd@test.com",
+    "createdTime": "2026-08-05T10:13:24Z",
+    "updatedTime": "2026-08-05T10:13:26Z",
+    "additionalInfo": {
+     "organizationName": "CU1015251216"
+    },
+    "id": "1b75186b-1a7a-42c0-8607-ff21a64a5b64",
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0002-to-cu-cbgw15_2",
+    "ipFamily": "IPv4",
+    "autoAlloc": {
+     "ipv4": true,
+     "ipv6": false
+    },
+    "aaNode": {
+     "id": "04ed9265-5889-441b-a237-fe078c5f3c8b",
+     "name": "CU1015-CB-CPE-CU1015ENETLITE0002",
+     "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+    },
+    "aaTunnel": {
+     "ipv4": "182.12.3.1/30",
+     "ipv6": null
+    },
+    "zzNode": {
+     "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+     "name": "cu-cbgw15",
+     "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+    },
+    "zzTunnel": {
+     "ipv4": "182.12.3.2/30",
+     "ipv6": null
+    },
+    "bizType": "Connection",
+    "rate": 2,
+    "peerMonitor": true,
+    "description": "测试2-1",
+    "circuitId": null,
+    "protocol": {
+     "id": "d5b17849-634f-4ae8-9fac-5e0594f77aed",
+     "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0002-to-cu-cbgw15_2-GRE",
+     "type": "GRE"
+    },
+    "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0",
+    "ipmList": [
+     {
+      "id": "807da2dc-67d8-4b58-9dd7-5cf2cfdcbbac",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0002-to-cu-cbgw15_2_A",
+      "nodeId": "04ed9265-5889-441b-a237-fe078c5f3c8b",
+      "type": "overlay",
+      "lostRate": null
+     },
+     {
+      "id": "200c3742-53be-461b-bd31-0504a2ccaceb",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0002-to-cu-cbgw15_2_U1",
+      "nodeId": "04ed9265-5889-441b-a237-fe078c5f3c8b",
+      "type": "underlay",
+      "lostRate": null
+     },
+     {
+      "id": "60ed06f5-7ec1-4818-9162-b54989cebe3b",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0002-to-cu-cbgw15_2_Z",
+      "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+      "type": "overlay",
+      "lostRate": "100.00"
+     }
+    ],
+    "isCheckConnectionDown": true
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "updatedBy": "rnd@test.com",
+    "createdTime": "2026-08-05T10:13:11Z",
+    "updatedTime": "2026-08-05T10:13:19Z",
+    "additionalInfo": {
+     "organizationName": "CU1015251216"
+    },
+    "id": "2d18e060-3de0-4ef7-a836-3ff5024252e9",
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0002-to-cu-cbgw15_1",
+    "ipFamily": "IPv4",
+    "autoAlloc": {
+     "ipv4": true,
+     "ipv6": false
+    },
+    "aaNode": {
+     "id": "04ed9265-5889-441b-a237-fe078c5f3c8b",
+     "name": "CU1015-CB-CPE-CU1015ENETLITE0002",
+     "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+    },
+    "aaTunnel": {
+     "ipv4": "192.165.55.177/30",
+     "ipv6": null
+    },
+    "zzNode": {
+     "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+     "name": "cu-cbgw15",
+     "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+    },
+    "zzTunnel": {
+     "ipv4": "192.165.55.178/30",
+     "ipv6": null
+    },
+    "bizType": "Connection",
+    "rate": 2,
+    "peerMonitor": true,
+    "description": "测试1-0",
+    "circuitId": null,
+    "protocol": {
+     "id": "75b11c96-1a7f-4cc5-af05-d94e6209a88e",
+     "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0002-to-cu-cbgw15_1-GRE-Over-IPSec",
+     "type": "GOI"
+    },
+    "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0",
+    "ipmList": [
+     {
+      "id": "4d88ee64-53fb-4c5c-8eca-6661cb1f52b9",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0002-to-cu-cbgw15_1_A",
+      "nodeId": "04ed9265-5889-441b-a237-fe078c5f3c8b",
+      "type": "overlay",
+      "lostRate": null
+     },
+     {
+      "id": "27bf5023-89c6-402d-8345-e252dbe70222",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0002-to-cu-cbgw15_1_Z",
+      "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+      "type": "overlay",
+      "lostRate": "100.00"
+     },
+     {
+      "id": "bb4807ea-521c-4271-b38f-f0a4516d9f50",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0002-to-cu-cbgw15_1_U1",
+      "nodeId": "04ed9265-5889-441b-a237-fe078c5f3c8b",
+      "type": "underlay",
+      "lostRate": null
+     }
+    ],
+    "isCheckConnectionDown": true
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "updatedBy": "rnd@test.com",
+    "createdTime": "2026-08-05T09:11:31Z",
+    "updatedTime": "2026-08-05T09:11:33Z",
+    "additionalInfo": {
+     "organizationName": "CU1015251216"
+    },
+    "id": "f4ab5cc6-9ad1-43d6-ab0a-0728e41f37e3",
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETOS0001-to-cu-cbgw15_2",
+    "ipFamily": "IPv4",
+    "autoAlloc": {
+     "ipv4": true,
+     "ipv6": false
+    },
+    "aaNode": {
+     "id": "1e3c0c8d-1ebc-4b91-bccd-3d85fd5039a9",
+     "name": "CU1015-CB-CPE-CU1015ENETOS0001",
+     "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+    },
+    "aaTunnel": {
+     "ipv4": "192.0.0.5/30",
+     "ipv6": null
+    },
+    "zzNode": {
+     "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+     "name": "cu-cbgw15",
+     "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+    },
+    "zzTunnel": {
+     "ipv4": "192.0.0.6/30",
+     "ipv6": null
+    },
+    "bizType": "Connection",
+    "rate": 2,
+    "peerMonitor": true,
+    "description": "测试2-1",
+    "circuitId": null,
+    "protocol": {
+     "id": "690b52c6-a5a3-4d0a-9380-bdf97f247764",
+     "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETOS0001-to-cu-cbgw15_2-GRE",
+     "type": "GRE"
+    },
+    "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0",
+    "ipmList": [
+     {
+      "id": "7b99b8ae-d15d-445a-a207-0c8c6bf8b3b0",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETOS0001-to-cu-cbgw15_2_A",
+      "nodeId": "1e3c0c8d-1ebc-4b91-bccd-3d85fd5039a9",
+      "type": "overlay",
+      "lostRate": null
+     },
+     {
+      "id": "af3e78d6-0942-43a3-aacf-af273dad2e04",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETOS0001-to-cu-cbgw15_2_U1",
+      "nodeId": "1e3c0c8d-1ebc-4b91-bccd-3d85fd5039a9",
+      "type": "underlay",
+      "lostRate": null
+     },
+     {
+      "id": "e731c364-c214-480a-ba9c-19ade32c69d1",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETOS0001-to-cu-cbgw15_2_Z",
+      "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+      "type": "overlay",
+      "lostRate": "100.00"
+     }
+    ],
+    "isCheckConnectionDown": true
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "updatedBy": "rnd@test.com",
+    "createdTime": "2026-08-05T09:11:19Z",
+    "updatedTime": "2026-08-05T09:11:26Z",
+    "additionalInfo": {
+     "organizationName": "CU1015251216"
+    },
+    "id": "28bd92bb-cb61-4c02-96d6-10dfd1cdbcbc",
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETOS0001-to-cu-cbgw15_1",
+    "ipFamily": "IPv4",
+    "autoAlloc": {
+     "ipv4": true,
+     "ipv6": false
+    },
+    "aaNode": {
+     "id": "1e3c0c8d-1ebc-4b91-bccd-3d85fd5039a9",
+     "name": "CU1015-CB-CPE-CU1015ENETOS0001",
+     "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+    },
+    "aaTunnel": {
+     "ipv4": "192.165.55.173/30",
+     "ipv6": null
+    },
+    "zzNode": {
+     "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+     "name": "cu-cbgw15",
+     "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+    },
+    "zzTunnel": {
+     "ipv4": "192.165.55.174/30",
+     "ipv6": null
+    },
+    "bizType": "Connection",
+    "rate": 2,
+    "peerMonitor": true,
+    "description": "测试1-0",
+    "circuitId": null,
+    "protocol": {
+     "id": "f2518eca-a818-4bb8-9f03-d97625c5ce4d",
+     "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETOS0001-to-cu-cbgw15_1-GRE-Over-IPSec",
+     "type": "GOI"
+    },
+    "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0",
+    "ipmList": [
+     {
+      "id": "b16a93d9-137f-48cf-a667-75b384b7e4cb",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETOS0001-to-cu-cbgw15_1_Z",
+      "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+      "type": "overlay",
+      "lostRate": "100.00"
+     },
+     {
+      "id": "bc075468-7854-4854-8628-096e633538ad",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETOS0001-to-cu-cbgw15_1_A",
+      "nodeId": "1e3c0c8d-1ebc-4b91-bccd-3d85fd5039a9",
+      "type": "overlay",
+      "lostRate": null
+     },
+     {
+      "id": "3db4b42b-9459-48a8-833a-39d94f5c8164",
+      "name": "IPM4CB_CU1015_CU1015-CB-CPE-CU1015ENETOS0001-to-cu-cbgw15_1_U1",
+      "nodeId": "1e3c0c8d-1ebc-4b91-bccd-3d85fd5039a9",
+      "type": "underlay",
+      "lostRate": null
+     }
+    ],
+    "isCheckConnectionDown": true
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "updatedBy": "rnd@test.com",
+    "createdTime": "2026-03-03T10:07:09Z",
+    "updatedTime": "2026-03-03T10:16:12Z",
+    "additionalInfo": {
+     "organizationName": "CU Fabric"
+    },
+    "id": "5a8d9937-7066-434b-8928-cd1acb461637",
+    "name": "cu-cbgw15-To-mxlTest6",
+    "ipFamily": "IPv4",
+    "autoAlloc": {
+     "ipv4": true,
+     "ipv6": false
+    },
+    "aaNode": {
+     "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+     "name": "cu-cbgw15",
+     "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+    },
+    "aaTunnel": {
+     "ipv4": "12.13.14.213/30",
+     "ipv6": null
+    },
+    "zzNode": {
+     "id": "33623b03-1c84-44d6-85b9-0ed223dc2932",
+     "name": "mxlTest6-6-6",
+     "organizationId": "2cb246b4-2839-11ed-a93a-0050568d69ef"
+    },
+    "zzTunnel": {
+     "ipv4": "12.13.14.214/30",
+     "ipv6": null
+    },
+    "bizType": "Connection",
+    "rate": 0,
+    "peerMonitor": true,
+    "description": "133",
+    "circuitId": "123",
+    "protocol": {
+     "id": "114f9133-424a-4fc9-9352-f671b58c577b",
+     "name": "cu-cbgw15-To-mxlTest6-GRE-Over-IPSec",
+     "type": "GOI"
+    },
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "ipmList": [
+     {
+      "id": "5f00de0c-1866-41d9-a01f-7df6557bdfb7",
+      "name": "IPM4cu-cbgw15-To-mxlTest6_Z",
+      "nodeId": "33623b03-1c84-44d6-85b9-0ed223dc2932",
+      "type": "overlay",
+      "lostRate": null
+     },
+     {
+      "id": "a4537095-6747-4d92-90b4-7571a10f1ddf",
+      "name": "IPM4cu-cbgw15-To-mxlTest6_A",
+      "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+      "type": "overlay",
+      "lostRate": "100.00"
+     },
+     {
+      "id": "bf185668-78ea-4df0-ab9c-b830c2fb4116",
+      "name": "IPM4cu-cbgw15-To-mxlTest6_U1",
+      "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+      "type": "underlay",
+      "lostRate": "100.00"
+     }
+    ],
+    "isCheckConnectionDown": true
+   }
+  ]
+ },
+ "listConnectionProtocol": {
+  "total": 11,
+  "rows": [
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-09-16T10:26:46Z",
+    "updatedBy": "rnd@test.com",
+    "updatedTime": "2026-09-16T10:26:46Z",
+    "additionalInfo": {
+     "connectionProtocolId": "6b891e58-89bc-4bae-8544-f34733caa4d2",
+     "ipmGroupNum": "1",
+     "organizationName": "CU1015251216"
+    },
+    "id": "6b891e58-89bc-4bae-8544-f34733caa4d2",
+    "connection": {
+     "id": "b07684fe-7739-4598-ac39-d7fc6f298022",
+     "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0005-to-cu-cbgw15_2"
+    },
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0005-to-cu-cbgw15_2-GRE",
+    "aaNode": {
+     "id": "acbafbd4-2d0e-44d2-9d36-4f29a0527e7e",
+     "name": "CU1015-CB-CPE-CU1015ENETLITE0005",
+     "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+    },
+    "zzNode": {
+     "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+     "name": "cu-cbgw15",
+     "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+    },
+    "aaTunnel": {
+     "id": "8478ef2c-bad8-4d97-b6f0-95c2c6b56c7c",
+     "name": "tun1",
+     "vrf": {
+      "id": null,
+      "name": "default"
+     },
+     "ipv4": "101.0.0.41/30",
+     "ipv6": null
+    },
+    "zzTunnel": {
+     "id": "08fc5472-d6ce-49b4-be43-d41eb3238447",
+     "name": "tun10",
+     "vrf": {
+      "id": "cf7d7b43-3b80-449b-bab6-f63f701a202a",
+      "name": "CU1015_0_260119"
+     },
+     "ipv4": "101.0.0.42/30",
+     "ipv6": null
+    },
+    "protocol": {
+     "type": "GRE",
+     "greOverIpsec": null,
+     "openvpn": null,
+     "gre": {
+      "aaEndPoint": {
+       "tunnel": {
+        "id": "8478ef2c-bad8-4d97-b6f0-95c2c6b56c7c",
+        "name": "tun1",
+        "ipAddresses": [
+         {
+          "ipv4": "101.0.0.41/30",
+          "ipv6": null
+         }
+        ],
+        "vrf": {
+         "id": null,
+         "name": "default"
+        },
+        "node": {
+         "id": "acbafbd4-2d0e-44d2-9d36-4f29a0527e7e",
+         "name": "CU1015-CB-CPE-CU1015ENETLITE0005",
+         "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+        }
+       },
+       "greParam": {
+        "localIp": {
+         "id": "13aca2c1-d260-4058-98ca-35744b5136f1",
+         "prefix": "172.100.8.115/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1001010
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": {
+        "id": "08fc5472-d6ce-49b4-be43-d41eb3238447",
+        "name": "tun10",
+        "ipAddresses": [
+         {
+          "ipv4": "101.0.0.42/30",
+          "ipv6": null
+         }
+        ],
+        "vrf": {
+         "id": "cf7d7b43-3b80-449b-bab6-f63f701a202a",
+         "name": "CU1015_0_260119"
+        },
+        "node": {
+         "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+         "name": "cu-cbgw15",
+         "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+        }
+       },
+       "greParam": {
+        "localIp": {
+         "id": "f1c73d6a-ed51-49f9-a776-c80fa44eb4c2",
+         "prefix": "3.3.3.25/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1001010
+       }
+      },
+      "advConf": {
+       "commonAdvConf": {
+        "tcpMss": null,
+        "mtu": 1440
+       }
+      }
+     },
+     "ipsec": null,
+     "ipip6": null,
+     "fec": null,
+     "highPerformance": null,
+     "eplOverIpsec": null,
+     "epl": null,
+     "vxlan": null
+    },
+    "description": null,
+    "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0",
+    "ipmList": [],
+    "connectionCfg": {
+     "ipFamily": "IPv4",
+     "autoAlloc": {
+      "ipv4": true,
+      "ipv6": false
+     },
+     "rate": 2,
+     "peerMonitor": true,
+     "circuitId": null
+    }
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-09-16T10:26:39Z",
+    "updatedBy": "rnd@test.com",
+    "updatedTime": "2026-09-16T10:26:39Z",
+    "additionalInfo": {
+     "ipmGroupNum": "1",
+     "connectionProtocolId": "a53780a0-0b85-47f6-8d87-4ac4e54108ff",
+     "organizationName": "CU1015251216"
+    },
+    "id": "a53780a0-0b85-47f6-8d87-4ac4e54108ff",
+    "connection": {
+     "id": "7af278f7-696f-40d1-9041-376e7db58a8e",
+     "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0005-to-cu-cbgw15_1"
+    },
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0005-to-cu-cbgw15_1-GRE-Over-IPSec",
+    "aaNode": {
+     "id": "acbafbd4-2d0e-44d2-9d36-4f29a0527e7e",
+     "name": "CU1015-CB-CPE-CU1015ENETLITE0005",
+     "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+    },
+    "zzNode": {
+     "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+     "name": "cu-cbgw15",
+     "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+    },
+    "aaTunnel": {
+     "id": "7089d1f1-c830-40a1-ae31-bedabb68c817",
+     "name": "tun0",
+     "vrf": {
+      "id": null,
+      "name": "default"
+     },
+     "ipv4": "10.10.0.25/30",
+     "ipv6": null
+    },
+    "zzTunnel": {
+     "id": "4042cb4d-4000-4636-83e9-7ffa7ef3341b",
+     "name": "tun9",
+     "vrf": {
+      "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+      "name": "CU1015_1_260119"
+     },
+     "ipv4": "10.10.0.26/30",
+     "ipv6": null
+    },
+    "protocol": {
+     "type": "GOI",
+     "greOverIpsec": {
+      "aaEndPoint": {
+       "tunnel": [
+        {
+         "id": "7089d1f1-c830-40a1-ae31-bedabb68c817",
+         "name": "tun0",
+         "ipAddresses": [
+          {
+           "ipv4": "10.10.0.25/30",
+           "ipv6": null
+          }
+         ],
+         "vrf": {
+          "id": null,
+          "name": "default"
+         },
+         "node": {
+          "id": "acbafbd4-2d0e-44d2-9d36-4f29a0527e7e",
+          "name": "CU1015-CB-CPE-CU1015ENETLITE0005",
+          "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+         }
+        }
+       ],
+       "greParam": {
+        "localIp": {
+         "id": "13aca2c1-d260-4058-98ca-35744b5136f1",
+         "prefix": "172.100.8.115/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1000009
+       },
+       "ipsecParam": {
+        "type": "policy-based",
+        "localAuthId": "e6dfab80-5a46-44f4-ade6-d8cafbee8877",
+        "localInterfaces": [
+         {
+          "id": "1243cc63-741d-4dde-a309-4a077f4c380c",
+          "prefix": "dhcp",
+          "name": "wan0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "d42e73a4-1598-4581-a696-b6c77a2e3b90",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "1a475273-1708-4ebc-85f4-06126748d11a",
+         "name": "AES256-SHA1-2-3600"
+        },
+        "connectionType": "initiate"
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": [
+        {
+         "id": "4042cb4d-4000-4636-83e9-7ffa7ef3341b",
+         "name": "tun9",
+         "ipAddresses": [
+          {
+           "ipv4": "10.10.0.26/30",
+           "ipv6": null
+          }
+         ],
+         "vrf": {
+          "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+          "name": "CU1015_1_260119"
+         },
+         "node": {
+          "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+          "name": "cu-cbgw15",
+          "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+         }
+        }
+       ],
+       "greParam": {
+        "localIp": {
+         "id": "f1c73d6a-ed51-49f9-a776-c80fa44eb4c2",
+         "prefix": "3.3.3.25/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1000009
+       },
+       "ipsecParam": {
+        "type": "policy-based",
+        "localAuthId": "35995ced-a98c-4784-981c-4ed8a9b6d6f2",
+        "localInterfaces": [
+         {
+          "id": "0722ac02-0415-4e03-b64a-cd2f051b36af",
+          "prefix": "172.17.12.15/24",
+          "name": "eth0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "8bdae1ff-b951-475f-a9aa-456ae80f4fa1",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "a8f15215-8967-40ce-8b6c-90a143ff1ae7",
+         "name": "AES256-SHA1-2-3600"
+        },
+        "connectionType": "respond"
+       }
+      },
+      "advConf": {
+       "ipsecAdvConf": {
+        "enhancedDpdAction": {
+         "enabled": true,
+         "interval": 120,
+         "multiplier": 6,
+         "track": {
+          "id": "584df168-ea20-47cb-8c03-0e9f2c86507c",
+          "trackId": 101
+         }
+        }
+       },
+       "commonAdvConf": {
+        "tcpMss": null,
+        "mtu": 1459
+       }
+      }
+     },
+     "openvpn": null,
+     "gre": {
+      "aaEndPoint": {
+       "tunnel": {
+        "id": "7089d1f1-c830-40a1-ae31-bedabb68c817",
+        "name": "tun0",
+        "ipAddresses": [
+         {
+          "ipv4": "10.10.0.25/30",
+          "ipv6": null
+         }
+        ],
+        "vrf": {
+         "id": null,
+         "name": "default"
+        },
+        "node": {
+         "id": "acbafbd4-2d0e-44d2-9d36-4f29a0527e7e",
+         "name": "CU1015-CB-CPE-CU1015ENETLITE0005",
+         "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+        }
+       },
+       "greParam": {
+        "localIp": {
+         "id": "13aca2c1-d260-4058-98ca-35744b5136f1",
+         "prefix": "172.100.8.115/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1000009
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": {
+        "id": "4042cb4d-4000-4636-83e9-7ffa7ef3341b",
+        "name": "tun9",
+        "ipAddresses": [
+         {
+          "ipv4": "10.10.0.26/30",
+          "ipv6": null
+         }
+        ],
+        "vrf": {
+         "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+         "name": "CU1015_1_260119"
+        },
+        "node": {
+         "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+         "name": "cu-cbgw15",
+         "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+        }
+       },
+       "greParam": {
+        "localIp": {
+         "id": "f1c73d6a-ed51-49f9-a776-c80fa44eb4c2",
+         "prefix": "3.3.3.25/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1000009
+       }
+      },
+      "advConf": {
+       "commonAdvConf": {
+        "tcpMss": null,
+        "mtu": 1459
+       }
+      }
+     },
+     "ipsec": {
+      "aaEndPoint": {
+       "tunnel": [
+        {
+         "id": null,
+         "name": "tun0",
+         "ipAddresses": [
+          {
+           "ipv4": "10.10.0.25/30",
+           "ipv6": null
+          }
+         ],
+         "vrf": {
+          "id": null,
+          "name": "default"
+         },
+         "node": {
+          "id": "acbafbd4-2d0e-44d2-9d36-4f29a0527e7e",
+          "name": "CU1015-CB-CPE-CU1015ENETLITE0005",
+          "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+         }
+        }
+       ],
+       "ipsecParam": {
+        "type": "policy-based",
+        "localAuthId": "e6dfab80-5a46-44f4-ade6-d8cafbee8877",
+        "localInterfaces": [
+         {
+          "id": "1243cc63-741d-4dde-a309-4a077f4c380c",
+          "prefix": "dhcp",
+          "name": "wan0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "d42e73a4-1598-4581-a696-b6c77a2e3b90",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "1a475273-1708-4ebc-85f4-06126748d11a",
+         "name": "AES256-SHA1-2-3600"
+        },
+        "connectionType": "initiate"
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": [
+        {
+         "id": null,
+         "name": "tun9",
+         "ipAddresses": [
+          {
+           "ipv4": "10.10.0.26/30",
+           "ipv6": null
+          }
+         ],
+         "vrf": {
+          "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+          "name": "CU1015_1_260119"
+         },
+         "node": {
+          "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+          "name": "cu-cbgw15",
+          "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+         }
+        }
+       ],
+       "ipsecParam": {
+        "type": "policy-based",
+        "localAuthId": "35995ced-a98c-4784-981c-4ed8a9b6d6f2",
+        "localInterfaces": [
+         {
+          "id": "0722ac02-0415-4e03-b64a-cd2f051b36af",
+          "prefix": "172.17.12.15/24",
+          "name": "eth0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "8bdae1ff-b951-475f-a9aa-456ae80f4fa1",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "a8f15215-8967-40ce-8b6c-90a143ff1ae7",
+         "name": "AES256-SHA1-2-3600"
+        },
+        "connectionType": "respond"
+       }
+      },
+      "advConf": {
+       "ipsecAdvConf": {
+        "enhancedDpdAction": {
+         "enabled": true,
+         "interval": 120,
+         "multiplier": 6,
+         "track": {
+          "id": "584df168-ea20-47cb-8c03-0e9f2c86507c",
+          "trackId": 101
+         }
+        }
+       },
+       "commonAdvConf": {
+        "tcpMss": null,
+        "mtu": 1459
+       }
+      }
+     },
+     "ipip6": null,
+     "fec": null,
+     "highPerformance": null,
+     "eplOverIpsec": null,
+     "epl": null,
+     "vxlan": null
+    },
+    "description": null,
+    "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0",
+    "ipmList": [],
+    "connectionCfg": {
+     "ipFamily": "IPv4",
+     "autoAlloc": {
+      "ipv4": true,
+      "ipv6": false
+     },
+     "rate": 2,
+     "peerMonitor": true,
+     "circuitId": null
+    }
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-09-16T10:26:00Z",
+    "updatedBy": "rnd@test.com",
+    "updatedTime": "2026-09-16T10:26:00Z",
+    "additionalInfo": {
+     "connectionProtocolId": "eec44380-f591-485a-9de7-1ee046b02e6c",
+     "ipmGroupNum": "1",
+     "organizationName": "CU1015251216"
+    },
+    "id": "eec44380-f591-485a-9de7-1ee046b02e6c",
+    "connection": {
+     "id": "e1ae99e0-3731-499a-ac89-6f025037d958",
+     "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0004-to-cu-cbgw15_2"
+    },
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0004-to-cu-cbgw15_2-GRE",
+    "aaNode": {
+     "id": "e7915e75-b8af-4f6b-b8a7-284e4fba8ca7",
+     "name": "CU1015-CB-CPE-CU1015ENETLITE0004",
+     "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+    },
+    "zzNode": {
+     "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+     "name": "cu-cbgw15",
+     "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+    },
+    "aaTunnel": {
+     "id": "04a6afd7-709c-402a-ac94-aa0e1821716e",
+     "name": "tun1",
+     "vrf": {
+      "id": null,
+      "name": "default"
+     },
+     "ipv4": "192.0.0.21/30",
+     "ipv6": null
+    },
+    "zzTunnel": {
+     "id": "58a7e4f4-041f-4e8f-b872-aca39ed72eea",
+     "name": "tun8",
+     "vrf": {
+      "id": "cf7d7b43-3b80-449b-bab6-f63f701a202a",
+      "name": "CU1015_0_260119"
+     },
+     "ipv4": "192.0.0.22/30",
+     "ipv6": null
+    },
+    "protocol": {
+     "type": "GRE",
+     "greOverIpsec": null,
+     "openvpn": null,
+     "gre": {
+      "aaEndPoint": {
+       "tunnel": {
+        "id": "04a6afd7-709c-402a-ac94-aa0e1821716e",
+        "name": "tun1",
+        "ipAddresses": [
+         {
+          "ipv4": "192.0.0.21/30",
+          "ipv6": null
+         }
+        ],
+        "vrf": {
+         "id": null,
+         "name": "default"
+        },
+        "node": {
+         "id": "e7915e75-b8af-4f6b-b8a7-284e4fba8ca7",
+         "name": "CU1015-CB-CPE-CU1015ENETLITE0004",
+         "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+        }
+       },
+       "greParam": {
+        "localIp": {
+         "id": "d89626b7-fc79-46e1-84db-98db49df2c99",
+         "prefix": "100.0.0.73/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1001008
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": {
+        "id": "58a7e4f4-041f-4e8f-b872-aca39ed72eea",
+        "name": "tun8",
+        "ipAddresses": [
+         {
+          "ipv4": "192.0.0.22/30",
+          "ipv6": null
+         }
+        ],
+        "vrf": {
+         "id": "cf7d7b43-3b80-449b-bab6-f63f701a202a",
+         "name": "CU1015_0_260119"
+        },
+        "node": {
+         "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+         "name": "cu-cbgw15",
+         "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+        }
+       },
+       "greParam": {
+        "localIp": {
+         "id": "f1c73d6a-ed51-49f9-a776-c80fa44eb4c2",
+         "prefix": "3.3.3.25/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1001008
+       }
+      },
+      "advConf": {
+       "commonAdvConf": {
+        "tcpMss": null,
+        "mtu": 1440
+       }
+      }
+     },
+     "ipsec": null,
+     "ipip6": null,
+     "fec": null,
+     "highPerformance": null,
+     "eplOverIpsec": null,
+     "epl": null,
+     "vxlan": null
+    },
+    "description": null,
+    "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0",
+    "ipmList": [],
+    "connectionCfg": {
+     "ipFamily": "IPv4",
+     "autoAlloc": {
+      "ipv4": true,
+      "ipv6": false
+     },
+     "rate": 2,
+     "peerMonitor": true,
+     "circuitId": null
+    }
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-09-16T10:25:53Z",
+    "updatedBy": "rnd@test.com",
+    "updatedTime": "2026-09-16T10:25:53Z",
+    "additionalInfo": {
+     "ipmGroupNum": "1",
+     "connectionProtocolId": "64ff0b16-3b4c-49b4-8ae4-4cefcfd5157a",
+     "organizationName": "CU1015251216"
+    },
+    "id": "64ff0b16-3b4c-49b4-8ae4-4cefcfd5157a",
+    "connection": {
+     "id": "e69fd1b6-1632-488b-922d-677cff52d422",
+     "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0004-to-cu-cbgw15_1"
+    },
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0004-to-cu-cbgw15_1-GRE-Over-IPSec",
+    "aaNode": {
+     "id": "e7915e75-b8af-4f6b-b8a7-284e4fba8ca7",
+     "name": "CU1015-CB-CPE-CU1015ENETLITE0004",
+     "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+    },
+    "zzNode": {
+     "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+     "name": "cu-cbgw15",
+     "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+    },
+    "aaTunnel": {
+     "id": "b8b5a907-6c8c-490e-ae3f-07dd1fa69b86",
+     "name": "tun0",
+     "vrf": {
+      "id": null,
+      "name": "default"
+     },
+     "ipv4": "192.166.55.241/30",
+     "ipv6": null
+    },
+    "zzTunnel": {
+     "id": "0411a9ee-c917-43be-9d67-f6cb3a2b809d",
+     "name": "tun7",
+     "vrf": {
+      "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+      "name": "CU1015_1_260119"
+     },
+     "ipv4": "192.166.55.242/30",
+     "ipv6": null
+    },
+    "protocol": {
+     "type": "GOI",
+     "greOverIpsec": {
+      "aaEndPoint": {
+       "tunnel": [
+        {
+         "id": "b8b5a907-6c8c-490e-ae3f-07dd1fa69b86",
+         "name": "tun0",
+         "ipAddresses": [
+          {
+           "ipv4": "192.166.55.241/30",
+           "ipv6": null
+          }
+         ],
+         "vrf": {
+          "id": null,
+          "name": "default"
+         },
+         "node": {
+          "id": "e7915e75-b8af-4f6b-b8a7-284e4fba8ca7",
+          "name": "CU1015-CB-CPE-CU1015ENETLITE0004",
+          "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+         }
+        }
+       ],
+       "greParam": {
+        "localIp": {
+         "id": "d89626b7-fc79-46e1-84db-98db49df2c99",
+         "prefix": "100.0.0.73/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1000007
+       },
+       "ipsecParam": {
+        "type": "policy-based",
+        "localAuthId": "62119523-b312-424a-ba44-ff3a581703c5",
+        "localInterfaces": [
+         {
+          "id": "df93f117-d6d4-4886-984e-081490ab0a97",
+          "prefix": "dhcp",
+          "name": "wan0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "9945515b-1d1b-43d4-a82f-de0d551935fa",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "f75af598-4e34-4821-bbbe-d2aebe600a53",
+         "name": "AES256-SHA1-2-3600"
+        },
+        "connectionType": "initiate"
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": [
+        {
+         "id": "0411a9ee-c917-43be-9d67-f6cb3a2b809d",
+         "name": "tun7",
+         "ipAddresses": [
+          {
+           "ipv4": "192.166.55.242/30",
+           "ipv6": null
+          }
+         ],
+         "vrf": {
+          "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+          "name": "CU1015_1_260119"
+         },
+         "node": {
+          "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+          "name": "cu-cbgw15",
+          "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+         }
+        }
+       ],
+       "greParam": {
+        "localIp": {
+         "id": "f1c73d6a-ed51-49f9-a776-c80fa44eb4c2",
+         "prefix": "3.3.3.25/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1000007
+       },
+       "ipsecParam": {
+        "type": "policy-based",
+        "localAuthId": "8c3abb71-147b-44d9-af68-f45bcf195ed7",
+        "localInterfaces": [
+         {
+          "id": "0722ac02-0415-4e03-b64a-cd2f051b36af",
+          "prefix": "172.17.12.15/24",
+          "name": "eth0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "8bdae1ff-b951-475f-a9aa-456ae80f4fa1",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "a8f15215-8967-40ce-8b6c-90a143ff1ae7",
+         "name": "AES256-SHA1-2-3600"
+        },
+        "connectionType": "respond"
+       }
+      },
+      "advConf": {
+       "ipsecAdvConf": {
+        "enhancedDpdAction": {
+         "enabled": true,
+         "interval": 120,
+         "multiplier": 6,
+         "track": {
+          "id": "5827569b-bfc4-4174-b40c-d6e01c57b9e3",
+          "trackId": 101
+         }
+        }
+       },
+       "commonAdvConf": {
+        "tcpMss": null,
+        "mtu": 1459
+       }
+      }
+     },
+     "openvpn": null,
+     "gre": {
+      "aaEndPoint": {
+       "tunnel": {
+        "id": "b8b5a907-6c8c-490e-ae3f-07dd1fa69b86",
+        "name": "tun0",
+        "ipAddresses": [
+         {
+          "ipv4": "192.166.55.241/30",
+          "ipv6": null
+         }
+        ],
+        "vrf": {
+         "id": null,
+         "name": "default"
+        },
+        "node": {
+         "id": "e7915e75-b8af-4f6b-b8a7-284e4fba8ca7",
+         "name": "CU1015-CB-CPE-CU1015ENETLITE0004",
+         "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+        }
+       },
+       "greParam": {
+        "localIp": {
+         "id": "d89626b7-fc79-46e1-84db-98db49df2c99",
+         "prefix": "100.0.0.73/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1000007
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": {
+        "id": "0411a9ee-c917-43be-9d67-f6cb3a2b809d",
+        "name": "tun7",
+        "ipAddresses": [
+         {
+          "ipv4": "192.166.55.242/30",
+          "ipv6": null
+         }
+        ],
+        "vrf": {
+         "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+         "name": "CU1015_1_260119"
+        },
+        "node": {
+         "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+         "name": "cu-cbgw15",
+         "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+        }
+       },
+       "greParam": {
+        "localIp": {
+         "id": "f1c73d6a-ed51-49f9-a776-c80fa44eb4c2",
+         "prefix": "3.3.3.25/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1000007
+       }
+      },
+      "advConf": {
+       "commonAdvConf": {
+        "tcpMss": null,
+        "mtu": 1459
+       }
+      }
+     },
+     "ipsec": {
+      "aaEndPoint": {
+       "tunnel": [
+        {
+         "id": null,
+         "name": "tun0",
+         "ipAddresses": [
+          {
+           "ipv4": "192.166.55.241/30",
+           "ipv6": null
+          }
+         ],
+         "vrf": {
+          "id": null,
+          "name": "default"
+         },
+         "node": {
+          "id": "e7915e75-b8af-4f6b-b8a7-284e4fba8ca7",
+          "name": "CU1015-CB-CPE-CU1015ENETLITE0004",
+          "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+         }
+        }
+       ],
+       "ipsecParam": {
+        "type": "policy-based",
+        "localAuthId": "62119523-b312-424a-ba44-ff3a581703c5",
+        "localInterfaces": [
+         {
+          "id": "df93f117-d6d4-4886-984e-081490ab0a97",
+          "prefix": "dhcp",
+          "name": "wan0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "9945515b-1d1b-43d4-a82f-de0d551935fa",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "f75af598-4e34-4821-bbbe-d2aebe600a53",
+         "name": "AES256-SHA1-2-3600"
+        },
+        "connectionType": "initiate"
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": [
+        {
+         "id": null,
+         "name": "tun7",
+         "ipAddresses": [
+          {
+           "ipv4": "192.166.55.242/30",
+           "ipv6": null
+          }
+         ],
+         "vrf": {
+          "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+          "name": "CU1015_1_260119"
+         },
+         "node": {
+          "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+          "name": "cu-cbgw15",
+          "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+         }
+        }
+       ],
+       "ipsecParam": {
+        "type": "policy-based",
+        "localAuthId": "8c3abb71-147b-44d9-af68-f45bcf195ed7",
+        "localInterfaces": [
+         {
+          "id": "0722ac02-0415-4e03-b64a-cd2f051b36af",
+          "prefix": "172.17.12.15/24",
+          "name": "eth0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "8bdae1ff-b951-475f-a9aa-456ae80f4fa1",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "a8f15215-8967-40ce-8b6c-90a143ff1ae7",
+         "name": "AES256-SHA1-2-3600"
+        },
+        "connectionType": "respond"
+       }
+      },
+      "advConf": {
+       "ipsecAdvConf": {
+        "enhancedDpdAction": {
+         "enabled": true,
+         "interval": 120,
+         "multiplier": 6,
+         "track": {
+          "id": "5827569b-bfc4-4174-b40c-d6e01c57b9e3",
+          "trackId": 101
+         }
+        }
+       },
+       "commonAdvConf": {
+        "tcpMss": null,
+        "mtu": 1459
+       }
+      }
+     },
+     "ipip6": null,
+     "fec": null,
+     "highPerformance": null,
+     "eplOverIpsec": null,
+     "epl": null,
+     "vxlan": null
+    },
+    "description": null,
+    "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0",
+    "ipmList": [],
+    "connectionCfg": {
+     "ipFamily": "IPv4",
+     "autoAlloc": {
+      "ipv4": true,
+      "ipv6": false
+     },
+     "rate": 2,
+     "peerMonitor": true,
+     "circuitId": null
+    }
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-08-05T09:11:33Z",
+    "updatedBy": "CBC Connect Core",
+    "updatedTime": "2026-08-27T09:23:18Z",
+    "additionalInfo": {
+     "connectionProtocolId": "690b52c6-a5a3-4d0a-9380-bdf97f247764",
+     "ipmGroupNum": "1",
+     "organizationName": "CU1015251216"
+    },
+    "id": "690b52c6-a5a3-4d0a-9380-bdf97f247764",
+    "connection": {
+     "id": "f4ab5cc6-9ad1-43d6-ab0a-0728e41f37e3",
+     "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETOS0001-to-cu-cbgw15_2"
+    },
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETOS0001-to-cu-cbgw15_2-GRE",
+    "aaNode": {
+     "id": "1e3c0c8d-1ebc-4b91-bccd-3d85fd5039a9",
+     "name": "CU1015-CB-CPE-CU1015ENETOS0001",
+     "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+    },
+    "zzNode": {
+     "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+     "name": "cu-cbgw15",
+     "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+    },
+    "aaTunnel": {
+     "id": "6a2fe5f2-da8e-462f-935c-1b553264580c",
+     "name": "tun1",
+     "vrf": {
+      "id": null,
+      "name": "default"
+     },
+     "ipv4": "192.0.0.5/30",
+     "ipv6": null
+    },
+    "zzTunnel": {
+     "id": "5837fac6-5591-4e42-abf4-e7fb6e2502c1",
+     "name": "tun2",
+     "vrf": {
+      "id": "cf7d7b43-3b80-449b-bab6-f63f701a202a",
+      "name": "CU1015_0_260119"
+     },
+     "ipv4": "192.0.0.6/30",
+     "ipv6": null
+    },
+    "protocol": {
+     "type": "GRE",
+     "greOverIpsec": null,
+     "openvpn": null,
+     "gre": {
+      "aaEndPoint": {
+       "tunnel": {
+        "id": "6a2fe5f2-da8e-462f-935c-1b553264580c",
+        "name": "tun1",
+        "ipAddresses": [
+         {
+          "ipv4": "192.0.0.5/30",
+          "ipv6": null
+         }
+        ],
+        "vrf": {
+         "id": null,
+         "name": "default"
+        },
+        "node": {
+         "id": "1e3c0c8d-1ebc-4b91-bccd-3d85fd5039a9",
+         "name": "CU1015-CB-CPE-CU1015ENETOS0001",
+         "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+        }
+       },
+       "greParam": {
+        "localIp": {
+         "id": "911a8033-d7d1-4b16-90b2-4e5daecca4b1",
+         "prefix": "172.100.8.100/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1001002
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": {
+        "id": "5837fac6-5591-4e42-abf4-e7fb6e2502c1",
+        "name": "tun2",
+        "ipAddresses": [
+         {
+          "ipv4": "192.0.0.6/30",
+          "ipv6": null
+         }
+        ],
+        "vrf": {
+         "id": "cf7d7b43-3b80-449b-bab6-f63f701a202a",
+         "name": "CU1015_0_260119"
+        },
+        "node": {
+         "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+         "name": "cu-cbgw15",
+         "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+        }
+       },
+       "greParam": {
+        "localIp": {
+         "id": "f1c73d6a-ed51-49f9-a776-c80fa44eb4c2",
+         "prefix": "3.3.3.25/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1001002
+       }
+      },
+      "advConf": {
+       "commonAdvConf": {
+        "tcpMss": null,
+        "mtu": 1440
+       }
+      }
+     },
+     "ipsec": null,
+     "ipip6": null,
+     "fec": null,
+     "highPerformance": null,
+     "eplOverIpsec": null,
+     "epl": null,
+     "vxlan": null
+    },
+    "description": null,
+    "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0",
+    "ipmList": [],
+    "connectionCfg": {
+     "ipFamily": "IPv4",
+     "autoAlloc": {
+      "ipv4": true,
+      "ipv6": false
+     },
+     "rate": 2,
+     "peerMonitor": true,
+     "circuitId": null
+    }
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-08-05T09:11:26Z",
+    "updatedBy": "CBC Connect Core",
+    "updatedTime": "2026-08-27T09:23:18Z",
+    "additionalInfo": {
+     "ipmGroupNum": "1",
+     "connectionProtocolId": "f2518eca-a818-4bb8-9f03-d97625c5ce4d",
+     "organizationName": "CU1015251216"
+    },
+    "id": "f2518eca-a818-4bb8-9f03-d97625c5ce4d",
+    "connection": {
+     "id": "28bd92bb-cb61-4c02-96d6-10dfd1cdbcbc",
+     "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETOS0001-to-cu-cbgw15_1"
+    },
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETOS0001-to-cu-cbgw15_1-GRE-Over-IPSec",
+    "aaNode": {
+     "id": "1e3c0c8d-1ebc-4b91-bccd-3d85fd5039a9",
+     "name": "CU1015-CB-CPE-CU1015ENETOS0001",
+     "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+    },
+    "zzNode": {
+     "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+     "name": "cu-cbgw15",
+     "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+    },
+    "aaTunnel": {
+     "id": "d0f79f24-c2c4-439b-bf7d-8a8def5072d7",
+     "name": "tun0",
+     "vrf": {
+      "id": null,
+      "name": "default"
+     },
+     "ipv4": "192.165.55.173/30",
+     "ipv6": null
+    },
+    "zzTunnel": {
+     "id": "6c668361-4853-4ba6-9f28-810ba03047e1",
+     "name": "tun1",
+     "vrf": {
+      "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+      "name": "CU1015_1_260119"
+     },
+     "ipv4": "192.165.55.174/30",
+     "ipv6": null
+    },
+    "protocol": {
+     "type": "GOI",
+     "greOverIpsec": {
+      "aaEndPoint": {
+       "tunnel": [
+        {
+         "id": "d0f79f24-c2c4-439b-bf7d-8a8def5072d7",
+         "name": "tun0",
+         "ipAddresses": [
+          {
+           "ipv4": "192.165.55.173/30",
+           "ipv6": null
+          }
+         ],
+         "vrf": {
+          "id": null,
+          "name": "default"
+         },
+         "node": {
+          "id": "1e3c0c8d-1ebc-4b91-bccd-3d85fd5039a9",
+          "name": "CU1015-CB-CPE-CU1015ENETOS0001",
+          "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+         }
+        }
+       ],
+       "greParam": {
+        "localIp": {
+         "id": "911a8033-d7d1-4b16-90b2-4e5daecca4b1",
+         "prefix": "172.100.8.100/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1000001
+       },
+       "ipsecParam": {
+        "type": "policy-based",
+        "localAuthId": "caffe0a8-c6f1-41b3-8d9c-560f17cfa968",
+        "localInterfaces": [
+         {
+          "id": "a13a2d9e-7f17-4f6e-b80b-4c5ffc96a709",
+          "prefix": "dhcp",
+          "name": "eth0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "00a24c48-1408-4792-958a-6e2282afea12",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "21ccde55-6e82-4b97-b952-860fa1f70757",
+         "name": "AES256-SHA1-2-3600"
+        },
+        "connectionType": "initiate"
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": [
+        {
+         "id": "6c668361-4853-4ba6-9f28-810ba03047e1",
+         "name": "tun1",
+         "ipAddresses": [
+          {
+           "ipv4": "192.165.55.174/30",
+           "ipv6": null
+          }
+         ],
+         "vrf": {
+          "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+          "name": "CU1015_1_260119"
+         },
+         "node": {
+          "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+          "name": "cu-cbgw15",
+          "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+         }
+        }
+       ],
+       "greParam": {
+        "localIp": {
+         "id": "f1c73d6a-ed51-49f9-a776-c80fa44eb4c2",
+         "prefix": "3.3.3.25/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1000001
+       },
+       "ipsecParam": {
+        "type": "policy-based",
+        "localAuthId": "866fa35d-8b1c-4af7-be5d-15fb1af3a4ce",
+        "localInterfaces": [
+         {
+          "id": "0722ac02-0415-4e03-b64a-cd2f051b36af",
+          "prefix": "172.17.12.15/24",
+          "name": "eth0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "8bdae1ff-b951-475f-a9aa-456ae80f4fa1",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "a8f15215-8967-40ce-8b6c-90a143ff1ae7",
+         "name": "AES256-SHA1-2-3600"
+        },
+        "connectionType": "respond"
+       }
+      },
+      "advConf": {
+       "ipsecAdvConf": {
+        "enhancedDpdAction": {
+         "enabled": true,
+         "interval": 120,
+         "multiplier": 6,
+         "track": {
+          "id": "0a4f1886-c8bf-4178-bd4e-5a763ae76c7b",
+          "trackId": 101
+         }
+        }
+       },
+       "commonAdvConf": {
+        "tcpMss": null,
+        "mtu": 1459
+       }
+      }
+     },
+     "openvpn": null,
+     "gre": {
+      "aaEndPoint": {
+       "tunnel": {
+        "id": "d0f79f24-c2c4-439b-bf7d-8a8def5072d7",
+        "name": "tun0",
+        "ipAddresses": [
+         {
+          "ipv4": "192.165.55.173/30",
+          "ipv6": null
+         }
+        ],
+        "vrf": {
+         "id": null,
+         "name": "default"
+        },
+        "node": {
+         "id": "1e3c0c8d-1ebc-4b91-bccd-3d85fd5039a9",
+         "name": "CU1015-CB-CPE-CU1015ENETOS0001",
+         "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+        }
+       },
+       "greParam": {
+        "localIp": {
+         "id": "911a8033-d7d1-4b16-90b2-4e5daecca4b1",
+         "prefix": "172.100.8.100/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1000001
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": {
+        "id": "6c668361-4853-4ba6-9f28-810ba03047e1",
+        "name": "tun1",
+        "ipAddresses": [
+         {
+          "ipv4": "192.165.55.174/30",
+          "ipv6": null
+         }
+        ],
+        "vrf": {
+         "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+         "name": "CU1015_1_260119"
+        },
+        "node": {
+         "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+         "name": "cu-cbgw15",
+         "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+        }
+       },
+       "greParam": {
+        "localIp": {
+         "id": "f1c73d6a-ed51-49f9-a776-c80fa44eb4c2",
+         "prefix": "3.3.3.25/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1000001
+       }
+      },
+      "advConf": {
+       "commonAdvConf": {
+        "tcpMss": null,
+        "mtu": 1459
+       }
+      }
+     },
+     "ipsec": {
+      "aaEndPoint": {
+       "tunnel": [
+        {
+         "id": null,
+         "name": "tun0",
+         "ipAddresses": [
+          {
+           "ipv4": "192.165.55.173/30",
+           "ipv6": null
+          }
+         ],
+         "vrf": {
+          "id": null,
+          "name": "default"
+         },
+         "node": {
+          "id": "1e3c0c8d-1ebc-4b91-bccd-3d85fd5039a9",
+          "name": "CU1015-CB-CPE-CU1015ENETOS0001",
+          "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+         }
+        }
+       ],
+       "ipsecParam": {
+        "type": "policy-based",
+        "localAuthId": "caffe0a8-c6f1-41b3-8d9c-560f17cfa968",
+        "localInterfaces": [
+         {
+          "id": "a13a2d9e-7f17-4f6e-b80b-4c5ffc96a709",
+          "prefix": "dhcp",
+          "name": "eth0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "00a24c48-1408-4792-958a-6e2282afea12",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "21ccde55-6e82-4b97-b952-860fa1f70757",
+         "name": "AES256-SHA1-2-3600"
+        },
+        "connectionType": "initiate"
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": [
+        {
+         "id": null,
+         "name": "tun1",
+         "ipAddresses": [
+          {
+           "ipv4": "192.165.55.174/30",
+           "ipv6": null
+          }
+         ],
+         "vrf": {
+          "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+          "name": "CU1015_1_260119"
+         },
+         "node": {
+          "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+          "name": "cu-cbgw15",
+          "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+         }
+        }
+       ],
+       "ipsecParam": {
+        "type": "policy-based",
+        "localAuthId": "866fa35d-8b1c-4af7-be5d-15fb1af3a4ce",
+        "localInterfaces": [
+         {
+          "id": "0722ac02-0415-4e03-b64a-cd2f051b36af",
+          "prefix": "172.17.12.15/24",
+          "name": "eth0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "8bdae1ff-b951-475f-a9aa-456ae80f4fa1",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "a8f15215-8967-40ce-8b6c-90a143ff1ae7",
+         "name": "AES256-SHA1-2-3600"
+        },
+        "connectionType": "respond"
+       }
+      },
+      "advConf": {
+       "ipsecAdvConf": {
+        "enhancedDpdAction": {
+         "enabled": true,
+         "interval": 120,
+         "multiplier": 6,
+         "track": {
+          "id": "0a4f1886-c8bf-4178-bd4e-5a763ae76c7b",
+          "trackId": 101
+         }
+        }
+       },
+       "commonAdvConf": {
+        "tcpMss": null,
+        "mtu": 1459
+       }
+      }
+     },
+     "ipip6": null,
+     "fec": null,
+     "highPerformance": null,
+     "eplOverIpsec": null,
+     "epl": null,
+     "vxlan": null
+    },
+    "description": null,
+    "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0",
+    "ipmList": [],
+    "connectionCfg": {
+     "ipFamily": "IPv4",
+     "autoAlloc": {
+      "ipv4": true,
+      "ipv6": false
+     },
+     "rate": 2,
+     "peerMonitor": true,
+     "circuitId": null
+    }
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-03-03T10:16:12Z",
+    "updatedBy": "CBC Connect Core",
+    "updatedTime": "2026-08-27T09:23:14Z",
+    "additionalInfo": {
+     "ipmGroupNum": "1",
+     "connectionProtocolId": "114f9133-424a-4fc9-9352-f671b58c577b",
+     "organizationName": "CU Fabric"
+    },
+    "id": "114f9133-424a-4fc9-9352-f671b58c577b",
+    "connection": {
+     "id": "5a8d9937-7066-434b-8928-cd1acb461637",
+     "name": "cu-cbgw15-To-mxlTest6"
+    },
+    "name": "cu-cbgw15-To-mxlTest6-GRE-Over-IPSec",
+    "aaNode": {
+     "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+     "name": "cu-cbgw15",
+     "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+    },
+    "zzNode": {
+     "id": "33623b03-1c84-44d6-85b9-0ed223dc2932",
+     "name": "mxlTest6",
+     "organizationId": "2cb246b4-2839-11ed-a93a-0050568d69ef"
+    },
+    "aaTunnel": {
+     "id": "5864687e-d197-42c9-8f0e-53d0f71f49bd",
+     "name": "tun0",
+     "vrf": {
+      "id": null,
+      "name": "Default"
+     },
+     "ipv4": "12.13.14.213/30",
+     "ipv6": null
+    },
+    "zzTunnel": {
+     "id": "d92415a0-e311-4d95-bebf-ab6f911441b8",
+     "name": "tun4",
+     "vrf": {
+      "id": null,
+      "name": "Default"
+     },
+     "ipv4": "12.13.14.214/30",
+     "ipv6": null
+    },
+    "protocol": {
+     "type": "GOI",
+     "greOverIpsec": {
+      "aaEndPoint": {
+       "tunnel": [
+        {
+         "id": "5864687e-d197-42c9-8f0e-53d0f71f49bd",
+         "name": "tun0",
+         "ipAddresses": [
+          {
+           "ipv4": "12.13.14.213/30",
+           "ipv6": null
+          }
+         ],
+         "vrf": {
+          "id": null,
+          "name": "Default"
+         },
+         "node": {
+          "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+          "name": "cu-cbgw15",
+          "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+         }
+        }
+       ],
+       "greParam": {
+        "localIp": {
+         "id": "f1c73d6a-ed51-49f9-a776-c80fa44eb4c2",
+         "prefix": "3.3.3.25/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1000004
+       },
+       "ipsecParam": {
+        "type": null,
+        "localAuthId": "66482ad0-8224-41e5-a3ff-3b2ca5bfdee3",
+        "localInterfaces": [
+         {
+          "id": "0722ac02-0415-4e03-b64a-cd2f051b36af",
+          "prefix": "172.17.12.15/24",
+          "name": "eth0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "74f60f73-c130-4222-bc23-df8bb53529a2",
+         "name": "AES128GCM128-SHA256-3600"
+        },
+        "ikeGroup": {
+         "id": "6a3bb665-a29f-40f5-aea2-4746ea0afd5d",
+         "name": "AES256GCM128-SHA256-19-28800"
+        },
+        "connectionType": "initiate"
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": [
+        {
+         "id": "d92415a0-e311-4d95-bebf-ab6f911441b8",
+         "name": "tun4",
+         "ipAddresses": [
+          {
+           "ipv4": "12.13.14.214/30",
+           "ipv6": null
+          }
+         ],
+         "vrf": {
+          "id": null,
+          "name": "Default"
+         },
+         "node": {
+          "id": "33623b03-1c84-44d6-85b9-0ed223dc2932",
+          "name": "mxlTest6",
+          "organizationId": "2cb246b4-2839-11ed-a93a-0050568d69ef"
+         }
+        }
+       ],
+       "greParam": {
+        "localIp": {
+         "id": "afd2c7ae-2051-4dbe-b3d3-fa7e56b74166",
+         "prefix": "172.16.0.11/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1000004
+       },
+       "ipsecParam": {
+        "type": null,
+        "localAuthId": "4e77a671-3415-48bb-b03a-1b6967c05c8b",
+        "localInterfaces": [
+         {
+          "id": "ab1cafe5-171d-4e29-ba84-0ca231e40309",
+          "prefix": "172.16.30.32/24",
+          "name": "eth0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "28f79fa0-9de4-458f-af41-c76734928677",
+         "name": "ESPTest1"
+        },
+        "ikeGroup": {
+         "id": "66814d83-8e56-46f5-952f-30c7c8925b72",
+         "name": "IKETest1"
+        },
+        "connectionType": "respond"
+       }
+      },
+      "advConf": {
+       "ipsecAdvConf": {
+        "enhancedDpdAction": {
+         "enabled": true,
+         "interval": 120,
+         "multiplier": 6,
+         "track": {
+          "id": "05e758e8-0171-464d-abca-9099a09ef823",
+          "trackId": 101
+         }
+        }
+       },
+       "commonAdvConf": {
+        "tcpMss": 1280,
+        "mtu": 1323
+       }
+      }
+     },
+     "openvpn": null,
+     "gre": {
+      "aaEndPoint": {
+       "tunnel": {
+        "id": "5864687e-d197-42c9-8f0e-53d0f71f49bd",
+        "name": "tun0",
+        "ipAddresses": [
+         {
+          "ipv4": "12.13.14.213/30",
+          "ipv6": null
+         }
+        ],
+        "vrf": {
+         "id": null,
+         "name": "Default"
+        },
+        "node": {
+         "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+         "name": "cu-cbgw15",
+         "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+        }
+       },
+       "greParam": {
+        "localIp": {
+         "id": "f1c73d6a-ed51-49f9-a776-c80fa44eb4c2",
+         "prefix": "3.3.3.25/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1000004
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": {
+        "id": "d92415a0-e311-4d95-bebf-ab6f911441b8",
+        "name": "tun4",
+        "ipAddresses": [
+         {
+          "ipv4": "12.13.14.214/30",
+          "ipv6": null
+         }
+        ],
+        "vrf": {
+         "id": null,
+         "name": "Default"
+        },
+        "node": {
+         "id": "33623b03-1c84-44d6-85b9-0ed223dc2932",
+         "name": "mxlTest6",
+         "organizationId": "2cb246b4-2839-11ed-a93a-0050568d69ef"
+        }
+       },
+       "greParam": {
+        "localIp": {
+         "id": "afd2c7ae-2051-4dbe-b3d3-fa7e56b74166",
+         "prefix": "172.16.0.11/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1000004
+       }
+      },
+      "advConf": {
+       "commonAdvConf": {
+        "tcpMss": 1280,
+        "mtu": 1323
+       }
+      }
+     },
+     "ipsec": {
+      "aaEndPoint": {
+       "tunnel": [
+        {
+         "id": null,
+         "name": "tun0",
+         "ipAddresses": [],
+         "vrf": {
+          "id": null,
+          "name": "Default"
+         },
+         "node": null
+        }
+       ],
+       "ipsecParam": {
+        "type": null,
+        "localAuthId": "66482ad0-8224-41e5-a3ff-3b2ca5bfdee3",
+        "localInterfaces": [
+         {
+          "id": "0722ac02-0415-4e03-b64a-cd2f051b36af",
+          "prefix": "172.17.12.15/24",
+          "name": "eth0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "74f60f73-c130-4222-bc23-df8bb53529a2",
+         "name": "AES128GCM128-SHA256-3600"
+        },
+        "ikeGroup": {
+         "id": "6a3bb665-a29f-40f5-aea2-4746ea0afd5d",
+         "name": "AES256GCM128-SHA256-19-28800"
+        },
+        "connectionType": "initiate"
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": [
+        {
+         "id": null,
+         "name": "tun4",
+         "ipAddresses": [],
+         "vrf": {
+          "id": null,
+          "name": "Default"
+         },
+         "node": null
+        }
+       ],
+       "ipsecParam": {
+        "type": null,
+        "localAuthId": "4e77a671-3415-48bb-b03a-1b6967c05c8b",
+        "localInterfaces": [
+         {
+          "id": "ab1cafe5-171d-4e29-ba84-0ca231e40309",
+          "prefix": "172.16.30.32/24",
+          "name": "eth0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "28f79fa0-9de4-458f-af41-c76734928677",
+         "name": "ESPTest1"
+        },
+        "ikeGroup": {
+         "id": "66814d83-8e56-46f5-952f-30c7c8925b72",
+         "name": "IKETest1"
+        },
+        "connectionType": "respond"
+       }
+      },
+      "advConf": {
+       "ipsecAdvConf": {
+        "enhancedDpdAction": {
+         "enabled": true,
+         "interval": 120,
+         "multiplier": 6,
+         "track": {
+          "id": "05e758e8-0171-464d-abca-9099a09ef823",
+          "trackId": 101
+         }
+        }
+       },
+       "commonAdvConf": {
+        "tcpMss": 1280,
+        "mtu": 1323
+       }
+      }
+     },
+     "ipip6": null,
+     "fec": null,
+     "highPerformance": null,
+     "eplOverIpsec": null,
+     "epl": null,
+     "vxlan": null
+    },
+    "description": null,
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "ipmList": [],
+    "connectionCfg": {
+     "ipFamily": "IPv4",
+     "autoAlloc": {
+      "ipv4": true,
+      "ipv6": false
+     },
+     "rate": 0,
+     "peerMonitor": true,
+     "circuitId": "123"
+    }
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-08-05T10:13:19Z",
+    "updatedBy": "CBC Connect Core",
+    "updatedTime": "2026-08-27T09:23:13Z",
+    "additionalInfo": {
+     "ipmGroupNum": "1",
+     "connectionProtocolId": "75b11c96-1a7f-4cc5-af05-d94e6209a88e",
+     "organizationName": "CU1015251216"
+    },
+    "id": "75b11c96-1a7f-4cc5-af05-d94e6209a88e",
+    "connection": {
+     "id": "2d18e060-3de0-4ef7-a836-3ff5024252e9",
+     "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0002-to-cu-cbgw15_1"
+    },
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0002-to-cu-cbgw15_1-GRE-Over-IPSec",
+    "aaNode": {
+     "id": "04ed9265-5889-441b-a237-fe078c5f3c8b",
+     "name": "CU1015-CB-CPE-CU1015ENETLITE0002",
+     "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+    },
+    "zzNode": {
+     "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+     "name": "cu-cbgw15",
+     "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+    },
+    "aaTunnel": {
+     "id": "4b777887-fc0d-4f06-9cc2-efac181c9542",
+     "name": "tun0",
+     "vrf": {
+      "id": null,
+      "name": "default"
+     },
+     "ipv4": "192.165.55.177/30",
+     "ipv6": null
+    },
+    "zzTunnel": {
+     "id": "9de0a0a3-73d1-4524-a4c2-27c583301848",
+     "name": "tun3",
+     "vrf": {
+      "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+      "name": "CU1015_1_260119"
+     },
+     "ipv4": "192.165.55.178/30",
+     "ipv6": null
+    },
+    "protocol": {
+     "type": "GOI",
+     "greOverIpsec": {
+      "aaEndPoint": {
+       "tunnel": [
+        {
+         "id": "4b777887-fc0d-4f06-9cc2-efac181c9542",
+         "name": "tun0",
+         "ipAddresses": [
+          {
+           "ipv4": "192.165.55.177/30",
+           "ipv6": null
+          }
+         ],
+         "vrf": {
+          "id": null,
+          "name": "default"
+         },
+         "node": {
+          "id": "04ed9265-5889-441b-a237-fe078c5f3c8b",
+          "name": "CU1015-CB-CPE-CU1015ENETLITE0002",
+          "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+         }
+        }
+       ],
+       "greParam": {
+        "localIp": {
+         "id": "0bde2c61-ab99-4401-8af2-f2848f462dca",
+         "prefix": "100.0.0.66/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1000003
+       },
+       "ipsecParam": {
+        "type": "policy-based",
+        "localAuthId": "6d5957ff-0316-49a8-9f7f-4ed3b75a25de",
+        "localInterfaces": [
+         {
+          "id": "b77634f4-0902-4e12-8344-ecf755490bde",
+          "prefix": "dhcp",
+          "name": "wan0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "9eeb767f-4aa2-4b83-8add-1783e3408f62",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "51cda82d-116f-48ea-9cc8-2acb908ad379",
+         "name": "AES256-SHA1-2-3600"
+        },
+        "connectionType": "initiate"
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": [
+        {
+         "id": "9de0a0a3-73d1-4524-a4c2-27c583301848",
+         "name": "tun3",
+         "ipAddresses": [
+          {
+           "ipv4": "192.165.55.178/30",
+           "ipv6": null
+          }
+         ],
+         "vrf": {
+          "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+          "name": "CU1015_1_260119"
+         },
+         "node": {
+          "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+          "name": "cu-cbgw15",
+          "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+         }
+        }
+       ],
+       "greParam": {
+        "localIp": {
+         "id": "f1c73d6a-ed51-49f9-a776-c80fa44eb4c2",
+         "prefix": "3.3.3.25/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1000003
+       },
+       "ipsecParam": {
+        "type": "policy-based",
+        "localAuthId": "24ee211b-3dbf-4945-907b-9f7eea98a277",
+        "localInterfaces": [
+         {
+          "id": "0722ac02-0415-4e03-b64a-cd2f051b36af",
+          "prefix": "172.17.12.15/24",
+          "name": "eth0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "8bdae1ff-b951-475f-a9aa-456ae80f4fa1",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "a8f15215-8967-40ce-8b6c-90a143ff1ae7",
+         "name": "AES256-SHA1-2-3600"
+        },
+        "connectionType": "respond"
+       }
+      },
+      "advConf": {
+       "ipsecAdvConf": {
+        "enhancedDpdAction": {
+         "enabled": true,
+         "interval": 120,
+         "multiplier": 6,
+         "track": {
+          "id": "d6b28195-6aa0-494f-a861-3a4ed3261607",
+          "trackId": 101
+         }
+        }
+       },
+       "commonAdvConf": {
+        "tcpMss": null,
+        "mtu": 1459
+       }
+      }
+     },
+     "openvpn": null,
+     "gre": {
+      "aaEndPoint": {
+       "tunnel": {
+        "id": "4b777887-fc0d-4f06-9cc2-efac181c9542",
+        "name": "tun0",
+        "ipAddresses": [
+         {
+          "ipv4": "192.165.55.177/30",
+          "ipv6": null
+         }
+        ],
+        "vrf": {
+         "id": null,
+         "name": "default"
+        },
+        "node": {
+         "id": "04ed9265-5889-441b-a237-fe078c5f3c8b",
+         "name": "CU1015-CB-CPE-CU1015ENETLITE0002",
+         "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+        }
+       },
+       "greParam": {
+        "localIp": {
+         "id": "0bde2c61-ab99-4401-8af2-f2848f462dca",
+         "prefix": "100.0.0.66/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1000003
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": {
+        "id": "9de0a0a3-73d1-4524-a4c2-27c583301848",
+        "name": "tun3",
+        "ipAddresses": [
+         {
+          "ipv4": "192.165.55.178/30",
+          "ipv6": null
+         }
+        ],
+        "vrf": {
+         "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+         "name": "CU1015_1_260119"
+        },
+        "node": {
+         "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+         "name": "cu-cbgw15",
+         "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+        }
+       },
+       "greParam": {
+        "localIp": {
+         "id": "f1c73d6a-ed51-49f9-a776-c80fa44eb4c2",
+         "prefix": "3.3.3.25/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1000003
+       }
+      },
+      "advConf": {
+       "commonAdvConf": {
+        "tcpMss": null,
+        "mtu": 1459
+       }
+      }
+     },
+     "ipsec": {
+      "aaEndPoint": {
+       "tunnel": [
+        {
+         "id": null,
+         "name": "tun0",
+         "ipAddresses": [
+          {
+           "ipv4": "192.165.55.177/30",
+           "ipv6": null
+          }
+         ],
+         "vrf": {
+          "id": null,
+          "name": "default"
+         },
+         "node": {
+          "id": "04ed9265-5889-441b-a237-fe078c5f3c8b",
+          "name": "CU1015-CB-CPE-CU1015ENETLITE0002",
+          "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+         }
+        }
+       ],
+       "ipsecParam": {
+        "type": "policy-based",
+        "localAuthId": "6d5957ff-0316-49a8-9f7f-4ed3b75a25de",
+        "localInterfaces": [
+         {
+          "id": "b77634f4-0902-4e12-8344-ecf755490bde",
+          "prefix": "dhcp",
+          "name": "wan0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "9eeb767f-4aa2-4b83-8add-1783e3408f62",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "51cda82d-116f-48ea-9cc8-2acb908ad379",
+         "name": "AES256-SHA1-2-3600"
+        },
+        "connectionType": "initiate"
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": [
+        {
+         "id": null,
+         "name": "tun3",
+         "ipAddresses": [
+          {
+           "ipv4": "192.165.55.178/30",
+           "ipv6": null
+          }
+         ],
+         "vrf": {
+          "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+          "name": "CU1015_1_260119"
+         },
+         "node": {
+          "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+          "name": "cu-cbgw15",
+          "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+         }
+        }
+       ],
+       "ipsecParam": {
+        "type": "policy-based",
+        "localAuthId": "24ee211b-3dbf-4945-907b-9f7eea98a277",
+        "localInterfaces": [
+         {
+          "id": "0722ac02-0415-4e03-b64a-cd2f051b36af",
+          "prefix": "172.17.12.15/24",
+          "name": "eth0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "8bdae1ff-b951-475f-a9aa-456ae80f4fa1",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "a8f15215-8967-40ce-8b6c-90a143ff1ae7",
+         "name": "AES256-SHA1-2-3600"
+        },
+        "connectionType": "respond"
+       }
+      },
+      "advConf": {
+       "ipsecAdvConf": {
+        "enhancedDpdAction": {
+         "enabled": true,
+         "interval": 120,
+         "multiplier": 6,
+         "track": {
+          "id": "d6b28195-6aa0-494f-a861-3a4ed3261607",
+          "trackId": 101
+         }
+        }
+       },
+       "commonAdvConf": {
+        "tcpMss": null,
+        "mtu": 1459
+       }
+      }
+     },
+     "ipip6": null,
+     "fec": null,
+     "highPerformance": null,
+     "eplOverIpsec": null,
+     "epl": null,
+     "vxlan": null
+    },
+    "description": null,
+    "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0",
+    "ipmList": [],
+    "connectionCfg": {
+     "ipFamily": "IPv4",
+     "autoAlloc": {
+      "ipv4": true,
+      "ipv6": false
+     },
+     "rate": 2,
+     "peerMonitor": true,
+     "circuitId": null
+    }
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-08-05T10:13:26Z",
+    "updatedBy": "CBC Connect Core",
+    "updatedTime": "2026-08-27T09:23:13Z",
+    "additionalInfo": {
+     "connectionProtocolId": "d5b17849-634f-4ae8-9fac-5e0594f77aed",
+     "ipmGroupNum": "1",
+     "organizationName": "CU1015251216"
+    },
+    "id": "d5b17849-634f-4ae8-9fac-5e0594f77aed",
+    "connection": {
+     "id": "1b75186b-1a7a-42c0-8607-ff21a64a5b64",
+     "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0002-to-cu-cbgw15_2"
+    },
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0002-to-cu-cbgw15_2-GRE",
+    "aaNode": {
+     "id": "04ed9265-5889-441b-a237-fe078c5f3c8b",
+     "name": "CU1015-CB-CPE-CU1015ENETLITE0002",
+     "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+    },
+    "zzNode": {
+     "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+     "name": "cu-cbgw15",
+     "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+    },
+    "aaTunnel": {
+     "id": "38481d19-e03c-4e34-8d36-e0183ee5ce7f",
+     "name": "tun1",
+     "vrf": {
+      "id": null,
+      "name": "default"
+     },
+     "ipv4": "182.12.3.1/30",
+     "ipv6": null
+    },
+    "zzTunnel": {
+     "id": "9e379887-43f7-4f1a-ba24-348d162d2bbb",
+     "name": "tun4",
+     "vrf": {
+      "id": "cf7d7b43-3b80-449b-bab6-f63f701a202a",
+      "name": "CU1015_0_260119"
+     },
+     "ipv4": "182.12.3.2/30",
+     "ipv6": null
+    },
+    "protocol": {
+     "type": "GRE",
+     "greOverIpsec": null,
+     "openvpn": null,
+     "gre": {
+      "aaEndPoint": {
+       "tunnel": {
+        "id": "38481d19-e03c-4e34-8d36-e0183ee5ce7f",
+        "name": "tun1",
+        "ipAddresses": [
+         {
+          "ipv4": "182.12.3.1/30",
+          "ipv6": null
+         }
+        ],
+        "vrf": {
+         "id": null,
+         "name": "default"
+        },
+        "node": {
+         "id": "04ed9265-5889-441b-a237-fe078c5f3c8b",
+         "name": "CU1015-CB-CPE-CU1015ENETLITE0002",
+         "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+        }
+       },
+       "greParam": {
+        "localIp": {
+         "id": "0bde2c61-ab99-4401-8af2-f2848f462dca",
+         "prefix": "100.0.0.66/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1001004
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": {
+        "id": "9e379887-43f7-4f1a-ba24-348d162d2bbb",
+        "name": "tun4",
+        "ipAddresses": [
+         {
+          "ipv4": "182.12.3.2/30",
+          "ipv6": null
+         }
+        ],
+        "vrf": {
+         "id": "cf7d7b43-3b80-449b-bab6-f63f701a202a",
+         "name": "CU1015_0_260119"
+        },
+        "node": {
+         "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+         "name": "cu-cbgw15",
+         "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+        }
+       },
+       "greParam": {
+        "localIp": {
+         "id": "f1c73d6a-ed51-49f9-a776-c80fa44eb4c2",
+         "prefix": "3.3.3.25/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1001004
+       }
+      },
+      "advConf": {
+       "commonAdvConf": {
+        "tcpMss": null,
+        "mtu": 1440
+       }
+      }
+     },
+     "ipsec": null,
+     "ipip6": null,
+     "fec": null,
+     "highPerformance": null,
+     "eplOverIpsec": null,
+     "epl": null,
+     "vxlan": null
+    },
+    "description": null,
+    "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0",
+    "ipmList": [],
+    "connectionCfg": {
+     "ipFamily": "IPv4",
+     "autoAlloc": {
+      "ipv4": true,
+      "ipv6": false
+     },
+     "rate": 2,
+     "peerMonitor": true,
+     "circuitId": null
+    }
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-08-26T06:36:39Z",
+    "updatedBy": "CBC Connect Core",
+    "updatedTime": "2026-08-27T09:23:08Z",
+    "additionalInfo": {
+     "ipmGroupNum": "1",
+     "connectionProtocolId": "457b3c6f-6221-4376-8ddc-64b60f0e009d",
+     "organizationName": "CU1015251216"
+    },
+    "id": "457b3c6f-6221-4376-8ddc-64b60f0e009d",
+    "connection": {
+     "id": "eb877e38-ec57-48fa-88ca-be05394aa871",
+     "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0003-to-cu-cbgw15_1"
+    },
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0003-to-cu-cbgw15_1-GRE-Over-IPSec",
+    "aaNode": {
+     "id": "0cfa44bf-2ca4-40d2-92e4-486f58de307d",
+     "name": "CU1015-CB-CPE-CU1015ENETLITE0003",
+     "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+    },
+    "zzNode": {
+     "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+     "name": "cu-cbgw15",
+     "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+    },
+    "aaTunnel": {
+     "id": "2e3cadc5-ce63-452f-ac6a-f60e9ce83510",
+     "name": "tun0",
+     "vrf": {
+      "id": null,
+      "name": "default"
+     },
+     "ipv4": "12.13.14.157/30",
+     "ipv6": null
+    },
+    "zzTunnel": {
+     "id": "d68588ac-218d-43b8-b11e-5c223ddfa488",
+     "name": "tun5",
+     "vrf": {
+      "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+      "name": "CU1015_1_260119"
+     },
+     "ipv4": "12.13.14.158/30",
+     "ipv6": null
+    },
+    "protocol": {
+     "type": "GOI",
+     "greOverIpsec": {
+      "aaEndPoint": {
+       "tunnel": [
+        {
+         "id": "2e3cadc5-ce63-452f-ac6a-f60e9ce83510",
+         "name": "tun0",
+         "ipAddresses": [
+          {
+           "ipv4": "12.13.14.157/30",
+           "ipv6": null
+          }
+         ],
+         "vrf": {
+          "id": null,
+          "name": "default"
+         },
+         "node": {
+          "id": "0cfa44bf-2ca4-40d2-92e4-486f58de307d",
+          "name": "CU1015-CB-CPE-CU1015ENETLITE0003",
+          "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+         }
+        }
+       ],
+       "greParam": {
+        "localIp": {
+         "id": "23cc20e2-6a0d-4486-829e-30a09c8c578f",
+         "prefix": "172.77.1.47/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1000005
+       },
+       "ipsecParam": {
+        "type": "policy-based",
+        "localAuthId": "08fe4335-acfb-496f-a1eb-e81704480576",
+        "localInterfaces": [
+         {
+          "id": "a99c1270-3f3e-4301-8bf4-ab0be61219e4",
+          "prefix": "dhcp",
+          "name": "wan0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "1f393dde-d608-48a3-939c-0f60ea698d27",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "6dff4bb0-71cf-4345-b2ff-c0f56fc09799",
+         "name": "AES256-SHA1-2-3600"
+        },
+        "connectionType": "initiate"
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": [
+        {
+         "id": "d68588ac-218d-43b8-b11e-5c223ddfa488",
+         "name": "tun5",
+         "ipAddresses": [
+          {
+           "ipv4": "12.13.14.158/30",
+           "ipv6": null
+          }
+         ],
+         "vrf": {
+          "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+          "name": "CU1015_1_260119"
+         },
+         "node": {
+          "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+          "name": "cu-cbgw15",
+          "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+         }
+        }
+       ],
+       "greParam": {
+        "localIp": {
+         "id": "f1c73d6a-ed51-49f9-a776-c80fa44eb4c2",
+         "prefix": "3.3.3.25/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1000005
+       },
+       "ipsecParam": {
+        "type": "policy-based",
+        "localAuthId": "d1e079b2-04c1-4fc5-a869-205af141bff2",
+        "localInterfaces": [
+         {
+          "id": "0722ac02-0415-4e03-b64a-cd2f051b36af",
+          "prefix": "172.17.12.15/24",
+          "name": "eth0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "8bdae1ff-b951-475f-a9aa-456ae80f4fa1",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "a8f15215-8967-40ce-8b6c-90a143ff1ae7",
+         "name": "AES256-SHA1-2-3600"
+        },
+        "connectionType": "respond"
+       }
+      },
+      "advConf": {
+       "ipsecAdvConf": {
+        "enhancedDpdAction": {
+         "enabled": true,
+         "interval": 120,
+         "multiplier": 6,
+         "track": {
+          "id": "0c46d527-9bde-4563-929e-ee82aea088cb",
+          "trackId": 101
+         }
+        }
+       },
+       "commonAdvConf": {
+        "tcpMss": null,
+        "mtu": 1459
+       }
+      }
+     },
+     "openvpn": null,
+     "gre": {
+      "aaEndPoint": {
+       "tunnel": {
+        "id": "2e3cadc5-ce63-452f-ac6a-f60e9ce83510",
+        "name": "tun0",
+        "ipAddresses": [
+         {
+          "ipv4": "12.13.14.157/30",
+          "ipv6": null
+         }
+        ],
+        "vrf": {
+         "id": null,
+         "name": "default"
+        },
+        "node": {
+         "id": "0cfa44bf-2ca4-40d2-92e4-486f58de307d",
+         "name": "CU1015-CB-CPE-CU1015ENETLITE0003",
+         "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+        }
+       },
+       "greParam": {
+        "localIp": {
+         "id": "23cc20e2-6a0d-4486-829e-30a09c8c578f",
+         "prefix": "172.77.1.47/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1000005
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": {
+        "id": "d68588ac-218d-43b8-b11e-5c223ddfa488",
+        "name": "tun5",
+        "ipAddresses": [
+         {
+          "ipv4": "12.13.14.158/30",
+          "ipv6": null
+         }
+        ],
+        "vrf": {
+         "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+         "name": "CU1015_1_260119"
+        },
+        "node": {
+         "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+         "name": "cu-cbgw15",
+         "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+        }
+       },
+       "greParam": {
+        "localIp": {
+         "id": "f1c73d6a-ed51-49f9-a776-c80fa44eb4c2",
+         "prefix": "3.3.3.25/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1000005
+       }
+      },
+      "advConf": {
+       "commonAdvConf": {
+        "tcpMss": null,
+        "mtu": 1459
+       }
+      }
+     },
+     "ipsec": {
+      "aaEndPoint": {
+       "tunnel": [
+        {
+         "id": null,
+         "name": "tun0",
+         "ipAddresses": [
+          {
+           "ipv4": "12.13.14.157/30",
+           "ipv6": null
+          }
+         ],
+         "vrf": {
+          "id": null,
+          "name": "default"
+         },
+         "node": {
+          "id": "0cfa44bf-2ca4-40d2-92e4-486f58de307d",
+          "name": "CU1015-CB-CPE-CU1015ENETLITE0003",
+          "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+         }
+        }
+       ],
+       "ipsecParam": {
+        "type": "policy-based",
+        "localAuthId": "08fe4335-acfb-496f-a1eb-e81704480576",
+        "localInterfaces": [
+         {
+          "id": "a99c1270-3f3e-4301-8bf4-ab0be61219e4",
+          "prefix": "dhcp",
+          "name": "wan0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "1f393dde-d608-48a3-939c-0f60ea698d27",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "6dff4bb0-71cf-4345-b2ff-c0f56fc09799",
+         "name": "AES256-SHA1-2-3600"
+        },
+        "connectionType": "initiate"
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": [
+        {
+         "id": null,
+         "name": "tun5",
+         "ipAddresses": [
+          {
+           "ipv4": "12.13.14.158/30",
+           "ipv6": null
+          }
+         ],
+         "vrf": {
+          "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+          "name": "CU1015_1_260119"
+         },
+         "node": {
+          "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+          "name": "cu-cbgw15",
+          "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+         }
+        }
+       ],
+       "ipsecParam": {
+        "type": "policy-based",
+        "localAuthId": "d1e079b2-04c1-4fc5-a869-205af141bff2",
+        "localInterfaces": [
+         {
+          "id": "0722ac02-0415-4e03-b64a-cd2f051b36af",
+          "prefix": "172.17.12.15/24",
+          "name": "eth0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "8bdae1ff-b951-475f-a9aa-456ae80f4fa1",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "a8f15215-8967-40ce-8b6c-90a143ff1ae7",
+         "name": "AES256-SHA1-2-3600"
+        },
+        "connectionType": "respond"
+       }
+      },
+      "advConf": {
+       "ipsecAdvConf": {
+        "enhancedDpdAction": {
+         "enabled": true,
+         "interval": 120,
+         "multiplier": 6,
+         "track": {
+          "id": "0c46d527-9bde-4563-929e-ee82aea088cb",
+          "trackId": 101
+         }
+        }
+       },
+       "commonAdvConf": {
+        "tcpMss": null,
+        "mtu": 1459
+       }
+      }
+     },
+     "ipip6": null,
+     "fec": null,
+     "highPerformance": null,
+     "eplOverIpsec": null,
+     "epl": null,
+     "vxlan": null
+    },
+    "description": null,
+    "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0",
+    "ipmList": [],
+    "connectionCfg": {
+     "ipFamily": "IPv4",
+     "autoAlloc": {
+      "ipv4": true,
+      "ipv6": false
+     },
+     "rate": 2,
+     "peerMonitor": true,
+     "circuitId": null
+    }
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-08-26T06:36:46Z",
+    "updatedBy": "CBC Connect Core",
+    "updatedTime": "2026-08-27T09:23:08Z",
+    "additionalInfo": {
+     "connectionProtocolId": "963b600b-ed89-4f4c-bdb8-6f3957ab97f7",
+     "ipmGroupNum": "1",
+     "organizationName": "CU1015251216"
+    },
+    "id": "963b600b-ed89-4f4c-bdb8-6f3957ab97f7",
+    "connection": {
+     "id": "e85cb693-90a5-4315-a390-d64772a9e967",
+     "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0003-to-cu-cbgw15_2"
+    },
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0003-to-cu-cbgw15_2-GRE",
+    "aaNode": {
+     "id": "0cfa44bf-2ca4-40d2-92e4-486f58de307d",
+     "name": "CU1015-CB-CPE-CU1015ENETLITE0003",
+     "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+    },
+    "zzNode": {
+     "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+     "name": "cu-cbgw15",
+     "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+    },
+    "aaTunnel": {
+     "id": "c7bee98b-99a4-4198-afad-b0e544d0007b",
+     "name": "tun1",
+     "vrf": {
+      "id": null,
+      "name": "default"
+     },
+     "ipv4": "101.0.0.13/30",
+     "ipv6": null
+    },
+    "zzTunnel": {
+     "id": "d18ead07-e6be-4fa1-b141-fc733c16fd3e",
+     "name": "tun6",
+     "vrf": {
+      "id": "cf7d7b43-3b80-449b-bab6-f63f701a202a",
+      "name": "CU1015_0_260119"
+     },
+     "ipv4": "101.0.0.14/30",
+     "ipv6": null
+    },
+    "protocol": {
+     "type": "GRE",
+     "greOverIpsec": null,
+     "openvpn": null,
+     "gre": {
+      "aaEndPoint": {
+       "tunnel": {
+        "id": "c7bee98b-99a4-4198-afad-b0e544d0007b",
+        "name": "tun1",
+        "ipAddresses": [
+         {
+          "ipv4": "101.0.0.13/30",
+          "ipv6": null
+         }
+        ],
+        "vrf": {
+         "id": null,
+         "name": "default"
+        },
+        "node": {
+         "id": "0cfa44bf-2ca4-40d2-92e4-486f58de307d",
+         "name": "CU1015-CB-CPE-CU1015ENETLITE0003",
+         "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0"
+        }
+       },
+       "greParam": {
+        "localIp": {
+         "id": "23cc20e2-6a0d-4486-829e-30a09c8c578f",
+         "prefix": "172.77.1.47/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1001006
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": {
+        "id": "d18ead07-e6be-4fa1-b141-fc733c16fd3e",
+        "name": "tun6",
+        "ipAddresses": [
+         {
+          "ipv4": "101.0.0.14/30",
+          "ipv6": null
+         }
+        ],
+        "vrf": {
+         "id": "cf7d7b43-3b80-449b-bab6-f63f701a202a",
+         "name": "CU1015_0_260119"
+        },
+        "node": {
+         "id": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+         "name": "cu-cbgw15",
+         "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+        }
+       },
+       "greParam": {
+        "localIp": {
+         "id": "f1c73d6a-ed51-49f9-a776-c80fa44eb4c2",
+         "prefix": "3.3.3.25/32",
+         "name": "lo",
+         "gateway": null,
+         "eipToSetAsRemoteAddress": true
+        },
+        "tunnelKey": 1001006
+       }
+      },
+      "advConf": {
+       "commonAdvConf": {
+        "tcpMss": null,
+        "mtu": 1440
+       }
+      }
+     },
+     "ipsec": null,
+     "ipip6": null,
+     "fec": null,
+     "highPerformance": null,
+     "eplOverIpsec": null,
+     "epl": null,
+     "vxlan": null
+    },
+    "description": null,
+    "organizationId": "11380f8a-1df1-476f-a1d5-9670fffa0fc0",
+    "ipmList": [],
+    "connectionCfg": {
+     "ipFamily": "IPv4",
+     "autoAlloc": {
+      "ipv4": true,
+      "ipv6": false
+     },
+     "rate": 2,
+     "peerMonitor": true,
+     "circuitId": null
+    }
+   }
+  ]
+ },
+ "listNodeRoutes": {
+  "total": 3,
+  "rows": [
+   {
+    "createdBy": "CBC Connect Core",
+    "createdTime": "2026-11-05T10:26:58Z",
+    "updatedBy": "CBC Connect Core",
+    "updatedTime": "2026-11-10T06:54:10Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "e9b63932-407f-4982-8ba7-c2607a114499",
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "vrf": {
+     "id": null,
+     "name": "default"
+    },
+    "type": "static",
+    "routes": [
+     {
+      "route": "10.208.90.0/24",
+      "nextHop": "10.208.188.1",
+      "interfaceObject": null,
+      "distance": 10,
+      "nextVrf": null,
+      "track": null,
+      "multiTrack": null,
+      "description": null,
+      "relationObjId": null
+     },
+     {
+      "route": "10.208.91.0/24",
+      "nextHop": "10.208.188.1",
+      "interfaceObject": null,
+      "distance": 10,
+      "nextVrf": null,
+      "track": null,
+      "multiTrack": null,
+      "description": null,
+      "relationObjId": null
+     },
+     {
+      "route": "12.17.12.15/32",
+      "nextHop": "12.13.14.214",
+      "interfaceObject": null,
+      "distance": 10,
+      "nextVrf": null,
+      "track": null,
+      "multiTrack": null,
+      "description": null,
+      "relationObjId": null
+     }
+    ]
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-01-19T03:20:23Z",
+    "updatedBy": "CBC Connect Core",
+    "updatedTime": "2026-09-23T06:32:58Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "8d795dc7-1d60-4730-8820-4422429480bb",
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "vrf": {
+     "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+     "name": "CU1015_1_260119"
+    },
+    "type": "static",
+    "routes": [
+     {
+      "route": "0.0.0.0/0",
+      "nextHop": "100.66.2.129",
+      "interfaceObject": null,
+      "distance": 199,
+      "nextVrf": null,
+      "track": null,
+      "multiTrack": null,
+      "description": null,
+      "relationObjId": null
+     },
+     {
+      "route": "11.12.13.0/24",
+      "nextHop": "101.0.0.6",
+      "interfaceObject": null,
+      "distance": 10,
+      "nextVrf": null,
+      "track": null,
+      "multiTrack": null,
+      "description": "System Operating by CU-SDWAN",
+      "relationObjId": "0fbe8927-2371-42e8-8843-7aeea673f012"
+     },
+     {
+      "route": "172.17.9.0/24",
+      "nextHop": "101.0.0.6",
+      "interfaceObject": null,
+      "distance": 10,
+      "nextVrf": null,
+      "track": null,
+      "multiTrack": null,
+      "description": "System Operating by CU-SDWAN",
+      "relationObjId": "0fbe8927-2371-42e8-8843-7aeea673f012"
+     }
+    ]
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-01-19T03:01:50Z",
+    "updatedBy": "CBC Connect Core",
+    "updatedTime": "2026-09-23T06:32:58Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "cb74a718-db69-41aa-888e-57436732ee83",
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "vrf": {
+     "id": "cf7d7b43-3b80-449b-bab6-f63f701a202a",
+     "name": "CU1015_0_260119"
+    },
+    "type": "static",
+    "routes": [
+     {
+      "route": "0.0.0.0/0",
+      "nextHop": "172.17.12.1",
+      "interfaceObject": null,
+      "distance": 199,
+      "nextVrf": null,
+      "track": null,
+      "multiTrack": null,
+      "description": null,
+      "relationObjId": null
+     },
+     {
+      "route": "11.12.13.0/24",
+      "nextHop": "192.0.0.26",
+      "interfaceObject": null,
+      "distance": 10,
+      "nextVrf": null,
+      "track": null,
+      "multiTrack": null,
+      "description": "System Operating by CU-SDWAN",
+      "relationObjId": "96453a2f-6e94-4229-9dcf-39227659f681"
+     },
+     {
+      "route": "172.17.9.0/24",
+      "nextHop": "192.0.0.26",
+      "interfaceObject": null,
+      "distance": 10,
+      "nextVrf": null,
+      "track": null,
+      "multiTrack": null,
+      "description": "System Operating by CU-SDWAN",
+      "relationObjId": "96453a2f-6e94-4229-9dcf-39227659f681"
+     }
+    ]
+   }
+  ]
+ },
+ "listNodeV6Routes": {
+  "total": 0,
+  "rows": []
+ },
+ "listNat": {
+  "total": 0,
+  "rows": []
+ },
+ "listNodeFirewalls": {
+  "total": 3,
+  "rows": [
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2025-12-15T09:12:02Z",
+    "updatedBy": "rnd@test.com",
+    "updatedTime": "2025-12-15T09:12:02Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "2b1fdc5c-f7a8-4f84-89b4-b816676fd68f",
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "name": "0BrFWLocalV1",
+    "description": null,
+    "rules": [
+     {
+      "ruleId": 1,
+      "disable": true,
+      "srcAddresses": [
+       "43.254.241.0/24",
+       "203.114.246.0/24",
+       "103.229.217.116/32",
+       "103.229.216.66/32",
+       "103.23.163.80/30",
+       "43.254.248.128/27",
+       "111.118.207.152/30",
+       "111.118.202.164/30",
+       "111.118.205.40/29",
+       "103.229.217.32/27",
+       "110.43.199.200/29",
+       "43.254.240.0/24",
+       "111.118.205.184/30",
+       "103.229.219.224/28",
+       "45.125.76.240/28",
+       "103.30.49.224/28",
+       "103.30.48.208/28",
+       "118.228.153.64/27",
+       "103.114.192.176/29",
+       "172.16.0.0/12",
+       "192.168.0.0/16",
+       "10.0.0.0/8",
+       "100.64.0.0/10"
+      ],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "6188"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "SSH"
+     },
+     {
+      "ruleId": 2,
+      "disable": true,
+      "srcAddresses": [
+       "43.254.241.0/24",
+       "203.114.246.0/24",
+       "103.229.217.116/32",
+       "103.229.216.66/32",
+       "103.23.163.80/30",
+       "43.254.248.128/27",
+       "111.118.207.152/30",
+       "111.118.202.164/30",
+       "111.118.205.40/29",
+       "103.229.217.32/27",
+       "110.43.199.200/29",
+       "43.254.240.0/24",
+       "111.118.205.184/30",
+       "103.229.219.224/28",
+       "45.125.76.240/28",
+       "103.30.49.224/28",
+       "103.30.48.208/28",
+       "118.228.153.64/27",
+       "103.114.192.176/29",
+       "172.16.0.0/12",
+       "192.168.0.0/16",
+       "10.0.0.0/8",
+       "100.64.0.0/10"
+      ],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "8080"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "IPM-GUI"
+     },
+     {
+      "ruleId": 3,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [
+       "123"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "NTP"
+     },
+     {
+      "ruleId": 4,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [
+       "1812"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "radius"
+     },
+     {
+      "ruleId": 5,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [
+       "1813"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "radius"
+     },
+     {
+      "ruleId": 6,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "gre",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "GRE"
+     },
+     {
+      "ruleId": 7,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "l2tp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "l2tp"
+     },
+     {
+      "ruleId": 8,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "1701"
+      ],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "l2tp"
+     },
+     {
+      "ruleId": 9,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "1723"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "pptp"
+     },
+     {
+      "ruleId": 10,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "53"
+      ],
+      "protocol": "tcp_udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "dns"
+     },
+     {
+      "ruleId": 11,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "icmp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "icmp"
+     },
+     {
+      "ruleId": 12,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "179"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "reject",
+      "state": [],
+      "description": "bgp"
+     },
+     {
+      "ruleId": 13,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [
+       "179"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "reject",
+      "state": [],
+      "description": "bgp"
+     },
+     {
+      "ruleId": 14,
+      "disable": true,
+      "srcAddresses": [
+       "43.254.241.0/24",
+       "203.114.246.0/24",
+       "103.229.217.116/32",
+       "103.229.216.66/32",
+       "103.23.163.80/30",
+       "43.254.248.128/27",
+       "111.118.207.152/30",
+       "111.118.202.164/30",
+       "111.118.205.40/29",
+       "103.229.217.32/27",
+       "110.43.199.200/29",
+       "43.254.240.0/24",
+       "111.118.205.184/30",
+       "103.229.219.224/28",
+       "45.125.76.240/28",
+       "103.30.49.224/28",
+       "103.30.48.208/28",
+       "118.228.153.64/27",
+       "103.114.192.176/29",
+       "172.16.0.0/12",
+       "192.168.0.0/16",
+       "10.0.0.0/8",
+       "100.64.0.0/10"
+      ],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "22"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "SSH"
+     },
+     {
+      "ruleId": 15,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "ipsec",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "IPsec"
+     },
+     {
+      "ruleId": 16,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "ah",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "IPsec-AH"
+     },
+     {
+      "ruleId": 17,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "esp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "IPsec-ESP"
+     },
+     {
+      "ruleId": 18,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "500",
+       "4500"
+      ],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "IPsec-AH-UDP500 and 4500"
+     },
+     {
+      "ruleId": 19,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "5201"
+      ],
+      "protocol": "tcp_udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "iperf3 server default listening port 5201"
+     },
+     {
+      "ruleId": 20,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "5001"
+      ],
+      "protocol": "tcp_udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "iperf2  server default listening port 5001"
+     },
+     {
+      "ruleId": 21,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [
+       "8090"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "STMS8090"
+     },
+     {
+      "ruleId": 22,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [
+       "5188"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "STMS5188"
+     },
+     {
+      "ruleId": 23,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [
+       "80"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "curl80"
+     },
+     {
+      "ruleId": 24,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [
+       "443"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "cur443"
+     },
+     {
+      "ruleId": 25,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [
+       "10000-65535"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "openvpn udp"
+     },
+     {
+      "ruleId": 26,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "10000-65535"
+      ],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "openvpn udp"
+     },
+     {
+      "ruleId": 27,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "vrrp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "vrrp"
+     },
+     {
+      "ruleId": 28,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [
+       "68"
+      ],
+      "destAddresses": [],
+      "destPorts": [
+       "67"
+      ],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "dhcp"
+     },
+     {
+      "ruleId": 29,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "ospf",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "ospf"
+     },
+     {
+      "ruleId": 30,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [
+       "53"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "tcp_udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [
+       "new"
+      ],
+      "description": "dns"
+     }
+    ],
+    "recommendTypeList": [
+     "Bridge"
+    ]
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2025-12-15T09:12:02Z",
+    "updatedBy": "rnd@test.com",
+    "updatedTime": "2025-12-15T09:12:02Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "31376fe6-eac4-4bf0-8a4d-2d5463f24168",
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "name": "0WanFWLocal",
+    "description": null,
+    "rules": [
+     {
+      "ruleId": 1,
+      "disable": true,
+      "srcAddresses": [
+       "43.254.241.0/24",
+       "203.114.246.0/24",
+       "103.229.217.116/32",
+       "103.229.216.66/32",
+       "103.23.163.80/30",
+       "43.254.248.128/27",
+       "111.118.207.152/30",
+       "111.118.202.164/30",
+       "111.118.205.40/29",
+       "103.229.217.32/27",
+       "110.43.199.200/29",
+       "43.254.240.0/24",
+       "111.118.205.184/30",
+       "103.229.219.224/28",
+       "45.125.76.240/28",
+       "103.30.49.224/28",
+       "103.30.48.208/28",
+       "118.228.153.64/27",
+       "103.114.192.176/29",
+       "172.16.0.0/12",
+       "192.168.0.0/16",
+       "10.0.0.0/8",
+       "100.64.0.0/10"
+      ],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "6188"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "SSH"
+     },
+     {
+      "ruleId": 2,
+      "disable": true,
+      "srcAddresses": [
+       "43.254.241.0/24",
+       "203.114.246.0/24",
+       "103.229.217.116/32",
+       "103.229.216.66/32",
+       "103.23.163.80/30",
+       "43.254.248.128/27",
+       "111.118.207.152/30",
+       "111.118.202.164/30",
+       "111.118.205.40/29",
+       "103.229.217.32/27",
+       "110.43.199.200/29",
+       "43.254.240.0/24",
+       "111.118.205.184/30",
+       "103.229.219.224/28",
+       "45.125.76.240/28",
+       "103.30.49.224/28",
+       "103.30.48.208/28",
+       "118.228.153.64/27",
+       "103.114.192.176/29",
+       "172.16.0.0/12",
+       "192.168.0.0/16",
+       "10.0.0.0/8",
+       "100.64.0.0/10"
+      ],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "8080"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "IPM-GUI"
+     },
+     {
+      "ruleId": 3,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [
+       "123"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "NTP"
+     },
+     {
+      "ruleId": 4,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [
+       "1812"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "radius"
+     },
+     {
+      "ruleId": 5,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [
+       "1813"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "radius"
+     },
+     {
+      "ruleId": 6,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "gre",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "GRE"
+     },
+     {
+      "ruleId": 7,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "l2tp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "l2tp"
+     },
+     {
+      "ruleId": 8,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "1701"
+      ],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "l2tp"
+     },
+     {
+      "ruleId": 9,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "1723"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "pptp"
+     },
+     {
+      "ruleId": 10,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "53"
+      ],
+      "protocol": "tcp_udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "dns"
+     },
+     {
+      "ruleId": 11,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "icmp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "icmp"
+     },
+     {
+      "ruleId": 12,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "179"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "reject",
+      "state": [],
+      "description": "bgp"
+     },
+     {
+      "ruleId": 13,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [
+       "179"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "reject",
+      "state": [],
+      "description": "bgp"
+     },
+     {
+      "ruleId": 14,
+      "disable": true,
+      "srcAddresses": [
+       "43.254.241.0/24",
+       "203.114.246.0/24",
+       "103.229.217.116/32",
+       "103.229.216.66/32",
+       "103.23.163.80/30",
+       "43.254.248.128/27",
+       "111.118.207.152/30",
+       "111.118.202.164/30",
+       "111.118.205.40/29",
+       "103.229.217.32/27",
+       "110.43.199.200/29",
+       "43.254.240.0/24",
+       "111.118.205.184/30",
+       "103.229.219.224/28",
+       "45.125.76.240/28",
+       "103.30.49.224/28",
+       "103.30.48.208/28",
+       "118.228.153.64/27",
+       "103.114.192.176/29",
+       "172.16.0.0/12",
+       "192.168.0.0/16",
+       "10.0.0.0/8",
+       "100.64.0.0/10"
+      ],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "22"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "SSH"
+     },
+     {
+      "ruleId": 15,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "ipsec",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "IPsec"
+     },
+     {
+      "ruleId": 16,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "ah",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "IPsec-AH"
+     },
+     {
+      "ruleId": 17,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "esp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "IPsec-ESP"
+     },
+     {
+      "ruleId": 18,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "500",
+       "4500"
+      ],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "IPsec-AH-UDP500 and 4500"
+     },
+     {
+      "ruleId": 19,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "5201"
+      ],
+      "protocol": "tcp_udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "iperf3 server default listening port 5201"
+     },
+     {
+      "ruleId": 20,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "5001"
+      ],
+      "protocol": "tcp_udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "iperf2  server default listening port 5001"
+     },
+     {
+      "ruleId": 21,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [
+       "8090"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "STMS8090"
+     },
+     {
+      "ruleId": 22,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [
+       "5188"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "STMS5188"
+     },
+     {
+      "ruleId": 23,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [
+       "80"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "curl80"
+     },
+     {
+      "ruleId": 24,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [
+       "443"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "cur443"
+     },
+     {
+      "ruleId": 25,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [
+       "10000-65535"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "openvpn udp"
+     },
+     {
+      "ruleId": 26,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "10000-65535"
+      ],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "openvpn udp"
+     }
+    ],
+    "recommendTypeList": [
+     "WAN"
+    ]
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2025-12-15T09:12:02Z",
+    "updatedBy": "rnd@test.com",
+    "updatedTime": "2025-12-15T09:12:02Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "c7b718dc-5ccf-42a3-9114-f5f1457764c0",
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "name": "0LanFWLocal",
+    "description": null,
+    "rules": [
+     {
+      "ruleId": 1,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "icmp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "ICMP"
+     },
+     {
+      "ruleId": 2,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "179"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "BGP"
+     },
+     {
+      "ruleId": 3,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [
+       "179"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "BGP"
+     },
+     {
+      "ruleId": 4,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "ospf",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "OSPF"
+     },
+     {
+      "ruleId": 5,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "vrrp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "VRRP"
+     },
+     {
+      "ruleId": 6,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "igmp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "IGMP"
+     },
+     {
+      "ruleId": 7,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "6188"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "SSH"
+     },
+     {
+      "ruleId": 8,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [
+       "6188"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "SSH"
+     },
+     {
+      "ruleId": 9,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "53"
+      ],
+      "protocol": "tcp_udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "DNS"
+     },
+     {
+      "ruleId": 10,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [
+       "53"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "tcp_udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "DNS"
+     },
+     {
+      "ruleId": 11,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [
+       "68"
+      ],
+      "destAddresses": [],
+      "destPorts": [
+       "67"
+      ],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "DHCP"
+     },
+     {
+      "ruleId": 12,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "5201"
+      ],
+      "protocol": "tcp_udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "iperf3 server default listening port 5201"
+     },
+     {
+      "ruleId": 13,
+      "disable": true,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "5001"
+      ],
+      "protocol": "tcp_udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "iperf2  server default listening port 5001"
+     }
+    ],
+    "recommendTypeList": [
+     "LAN"
+    ]
+   }
+  ]
+ },
+ "listNodeInterfaceFirewalls": {
+  "total": 1,
+  "rows": [
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-03-02T06:11:46Z",
+    "updatedBy": "CBC Connect Core",
+    "updatedTime": "2026-11-05T07:39:24Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "4ecb3875-edd3-4492-8711-3e5a99801054",
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "name": "0WanFWLocal-eth1.13-InterfaceEthernet-local",
+    "firewall": {
+     "id": "31376fe6-eac4-4bf0-8a4d-2d5463f24168",
+     "name": "0WanFWLocal"
+    },
+    "interfaceBindings": [
+     {
+      "interfaceObject": {
+       "id": "4def6482-fed5-443c-8db8-373d585f7e9d",
+       "address": null,
+       "name": "eth1.13",
+       "bizType": null
+      },
+      "direction": "local"
+     }
+    ]
+   }
+  ]
+ },
+ "listNodeOspf": {
+  "total": 0,
+  "rows": []
+ },
+ "listNodeBgp": {
+  "total": 0,
+  "rows": []
+ },
+ "listNodeTrack": {
+  "total": 2,
+  "rows": [
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-11-11T08:41:24Z",
+    "updatedBy": "rnd@test.com",
+    "updatedTime": "2026-11-11T08:41:24Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "0f214a40-7a03-4387-8544-73e019e624eb",
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "trackId": 102,
+    "ipFamily": "IPv4",
+    "updateVpn": null,
+    "description": null,
+    "remoteIp": "100.1.0.22",
+    "outgoingInterface": {
+     "id": "0722ac02-0415-4e03-b64a-cd2f051b36af",
+     "address": null,
+     "name": "eth0"
+    },
+    "sourceInterface": null,
+    "gateway": "100.1.0.1",
+    "interval": 15,
+    "intervalUnit": "s",
+    "multiplier": 3,
+    "shutdown": false,
+    "autoCreate": false,
+    "trackStatus": null
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-03-03T10:16:11Z",
+    "updatedBy": "CBC Connect Core",
+    "updatedTime": "2026-08-27T09:23:14Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "05e758e8-0171-464d-abca-9099a09ef823",
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "trackId": 101,
+    "ipFamily": "IPv4",
+    "updateVpn": "ipsec",
+    "description": "System Operating",
+    "remoteIp": "12.13.14.214",
+    "outgoingInterface": {
+     "id": "5a8d9937-7066-434b-8928-cd1acb461637",
+     "address": null,
+     "name": "cu-cbgw15-To-mxlTest6"
+    },
+    "sourceInterface": {
+     "id": "5a8d9937-7066-434b-8928-cd1acb461637",
+     "address": "12.13.14.213",
+     "name": null
+    },
+    "gateway": "12.13.14.214",
+    "interval": 120,
+    "intervalUnit": "s",
+    "multiplier": 6,
+    "shutdown": false,
+    "autoCreate": true,
+    "trackStatus": 2
+   }
+  ]
+ },
+ "listNodeMultiTrack": {
+  "total": 0,
+  "rows": []
+ },
+ "listNodePolicy": "<ERR unexpected response status 400: {\"code\":400,\"message\":\"System failure,unknown error!Unexpected value 'all'\",\"data\":null}>",
+ "listNodeDpi": {
+  "total": 0,
+  "rows": []
+ },
+ "listVrf": {
+  "total": 3,
+  "rows": [
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-01-19T03:17:34Z",
+    "updatedBy": "rnd@test.com",
+    "updatedTime": "2026-01-19T03:17:34Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "e5a07ea3-5d84-435b-8781-e02981730cec",
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "name": "CU1015_1_260119",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "usedByOrganizationId": null,
+    "usedByOrganizationName": null,
+    "tableId": 40003,
+    "hybridVPN": null,
+    "bgpRouteId": null,
+    "description": null
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-01-19T02:55:16Z",
+    "updatedBy": "rnd@test.com",
+    "updatedTime": "2026-01-19T02:55:16Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "cf7d7b43-3b80-449b-bab6-f63f701a202a",
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "name": "CU1015_0_260119",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "usedByOrganizationId": null,
+    "usedByOrganizationName": null,
+    "tableId": 40002,
+    "hybridVPN": null,
+    "bgpRouteId": null,
+    "description": null
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-01-14T09:49:55Z",
+    "updatedBy": "rnd@test.com",
+    "updatedTime": "2026-01-14T09:49:56Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "f27c750a-f91b-481c-b765-766df0e8bedf",
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "name": "CU1035_0_260114",
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61",
+    "usedByOrganizationId": null,
+    "usedByOrganizationName": null,
+    "tableId": 40001,
+    "hybridVPN": null,
+    "bgpRouteId": null,
+    "description": null
+   }
+  ]
+ },
+ "listVPN": "<ERR 'in <string>' requires string as left operand, not int>",
+ "listIPSecVPN": {
+  "total": 6,
+  "rows": [
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-09-16T10:26:39Z",
+    "updatedBy": "rnd@test.com",
+    "updatedTime": "2026-09-16T10:26:39Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "4d9b17de-d5c7-4e33-96b6-c8f3ca46b409",
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0005-to-cu-cbgw15_1 Policy Based IPSec VPN",
+    "connection": {
+     "id": "7af278f7-696f-40d1-9041-376e7db58a8e",
+     "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0005-to-cu-cbgw15_1"
+    },
+    "autoCreate": true,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "bizType": "IPSecVPN",
+    "description": null,
+    "type": "policy-based",
+    "protocol": {
+     "ipsec": {
+      "aaEndPoint": {
+       "tunnel": [
+        {
+         "name": "tun9",
+         "disable": null,
+         "num": "9",
+         "localIp": {
+          "id": "f1c73d6a-ed51-49f9-a776-c80fa44eb4c2",
+          "prefix": "3.3.3.25/32",
+          "name": "lo"
+         },
+         "localPort": null,
+         "localProtocol": null
+        }
+       ],
+       "ipsecParam": {
+        "localAuthId": "35995ced-a98c-4784-981c-4ed8a9b6d6f2",
+        "peer": "@e6dfab80-5a46-44f4-ade6-d8cafbee8877",
+        "localInterfaces": [
+         {
+          "id": "0722ac02-0415-4e03-b64a-cd2f051b36af",
+          "prefix": "172.17.12.15/24",
+          "address": "172.17.12.15",
+          "name": null,
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "8bdae1ff-b951-475f-a9aa-456ae80f4fa1",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "a8f15215-8967-40ce-8b6c-90a143ff1ae7",
+         "name": "AES256-SHA1-2-3600"
+        }
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": [
+        {
+         "name": "tun0",
+         "disable": null,
+         "num": "9",
+         "localIp": {
+          "id": "13aca2c1-d260-4058-98ca-35744b5136f1",
+          "prefix": "172.100.8.115/32",
+          "name": "lo"
+         },
+         "localPort": null,
+         "localProtocol": null
+        }
+       ],
+       "ipsecParam": {
+        "localAuthId": "e6dfab80-5a46-44f4-ade6-d8cafbee8877",
+        "peer": null,
+        "localInterfaces": [
+         {
+          "id": "1243cc63-741d-4dde-a309-4a077f4c380c",
+          "prefix": null,
+          "address": null,
+          "name": "wan0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "d42e73a4-1598-4581-a696-b6c77a2e3b90",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "1a475273-1708-4ebc-85f4-06126748d11a",
+         "name": "AES256-SHA1-2-3600"
+        }
+       }
+      },
+      "advConf": {
+       "ipsecAdvConf": {
+        "connectionType": "respond",
+        "preSharedSecret": "SrVlXoZW5RD8PhAg1SY1y5yw5dAwa7mzhE3A",
+        "enhancedDpdAction": {
+         "enabled": false,
+         "track": null
+        }
+       }
+      }
+     }
+    },
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-09-16T10:25:53Z",
+    "updatedBy": "rnd@test.com",
+    "updatedTime": "2026-09-16T10:25:53Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "6df82a60-cb5d-4006-a9ae-f74f87a4521c",
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0004-to-cu-cbgw15_1 Policy Based IPSec VPN",
+    "connection": {
+     "id": "e69fd1b6-1632-488b-922d-677cff52d422",
+     "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0004-to-cu-cbgw15_1"
+    },
+    "autoCreate": true,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "bizType": "IPSecVPN",
+    "description": null,
+    "type": "policy-based",
+    "protocol": {
+     "ipsec": {
+      "aaEndPoint": {
+       "tunnel": [
+        {
+         "name": "tun7",
+         "disable": null,
+         "num": "7",
+         "localIp": {
+          "id": "f1c73d6a-ed51-49f9-a776-c80fa44eb4c2",
+          "prefix": "3.3.3.25/32",
+          "name": "lo"
+         },
+         "localPort": null,
+         "localProtocol": null
+        }
+       ],
+       "ipsecParam": {
+        "localAuthId": "8c3abb71-147b-44d9-af68-f45bcf195ed7",
+        "peer": "@62119523-b312-424a-ba44-ff3a581703c5",
+        "localInterfaces": [
+         {
+          "id": "0722ac02-0415-4e03-b64a-cd2f051b36af",
+          "prefix": "172.17.12.15/24",
+          "address": "172.17.12.15",
+          "name": null,
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "8bdae1ff-b951-475f-a9aa-456ae80f4fa1",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "a8f15215-8967-40ce-8b6c-90a143ff1ae7",
+         "name": "AES256-SHA1-2-3600"
+        }
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": [
+        {
+         "name": "tun0",
+         "disable": null,
+         "num": "7",
+         "localIp": {
+          "id": "d89626b7-fc79-46e1-84db-98db49df2c99",
+          "prefix": "100.0.0.73/32",
+          "name": "lo"
+         },
+         "localPort": null,
+         "localProtocol": null
+        }
+       ],
+       "ipsecParam": {
+        "localAuthId": "62119523-b312-424a-ba44-ff3a581703c5",
+        "peer": null,
+        "localInterfaces": [
+         {
+          "id": "df93f117-d6d4-4886-984e-081490ab0a97",
+          "prefix": null,
+          "address": null,
+          "name": "wan0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "9945515b-1d1b-43d4-a82f-de0d551935fa",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "f75af598-4e34-4821-bbbe-d2aebe600a53",
+         "name": "AES256-SHA1-2-3600"
+        }
+       }
+      },
+      "advConf": {
+       "ipsecAdvConf": {
+        "connectionType": "respond",
+        "preSharedSecret": "SrVlXoZW5RD8PhAg1SY1y5yw5dAwa7mzhE3A",
+        "enhancedDpdAction": {
+         "enabled": false,
+         "track": null
+        }
+       }
+      }
+     }
+    },
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-08-26T06:36:39Z",
+    "updatedBy": "CBC Connect Core",
+    "updatedTime": "2026-08-27T09:23:14Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "226a83cf-9e88-4dd4-85dd-1923f70d0c13",
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0003-to-cu-cbgw15_1 Policy Based IPSec VPN",
+    "connection": {
+     "id": "eb877e38-ec57-48fa-88ca-be05394aa871",
+     "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0003-to-cu-cbgw15_1"
+    },
+    "autoCreate": true,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "bizType": "IPSecVPN",
+    "description": null,
+    "type": "policy-based",
+    "protocol": {
+     "ipsec": {
+      "aaEndPoint": {
+       "tunnel": [
+        {
+         "name": "tun5",
+         "disable": null,
+         "num": "5",
+         "localIp": {
+          "id": "f1c73d6a-ed51-49f9-a776-c80fa44eb4c2",
+          "prefix": "3.3.3.25/32",
+          "name": "lo"
+         },
+         "localPort": null,
+         "localProtocol": null
+        }
+       ],
+       "ipsecParam": {
+        "localAuthId": "d1e079b2-04c1-4fc5-a869-205af141bff2",
+        "peer": "@08fe4335-acfb-496f-a1eb-e81704480576",
+        "localInterfaces": [
+         {
+          "id": "0722ac02-0415-4e03-b64a-cd2f051b36af",
+          "prefix": "172.17.12.15/24",
+          "address": "172.17.12.15",
+          "name": null,
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "8bdae1ff-b951-475f-a9aa-456ae80f4fa1",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "a8f15215-8967-40ce-8b6c-90a143ff1ae7",
+         "name": "AES256-SHA1-2-3600"
+        }
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": [
+        {
+         "name": "tun0",
+         "disable": null,
+         "num": "5",
+         "localIp": {
+          "id": "23cc20e2-6a0d-4486-829e-30a09c8c578f",
+          "prefix": "172.77.1.47/32",
+          "name": "lo"
+         },
+         "localPort": null,
+         "localProtocol": null
+        }
+       ],
+       "ipsecParam": {
+        "localAuthId": "08fe4335-acfb-496f-a1eb-e81704480576",
+        "peer": null,
+        "localInterfaces": [
+         {
+          "id": "a99c1270-3f3e-4301-8bf4-ab0be61219e4",
+          "prefix": null,
+          "address": null,
+          "name": "wan0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "1f393dde-d608-48a3-939c-0f60ea698d27",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "6dff4bb0-71cf-4345-b2ff-c0f56fc09799",
+         "name": "AES256-SHA1-2-3600"
+        }
+       }
+      },
+      "advConf": {
+       "ipsecAdvConf": {
+        "connectionType": "respond",
+        "preSharedSecret": "SrVlXoZW5RD8PhAg1SY1y5yw5dAwa7mzhE3A",
+        "enhancedDpdAction": {
+         "enabled": false,
+         "track": null
+        }
+       }
+      }
+     }
+    },
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-08-05T09:11:25Z",
+    "updatedBy": "CBC Connect Core",
+    "updatedTime": "2026-08-27T09:23:14Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "52045d64-ea0d-4401-81d1-841008ab0cc0",
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETOS0001-to-cu-cbgw15_1 Policy Based IPSec VPN",
+    "connection": {
+     "id": "28bd92bb-cb61-4c02-96d6-10dfd1cdbcbc",
+     "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETOS0001-to-cu-cbgw15_1"
+    },
+    "autoCreate": true,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "bizType": "IPSecVPN",
+    "description": null,
+    "type": "policy-based",
+    "protocol": {
+     "ipsec": {
+      "aaEndPoint": {
+       "tunnel": [
+        {
+         "name": "tun1",
+         "disable": null,
+         "num": "1",
+         "localIp": {
+          "id": "f1c73d6a-ed51-49f9-a776-c80fa44eb4c2",
+          "prefix": "3.3.3.25/32",
+          "name": "lo"
+         },
+         "localPort": null,
+         "localProtocol": null
+        }
+       ],
+       "ipsecParam": {
+        "localAuthId": "866fa35d-8b1c-4af7-be5d-15fb1af3a4ce",
+        "peer": "@caffe0a8-c6f1-41b3-8d9c-560f17cfa968",
+        "localInterfaces": [
+         {
+          "id": "0722ac02-0415-4e03-b64a-cd2f051b36af",
+          "prefix": "172.17.12.15/24",
+          "address": "172.17.12.15",
+          "name": null,
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "8bdae1ff-b951-475f-a9aa-456ae80f4fa1",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "a8f15215-8967-40ce-8b6c-90a143ff1ae7",
+         "name": "AES256-SHA1-2-3600"
+        }
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": [
+        {
+         "name": "tun0",
+         "disable": null,
+         "num": "1",
+         "localIp": {
+          "id": "911a8033-d7d1-4b16-90b2-4e5daecca4b1",
+          "prefix": "172.100.8.100/32",
+          "name": "lo"
+         },
+         "localPort": null,
+         "localProtocol": null
+        }
+       ],
+       "ipsecParam": {
+        "localAuthId": "caffe0a8-c6f1-41b3-8d9c-560f17cfa968",
+        "peer": null,
+        "localInterfaces": [
+         {
+          "id": "a13a2d9e-7f17-4f6e-b80b-4c5ffc96a709",
+          "prefix": null,
+          "address": null,
+          "name": "eth0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "00a24c48-1408-4792-958a-6e2282afea12",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "21ccde55-6e82-4b97-b952-860fa1f70757",
+         "name": "AES256-SHA1-2-3600"
+        }
+       }
+      },
+      "advConf": {
+       "ipsecAdvConf": {
+        "connectionType": "respond",
+        "preSharedSecret": "SrVlXoZW5RD8PhAg1SY1y5yw5dAwa7mzhE3A",
+        "enhancedDpdAction": {
+         "enabled": false,
+         "track": null
+        }
+       }
+      }
+     }
+    },
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-03-03T10:16:11Z",
+    "updatedBy": "CBC Connect Core",
+    "updatedTime": "2026-08-27T09:23:14Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "6ca4ea18-600b-48fd-86d3-ad35fc2d4e44",
+    "name": "cu-cbgw15-To-mxlTest6 Policy Based IPSec VPN",
+    "connection": {
+     "id": "5a8d9937-7066-434b-8928-cd1acb461637",
+     "name": "cu-cbgw15-To-mxlTest6"
+    },
+    "autoCreate": true,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "bizType": "IPSecVPN",
+    "description": null,
+    "type": "policy-based",
+    "protocol": {
+     "ipsec": {
+      "aaEndPoint": {
+       "tunnel": [
+        {
+         "name": "tun0",
+         "disable": null,
+         "num": "0",
+         "localIp": {
+          "id": "f1c73d6a-ed51-49f9-a776-c80fa44eb4c2",
+          "prefix": "3.3.3.25/32",
+          "name": "lo"
+         },
+         "localPort": null,
+         "localProtocol": null
+        }
+       ],
+       "ipsecParam": {
+        "localAuthId": "66482ad0-8224-41e5-a3ff-3b2ca5bfdee3",
+        "peer": "172.16.30.32",
+        "localInterfaces": [
+         {
+          "id": "0722ac02-0415-4e03-b64a-cd2f051b36af",
+          "prefix": "172.17.12.15/24",
+          "address": "172.17.12.15",
+          "name": null,
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "74f60f73-c130-4222-bc23-df8bb53529a2",
+         "name": "AES128GCM128-SHA256-3600"
+        },
+        "ikeGroup": {
+         "id": "6a3bb665-a29f-40f5-aea2-4746ea0afd5d",
+         "name": "AES256GCM128-SHA256-19-28800"
+        }
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": [
+        {
+         "name": "tun4",
+         "disable": null,
+         "num": "0",
+         "localIp": {
+          "id": "afd2c7ae-2051-4dbe-b3d3-fa7e56b74166",
+          "prefix": "172.16.0.11/32",
+          "name": "lo"
+         },
+         "localPort": null,
+         "localProtocol": null
+        }
+       ],
+       "ipsecParam": {
+        "localAuthId": "4e77a671-3415-48bb-b03a-1b6967c05c8b",
+        "peer": null,
+        "localInterfaces": [
+         {
+          "id": "ab1cafe5-171d-4e29-ba84-0ca231e40309",
+          "prefix": "172.16.30.32/32",
+          "address": "172.16.30.32",
+          "name": null,
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "28f79fa0-9de4-458f-af41-c76734928677",
+         "name": "ESPTest1"
+        },
+        "ikeGroup": {
+         "id": "66814d83-8e56-46f5-952f-30c7c8925b72",
+         "name": "IKETest1"
+        }
+       }
+      },
+      "advConf": {
+       "ipsecAdvConf": {
+        "connectionType": "initiate",
+        "preSharedSecret": "My6XhKeaTlKMhYcrBQGN5o28KAlQlrE15QEi",
+        "enhancedDpdAction": {
+         "enabled": true,
+         "track": {
+          "id": "05e758e8-0171-464d-abca-9099a09ef823",
+          "trackId": 101
+         }
+        }
+       }
+      }
+     }
+    },
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+   },
+   {
+    "createdBy": "rnd@test.com",
+    "createdTime": "2026-08-05T10:13:18Z",
+    "updatedBy": "CBC Connect Core",
+    "updatedTime": "2026-08-27T09:23:14Z",
+    "additionalInfo": {
+     "nodeName": "cu-cbgw15",
+     "organizationName": "CU Fabric"
+    },
+    "id": "9d58691f-d6a2-484a-8758-92e95ca9e2f0",
+    "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0002-to-cu-cbgw15_1 Policy Based IPSec VPN",
+    "connection": {
+     "id": "2d18e060-3de0-4ef7-a836-3ff5024252e9",
+     "name": "CB_CU1015_CU1015-CB-CPE-CU1015ENETLITE0002-to-cu-cbgw15_1"
+    },
+    "autoCreate": true,
+    "nodeId": "e72a7a24-9a91-426d-a9fa-c31fb332fa6d",
+    "bizType": "IPSecVPN",
+    "description": null,
+    "type": "policy-based",
+    "protocol": {
+     "ipsec": {
+      "aaEndPoint": {
+       "tunnel": [
+        {
+         "name": "tun3",
+         "disable": null,
+         "num": "3",
+         "localIp": {
+          "id": "f1c73d6a-ed51-49f9-a776-c80fa44eb4c2",
+          "prefix": "3.3.3.25/32",
+          "name": "lo"
+         },
+         "localPort": null,
+         "localProtocol": null
+        }
+       ],
+       "ipsecParam": {
+        "localAuthId": "24ee211b-3dbf-4945-907b-9f7eea98a277",
+        "peer": "@6d5957ff-0316-49a8-9f7f-4ed3b75a25de",
+        "localInterfaces": [
+         {
+          "id": "0722ac02-0415-4e03-b64a-cd2f051b36af",
+          "prefix": "172.17.12.15/24",
+          "address": "172.17.12.15",
+          "name": null,
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "8bdae1ff-b951-475f-a9aa-456ae80f4fa1",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "a8f15215-8967-40ce-8b6c-90a143ff1ae7",
+         "name": "AES256-SHA1-2-3600"
+        }
+       }
+      },
+      "zzEndPoint": {
+       "tunnel": [
+        {
+         "name": "tun0",
+         "disable": null,
+         "num": "3",
+         "localIp": {
+          "id": "0bde2c61-ab99-4401-8af2-f2848f462dca",
+          "prefix": "100.0.0.66/32",
+          "name": "lo"
+         },
+         "localPort": null,
+         "localProtocol": null
+        }
+       ],
+       "ipsecParam": {
+        "localAuthId": "6d5957ff-0316-49a8-9f7f-4ed3b75a25de",
+        "peer": null,
+        "localInterfaces": [
+         {
+          "id": "b77634f4-0902-4e12-8344-ecf755490bde",
+          "prefix": null,
+          "address": null,
+          "name": "wan0",
+          "gateway": null,
+          "eipToSetAsRemoteAddress": true
+         }
+        ],
+        "espGroup": {
+         "id": "9eeb767f-4aa2-4b83-8add-1783e3408f62",
+         "name": "AES128-MD5-3600"
+        },
+        "ikeGroup": {
+         "id": "51cda82d-116f-48ea-9cc8-2acb908ad379",
+         "name": "AES256-SHA1-2-3600"
+        }
+       }
+      },
+      "advConf": {
+       "ipsecAdvConf": {
+        "connectionType": "respond",
+        "preSharedSecret": "SrVlXoZW5RD8PhAg1SY1y5yw5dAwa7mzhE3A",
+        "enhancedDpdAction": {
+         "enabled": false,
+         "track": null
+        }
+       }
+      }
+     }
+    },
+    "organizationId": "a7666b85-6622-4635-a228-ac3a227c6b61"
+   }
+  ]
+ },
+ "listQosShaperPolicy": "<missing>",
+ "listNodeTags": {
+  "total": 0,
+  "rows": []
+ }
+}

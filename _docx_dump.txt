@@ -1,0 +1,549 @@
+[Normal] 共享CPE配置接口规范-通道
+[Normal] 共享CPE配置接口规范-通道
+[Normal] SD-WAN系统与外部系统接口规范
+[Normal] （终端设备SDN控制器配置分册-通道业务）
+[Normal] V1.0
+[Normal] 中讯邮电咨询设计院有限公司
+[Normal] 2026年11月
+[Normal] 版本变更记录：
+=== TABLE ===
+版本号 | 拟制/修改日期 | 拟制/修改人 | 修改记录 | 批准人
+V1.0 | 2026/11/3 | 待补充 | 创建本规范：4.1 共享CPE接口（业务开通/关闭、带宽更新、Subnet更新、配置请求结果批量查询）；4.2 业务套餐同步更新接口（业务同步增量/全量、套餐更新增量/全量）（ESDWAN-8224） | 
+=== END TABLE ===
+[Normal] 目      录
+[Normal] 1 缩略语
+[Normal] 2 接口概述
+[Normal] 3 接口协议规范化
+[Normal] 3.1 接口URL
+[Normal] 3.2 报文结构
+[Normal] 3.2.1 请求报文样例
+[Normal] 3.2.2 响应报文样例
+[Normal] 3.2.3 数据类型规范
+[Normal] 4 接口描述
+[Normal] 4.1 共享CPE接口
+[Normal] 4.1.1 共享CPE业务开通接口
+[Normal] 4.1.2 共享CPE业务关闭接口
+[Normal] 4.1.3 共享CPE带宽更新接口
+[Normal] 4.1.4 共享CPE Subnet更新接口
+[Normal] 4.1.5 共享CPE配置请求结果批量查询接口
+[Normal] 4.2 业务套餐同步更新接口
+[Normal] 4.2.1 业务同步接口（增量更新）
+[Normal] 4.2.2 业务同步接口（全量更新）
+[Normal] 4.2.3 套餐更新接口（增量更新）
+[Normal] 4.2.4 套餐同步接口（全量更新）
+[Normal] 1. 缩略语
+[Normal] 以下缩略语适用于本规范：
+=== TABLE ===
+缩略语 | 缩略语全称 | 含义
+SD-WAN | Software-defined WAN | 软件定义的企业互联网
+HTTP | HyperText Transfer Protocol | 超文本传输协议
+HTTPS | Hyper Text Transfer Protocol over Secure Socket Layer | 安全的HTTP协议
+JSON | JavaScript Object Notation | 轻量级的数据交换格式
+ |  | 
+VXLAN | Virtual eXtensible Local Area Network | 虚拟可扩展局域网，跨境链路封装技术
+=== END TABLE ===
+[Normal] 2. 接口概述
+[Normal] SD-WAN系统的南向Rest API接口分两类，一类是共享CPE 配置接口（业务开通/关闭、带宽更新、Subnet更新、配置请求结果批量查询），另一类是业务套餐同步更新接口（业务同步、套餐同步），如下图所示：
+[Normal] 3. 接口协议规范化
+[Normal] 本规范约定接口两系统之间使用HTTPS通讯协议，并使用JSON定义报文格式。
+[Normal] REST（Representational State Transfer，资源表现层状态转移）是一种针对网络应用的软件架构风格。REST把网络上的所有事物抽象为资源，把对资源的操作抽象为CRUD，对应HTTP的PUT，Get，Post，Delete，客户端通过申请资源来实现状态的转换。北向开放接口使用Swagger标准规范定义与语言无关的REST APIs接口。能力使用者可能通过少量的实现逻辑，达到与远程的服务互动的目的。
+[Normal] API的报文使用JSON格式传递。JSON(JavaScript Object Notation) 是一种轻量级的数据交换格式。JSON采用完全独立于语言的文本格式。这使JSON成为理想的数据交换语言。易于人阅读和编写，同时也易于机器解析和生成（网络传输速度）。本接口规范内相关API采用REST风格，使用HTTP+JSON报文方式承载交易信息，支持GET、POST两种请求方式。
+[Normal] 3.1 接口URL
+[Normal] 1、设备厂商SDN控制器提供的共享CPE接口调用URL，请求方法POST
+[Normal] https://IP地址:端口号/sdwan/sharedbox/{action}
+[Normal] 其中，{action}包括add、update和delete
+[Normal] add：共享CPE 客户业务开通（BusiCode=IO_AddShareBOXRes）
+[Normal] update：共享CPE 业务更新（带宽更新 IO_UpdateShareBOXBand、Subnet更新 IO_UpdateShareBOXSubnet）
+[Normal] delete：共享CPE 客户业务关闭（BusiCode=IO_DelShareBOXRes）
+[Normal] 2、设备厂商SDN控制器提供的共享CPE配置请求结果批量查询接口调用URL，请求方法POST
+[Normal] https://IP地址:端口号/sdwan/sharedbox/resultquery
+[Normal] 以BusiCode=IO_QueryShareBOXResult区分共享CPE业务查询操作；入参RequestIds支持批量
+[Normal] 3、设备厂商SDN控制器提供的业务套餐同步更新接口调用URL，请求方法PATCH、PUT
+[Normal] https://IP地址:端口号/sdwan/sharedbox/synservice（业务同步接口，增量/全量）
+[Normal] https://IP地址:端口号/sdwan/sharedbox/synPlan（套餐同步接口，增量/全量）
+[Normal] 3.2 报文结构
+[Normal] 此接口规范中约定使用的报文包括请求报文和应答报文，均通过JSON格式描述，报文格式中包括两部分：报文头、报文体。其中报文头中包括一些接口公共信息，报文体包括业务数据。
+[Normal] 请求报文中包括请求的业务数据，其中用来唯一标识业务的业务编码为必填字段。
+[Normal] 应答报文中包括业务应答的业务数据，在应答报文中用于标识接口服务调用是否成功及接口服务调用失败原因的公共信息为必填字段。
+[Normal] 其中报文元素约束如下：
+=== TABLE ===
+符号 | 描述
+1 | 相关元素必须且只能有出现一项
+0..1 | 相关元素可以没有，如果出现只能出现一次
+0..n | 相关元素可以没有，也可以出现多次
+1..n | 相关元素至少出现一次
+=== END TABLE ===
+[Normal] 3.2.1 请求报文样例
+[Normal] 请求报文包含两个节点：PubInfo（公共入参，见下面蓝色字体部分）和Request（业务入参），其中业务入参必须包括请求业务类型BusiCode，如果有其它业务参数统一放在业务参数节点BusiParams下面。
+[Normal] {
+[Normal] "Request": {
+[Normal] "BusiCode": "OI_GetUserOffer",
+[Normal] "BusiParams": {
+[Normal] "ServiceNum": "13765330673",
+[Normal] "ValidType": 2
+[Normal] }
+[Normal] },
+[Normal] "PubInfo": {
+[Normal] "TransactionId": "AX20120911000018",
+[Normal] " ClientSysID ": "SDWAN",
+[Normal] "TransactionTime": "20120911 160824"
+[Normal] }
+[Normal] }
+[Normal] 3.2.2 响应报文样例
+[Normal] 响应报文包含一个固定根节点：Response，它下面又包含两个子节点：ErrorInfo（错误信息出参，见下面蓝色字体部分）和RetInfo（业务数据出参），如果有其它业务数据则统一放在该节点下面，如果没有，则整个RetInfo都不会存在。
+[Normal] 其中ErrorInfo的Code使用4位数字来标识返回码，0000表示成功，0001--9999其他则为失败。失败的情况下，Message会有相应的内容表明具体失败原因，同时RetInfo整个节点可能没有。由接口提供方定义非‘0000’失败代码和说明。
+[Normal] {
+[Normal] "Response": {
+[Normal] "ErrorInfo": {
+[Normal] "Message": "成功",
+[Normal] "Code": "0000"
+[Normal] },
+[Normal] "RetInfo": {
+[Normal] "llDoneCode": "100000017502"
+[Normal] }
+[Normal] }
+[Normal] }
+[Normal] 3.2.3 数据类型规范
+[Normal] 3.2.3.1 数据类型约定
+=== TABLE ===
+序号 | 参数类型 | 说明
+1 | 数字 | 不加双引号，如：123
+2 | 字符串 | 加双引号，如："hello"
+3 | 结构 | 不支持
+4 | 数组 | 如果只是简单数组，则参照第1点和第2点进行。如： [110,101,102]或 ["ab", "cc"]
+=== END TABLE ===
+[Normal] 3.2.3.2 数据长度约定
+=== TABLE ===
+序号 | 参数类型 | 说明
+1 | 定长 | F+数字，如F12，则表示该字段为固度12个字符或数字。
+2 | 变长 | V+数字，如V12，则表示该字段为0至12个字符或数字。如果该字段同时约束为1，则为1至12个字符或数字。
+=== END TABLE ===
+[Normal] 3.2.3.3 数据格式约定
+=== TABLE ===
+序号 | 参数种类 | 格式 | 备注
+1 | IP地址 | IPv4地址 | 如：192.168.0.1 或192.168.0.1/24
+2 | IP地址段 | IPv4地址段或 IPv4地址1~ IPv4地址2 | 如：192.168.0.1/24 或 192.168.0.1~192.168.0.99
+3 | 日期 | YYYY-MM-DD | 如：2012-01-24
+4 | 时间 | YYYY-MM-DD H24:MI:SS | 如：2012-01-24 16:08:30
+5 | 月份 | YYYY-MM | 如：2012-01
+6 | 浮点数 | *.99 | 浮点数统一精确到小数点后两位。
+7 | 特殊数据，主要包括：可能导致XML报文无法解析的数据，如数据中有大小于符号，非文本数据等 | <![CDATA[……]]> | 如：<![CDATA[“<参数名称>：<参数值>”]]>
+8 | 含有”\”字符的特殊字符串 | 需要增加转义字符”\”(在发送端增加)。 | 
+=== END TABLE ===
+[Normal] 4. 接口描述
+[Normal] 配置指令下发和资源查询的接口申请单均由SD-WAN系统发起，一个网关接口申请单完成一个客户一个节点网关或多个节点网关的新增、修改、删除或查询操作；一个SD-WAN盒子接口申请单完成一个客户一个接入点盒子或多个接入点盒子的新增、修改、删除或查询操作。接口调用与返回内容格式采用JSON格式，接口传输协议采用HTTP或HTTPS协议。
+[Normal] 4.1 共享CPE接口
+[Normal] 4.1.1 共享CPE业务开通接口
+[Normal] 用于通知SDN控制器为某个客户在共享CPE与境内POP网关上开通跨境通道业务（无NAT场景，多客户共享同一台CPE，每个客户通过独立子接口/VLAN隔离）。
+[Normal] 1）调用关系：
+[Normal] 接口URL（请求方法POST）：https://IP地址:端口号/sdwan/sharedbox/{action}（action=add，以BusiCode=IO_AddShareBOXRes区分共享CPE业务操作）
+[Normal] 备注：一个接口调用中可包含多个客户盒子配置申请单，每个客户盒子配置申请单将分配一个独立的RequestID。
+[Normal] 2）入参信息：
+[Normal] BusiParams：
+[Normal] BOXResList
+=== TABLE ===
+字段名 | 字段类型 | 字段类型 | 约束 | 宽度 | 宽度 | 描述 | 描述 | 备注取值 | 备注取值 | 备注取值
+BOXResList | 数组 | 数组 | 1 | V | V | 共享CPE业务开通list对象 | 共享CPE业务开通list对象 |  |  | 
+字段名 | 字段名 | 字段类型 | 字段类型 | 字段类型 | 约束 | 宽度 | 描述 | 描述 | 备注取值
+RequestID | RequestID | 字符串 | 字符串 | 字符串 | 1 | V15 | 接口请求ID | 接口请求ID | 字母+数字（唯一）
+boxSerNum | boxSerNum | 字符串 | 字符串 | 字符串 | 1 | V30 | 共享CPE设备序列号 | 共享CPE设备序列号 | 共享CPE的SN（设备序列号）
+custVPNID | custVPNID | 字符串 | 字符串 | 字符串 | 1 | V4 | 客户VPN实例 | 客户VPN实例 | 每个VPN将分配一个全局唯一的VPN-ID（或VPN_NUM）
+gwDevID | gwDevID | 字符串 | 字符串 | 字符串 | 1 | V16 | 网关设备ID | 网关设备ID | 境内POP网关设备ID（网关设备的公网IP地址）
+vxlanSrcIp | vxlanSrcIp | 字符串 | 字符串 | 字符串 | 1 | V16 | VXLAN源地址 | VXLAN源地址 | 共享CPE侧VXLAN源地址（如100.149.10.19），与Node Tag同名key校验
+vxlanDstIp | vxlanDstIp | 字符串 | 字符串 | 字符串 | 1 | V16 | VXLAN目的地址 | VXLAN目的地址 | 共享CPE侧VXLAN目的地址（如100.94.10.218），与Node Tag同名key校验
+子接口配置 | 子接口配置 |  |  |  |  |  |  |  | 
+portName | portName | 字符串 | 字符串 | 字符串 | 1 | V20 | 本端接口名 | 本端接口名 | 共享CPE上创建子接口的物理端口名，如eth1
+vlanId | vlanId | 数字 | 数字 | 数字 | 1 | V10 | 子接口VLAN ID | 子接口VLAN ID | CU分配传参
+localIp | localIp | 字符串 | 字符串 | 字符串 | 1 | V20 | 子接口互联本端IP | 子接口互联本端IP | 共享CPE侧子接口IP/掩码，CU分配传参
+peerIp | peerIp | 字符串 | 字符串 | 字符串 | 1 | V20 | 子接口互联对端IP | 子接口互联对端IP | 境内POP网关上对应子接口IP/掩码，CU分配传参
+lanRouteList | lanRouteList | 字符串数组 | 字符串数组 | 字符串数组 | 1 | V | 客户LAN路由网段列表（原subnetList） | 客户LAN路由网段列表（原subnetList） | 示例：["10.201.1.0/24","10.201.2.0/24"]
+vpnBandWidth | vpnBandWidth | 数字 | 数字 | 数字 | 1 | F3 | 业务带宽 | 业务带宽 | 限速，单位：Mb
+=== END TABLE ===
+[Normal] 3）出参信息：
+[Normal] RetInfo:
+[Normal] RetList
+=== TABLE ===
+字段名 | 字段类型 | 字段类型 | 约束 | 宽度 | 宽度 | 描述 | 描述 | 备注取值 | 备注取值 | 备注取值
+RetList | 数组 | 数组 | 1 | V | V | 结果list对象 | 结果list对象 |  |  | 
+字段名 | 字段名 | 字段类型 | 字段类型 | 字段类型 | 约束 | 宽度 | 描述 | 描述 | 备注取值
+RequestID | RequestID | 字符串 | 字符串 | 字符串 | 1 | V15 | 接口请求ID | 接口请求ID | 字母+数字（唯一）
+intfStatus | intfStatus | 数字 | 数字 | 数字 | 1 | F1 | 接口返回结果 | 接口返回结果 | 0：成功 1：失败
+resCode | resCode | 字符串 | 字符串 | 字符串 | 0-1 | V4 | 失败分类码 | 失败分类码 | 100：参数格式错误 101：共享CPE不存在 102：VPN已开通（重复创建） 103：Node未配置Tag sxt_nni_ip 104：子接口IP重复（同一共享CPE内相同子接口IP） 105：创建子接口失败 106：配置限速失败 107：创建Rule失败 108：创建/绑定Policy失败 109：添加回程静态路由失败 110：POP侧内部编排失败 111：回滚失败 112：所属组织不存在 113：application 不存在 114：vxlan参数不正确（入参vxlanSrcIp/vxlanDstIp与Node Tag同名key值不一致） 115：LAN路由网段与其他客户冲突（同一共享CPE上不同custVPNID的lanRouteList重叠）
+resmsg | resmsg | 字符串 | 字符串 | 字符串 | 0-1 | V100 | 返回结果描述 | 返回结果描述 | 
+=== END TABLE ===
+[Normal] 4）request实例：
+=== TABLE ===
+JSON {     "Request": {         "BusiCode": "IO_AddShareBOXRes",         "BusiParams": {             "BOXResList": [                 {                     "RequestID": "20261102090000001",                     "boxSerNum": "AE0000SHARE000001",                     "custVPNID": "1234",                     "gwDevID": "58.240.53.1",                     "portName": "eth1",                     "vlanId": 100,                     "localIp": "10.201.254.1/30",                     "peerIp": "10.201.254.2/30",                     "vxlanSrcIp": "100.149.10.19",                     "vxlanDstIp": "100.94.10.218",                     "lanRouteList": ["10.201.1.0/24", "10.201.2.0/24"],                     "vpnBandWidth": 100                 }             ]         }     },     "PubInfo": {         "TransactionTime": "20261102 090000",         "ClientSysID": "SDWAN",         "TransactionId": "AX20261102090000"     } }
+=== END TABLE ===
+[Normal] 5）response实例：
+=== TABLE ===
+JSON {     "Response": {         "ErrorInfo": {             "Message": "成功",             "Code": "0000"         },         "RetInfo": {             "RetList": [                 {                     "RequestID": "20261102090000001",                     "intfStatus": 0,                     "resCode": "",                     "resmsg": ""                 }             ]         }     } }
+=== END TABLE ===
+[Normal] 关键语义约定
+[Normal] - 前置校验：SD-WAN系统在调用本接口前，先校验共享CPE对应Node上配置的专属Tag（key：sxt_nni_ip，值为商信通设备接口IP）。未配置则开通失败，不调用本接口。同时校验入参vxlanSrcIp/vxlanDstIp与Node Tag中同名key：key已存在且值不一致则开通失败（resCode=114，vxlan参数不正确）；key不存在则按入参创建同名Tag后再执行编排。
+[Normal] - LAN 路由网段冲突校验：同一共享CPE 上不同客户（custVPNID）的 lanRouteList 不得重叠（完全相同或包含关系即冲突），冲突则开通失败（resCode=115）。
+[Normal] - 共享CPE至商信通设备回程静态路由：由控制器按入参lanRouteList与Node Tag（sxt_nni_ip）配置，VRF=Default，Route=客户subnet，Nexthop=商信通设备接口IP，Distance=10。
+[Normal] - 境内POP ECR侧动作由控制器内部编排（不入报文）：创建子接口（子接口名固定为eth1）并配置IP与out方向限速（VRF=Default）；添加客户回程静态路由至共享CPE（VRF=Default，Route=客户subnet，Nexthop=共享CPE子接口IP，Distance=10）。
+[Normal] - 子接口限速两端仅做out方向限速，不做ifb接口重定向。
+[Normal] - 子接口命名与描述：共享CPE 侧子接口名为 <portName>.<vlan>（portName 取入参）；境内POP ECR 侧固定为 eth1.<vlan>。两侧子接口描述（Description）统一设置为 CU{客户custVPNID} {子接口名}，用于标识该子接口归属的具体客户，如客户 custVPNID=1015、子接口 eth0.100 时描述为 CU1015 eth0.100。
+[Normal] - 策略：共享CPE 开通客户时，先创建本客户 Path Rule（Path ID 由控制器自动分配，取 1~20 中未占用的最小值；Name="VPN+<VPN ID>"，例如 VPN2346；Outbound=该 VPN 对应的共享CPE 子接口；Nexthop=境内POP 网关上该 VPN 对应的子接口 IP），再创建客户 path rule（subscriberGroup=客户 custVPNID、sourceSubnets=入参客户 subnets、path 指向该 Path Rule），并绑定到节点上已配置的 NAC Policy（名称以 CUSDWN_TDPolicy_ 开头）：存在多条时全部绑定；一条都不存在时新建一条（名称 CUSDWN_TDPolicy_{yyyyMMdd}，入向接口统一 eth0，Priority=1010）后再绑定。节点上已配置的每个 Application 分别与客户 path rule 绑定（n 个 Application 生成 n 条规则，除 Application 外一致）；节点上不存在任何 Application 时开通失败（resCode=113：application 不存在）。
+[Normal] 4.1.2 共享CPE业务关闭接口
+[Normal] 用于通知SDN控制器关闭某个客户在共享CPE上的跨境通道业务（无NAT场景），删除该客户在共享CPE与境内POP网关上对应的全部配置。
+[Normal] 1）调用关系：
+[Normal] 接口URL（请求方法POST）：https://IP地址:端口号/sdwan/sharedbox/{action}（action=delete，以BusiCode=IO_DelShareBOXRes区分共享CPE业务操作）
+[Normal] 备注：一个接口调用中可包含多个客户盒子配置申请单，每个客户盒子配置申请单将分配一个独立的RequestID。
+[Normal] 2）入参信息：
+[Normal] BusiParams：
+[Normal] BOXResList
+=== TABLE ===
+字段名 | 字段类型 | 字段类型 | 约束 | 宽度 | 宽度 | 描述 | 描述 | 备注取值 | 备注取值 | 备注取值
+BOXResList | 数组 | 数组 | 1 | V | V | 共享CPE业务关闭list对象 | 共享CPE业务关闭list对象 |  |  | 
+字段名 | 字段名 | 字段类型 | 字段类型 | 字段类型 | 约束 | 宽度 | 描述 | 描述 | 备注取值
+RequestID | RequestID | 字符串 | 字符串 | 字符串 | 1 | V15 | 接口请求ID | 接口请求ID | 字母+数字（唯一）
+boxSerNum | boxSerNum | 字符串 | 字符串 | 字符串 | 1 | V30 | 共享CPE设备序列号 | 共享CPE设备序列号 | 共享CPE的SN（设备序列号）
+custVPNID | custVPNID | 字符串 | 字符串 | 字符串 | 1 | V4 | 客户VPN实例 | 客户VPN实例 | 每个VPN将分配一个全局唯一的VPN-ID（或VPN_NUM）
+=== END TABLE ===
+[Normal] 3）出参信息：
+[Normal] RetInfo:
+[Normal] RetList
+=== TABLE ===
+字段名 | 字段类型 | 字段类型 | 约束 | 宽度 | 宽度 | 描述 | 描述 | 备注取值 | 备注取值 | 备注取值
+RetList | 数组 | 数组 | 1 | V | V | 结果list对象 | 结果list对象 |  |  | 
+字段名 | 字段名 | 字段类型 | 字段类型 | 字段类型 | 约束 | 宽度 | 描述 | 描述 | 备注取值
+RequestID | RequestID | 字符串 | 字符串 | 字符串 | 1 | V15 | 接口请求ID | 接口请求ID | 字母+数字（唯一）
+intfStatus | intfStatus | 数字 | 数字 | 数字 | 1 | F1 | 接口返回结果 | 接口返回结果 | 0：成功 1：失败
+resCode | resCode | 字符串 | 字符串 | 字符串 | 0-1 | V4 | 失败分类码 | 失败分类码 | 100：参数格式错误 101：共享CPE不存在 102：VPN不存在 103：删除子接口失败 104：删除Rule/Policy失败 105：删除回程静态路由失败 106：POP侧删除失败 107：回滚失败
+resmsg | resmsg | 字符串 | 字符串 | 字符串 | 0-1 | V100 | 返回结果描述 | 返回结果描述 | 
+=== END TABLE ===
+[Normal] 4）request实例：
+=== TABLE ===
+JSON {     "Request": {         "BusiCode": "IO_DelShareBOXRes",         "BusiParams": {             "BOXResList": [                 {                     "RequestID": "20261102090000002",                     "boxSerNum": "AE0000SHARE000001",                     "custVPNID": "1234"                 }             ]         }     },     "PubInfo": {         "TransactionTime": "20261102 090000",         "ClientSysID": "SDWAN",         "TransactionId": "AX20261102090000"     } }
+=== END TABLE ===
+[Normal] 5）response实例：
+=== TABLE ===
+JSON {     "Response": {         "ErrorInfo": {             "Message": "成功",             "Code": "0000"         },         "RetInfo": {             "RetList": [                 {                     "RequestID": "20261102090000002",                     "intfStatus": 0,                     "resCode": "",                     "resmsg": ""                 }             ]         }     } }
+=== END TABLE ===
+[Normal] 关键语义约定
+[Normal] - 控制器内部级联删除顺序：①更新 Policy 解绑该客户的 Rule；②删除该客户的 Path Rule；③删除该VPN对应的回程静态路由（共享CPE 至商信通设备，按 route_conf 记录精确匹配，仍被同盒其他客户引用则跳过）；④删除共享CPE 侧该VPN子接口；⑤境内POP ECR 侧先删除至共享CPE 的回程静态路由、再删除 POP 子接口。删除完成后共享CPE 与境内POP 网关两侧节点均下发配置同步。
+[Normal] - 存储清理：仅删除 cu_cpe_vpn 各 JSON 字段（port_conf/vpn_conf/smp_conf/route_conf）中该 VPNID 的 key；当该盒已无任何客户业务（vpn_conf 为空）时保留主记录、四个 JSON 字段置为空 map、cust_vpn_id 为空，后续该盒再次开通可直接复用该记录；cu_id_correlation 中该 VPN 的业务对象绑定关系同步清理。
+[Normal] 4.1.3 共享CPE带宽更新接口
+[Normal] 用于通知SDN控制器更新某个客户在共享CPE与境内POP网关上对应子接口的限速带宽。
+[Normal] 1）调用关系：
+[Normal] 接口URL（请求方法POST）：https://IP地址:端口号/sdwan/sharedbox/{action}（action=update，以BusiCode=IO_UpdateShareBOXBand区分共享CPE业务操作）
+[Normal] 备注：一个接口调用中可包含多个客户盒子配置申请单，每个客户盒子配置申请单将分配一个独立的RequestID。
+[Normal] 2）入参信息：
+[Normal] BusiParams：
+[Normal] BOXResList
+=== TABLE ===
+字段名 | 字段类型 | 字段类型 | 约束 | 宽度 | 宽度 | 描述 | 描述 | 备注取值 | 备注取值 | 备注取值
+BOXResList | 数组 | 数组 | 1 | V | V | 共享CPE带宽更新list对象 | 共享CPE带宽更新list对象 |  |  | 
+字段名 | 字段名 | 字段类型 | 字段类型 | 字段类型 | 约束 | 宽度 | 描述 | 描述 | 备注取值
+RequestID | RequestID | 字符串 | 字符串 | 字符串 | 1 | V15 | 接口请求ID | 接口请求ID | 字母+数字（唯一）
+boxSerNum | boxSerNum | 字符串 | 字符串 | 字符串 | 1 | V30 | 共享CPE设备序列号 | 共享CPE设备序列号 | 共享CPE的SN（设备序列号）
+custVPNID | custVPNID | 字符串 | 字符串 | 字符串 | 1 | V4 | 客户VPN实例 | 客户VPN实例 | 每个VPN将分配一个全局唯一的VPN-ID（或VPN_NUM）
+vpnBandWidth | vpnBandWidth | 数字 | 数字 | 数字 | 1 | F3 | 业务带宽 | 业务带宽 | 限速，单位：Mb
+=== END TABLE ===
+[Normal] 3）出参信息：
+[Normal] RetInfo:
+[Normal] RetList
+=== TABLE ===
+字段名 | 字段类型 | 字段类型 | 约束 | 宽度 | 宽度 | 描述 | 描述 | 备注取值 | 备注取值 | 备注取值
+RetList | 数组 | 数组 | 1 | V | V | 结果list对象 | 结果list对象 |  |  | 
+字段名 | 字段名 | 字段类型 | 字段类型 | 字段类型 | 约束 | 宽度 | 描述 | 描述 | 备注取值
+RequestID | RequestID | 字符串 | 字符串 | 字符串 | 1 | V15 | 接口请求ID | 接口请求ID | 字母+数字（唯一）
+intfStatus | intfStatus | 数字 | 数字 | 数字 | 1 | F1 | 接口返回结果 | 接口返回结果 | 0：成功 1：失败
+resCode | resCode | 字符串 | 字符串 | 字符串 | 0-1 | V4 | 失败分类码 | 失败分类码 | 100：参数格式错误 101：共享CPE不存在 102：VPN不存在 103：更新限速带宽失败 104：回滚失败
+resmsg | resmsg | 字符串 | 字符串 | 字符串 | 0-1 | V100 | 返回结果描述 | 返回结果描述 | 
+=== END TABLE ===
+[Normal] 4）request实例：
+=== TABLE ===
+JSON {     "Request": {         "BusiCode": "IO_UpdateShareBOXBand",         "BusiParams": {             "BOXResList": [                 {                     "RequestID": "20261102090000003",                     "boxSerNum": "AE0000SHARE000001",                     "custVPNID": "1234",                     "vpnBandWidth": 200                 }             ]         }     },     "PubInfo": {         "TransactionTime": "20261102 090000",         "ClientSysID": "SDWAN",         "TransactionId": "AX20261102090000"     } }
+=== END TABLE ===
+[Normal] 5）response实例：
+=== TABLE ===
+JSON {     "Response": {         "ErrorInfo": {             "Message": "成功",             "Code": "0000"         },         "RetInfo": {             "RetList": [                 {                     "RequestID": "20261102090000003",                     "intfStatus": 0,                     "resCode": "",                     "resmsg": ""                 }             ]         }     } }
+=== END TABLE ===
+[Normal] 关键语义约定
+[Normal] - 在共享CPE和境内POP网关上，更新该VPN ID对应的子接口out方向限速带宽（两端一致，不做ifb接口重定向）。
+[Normal] 4.1.4 共享CPE Subnet更新接口
+[Normal] 用于通知SDN控制器更新某个客户在共享CPE上的Subnet（白名单与回程静态路由网段），支持部分更新与全部更新。
+[Normal] 注：本接口已于 2026-11-06 启用，编排逻辑（Policy Rule 白名单增删、共享CPE与境内POP两侧回程静态路由同步、核心存储 route_conf 回写）与本设计一致；目标网段与同一共享CPE上其他客户的 lanRouteList 重叠时拒绝（resCode=115）。
+[Normal] 1）调用关系：
+[Normal] 接口URL（请求方法POST）：https://IP地址:端口号/sdwan/sharedbox/{action}（action=update，以BusiCode=IO_UpdateShareBOXSubnet区分共享CPE业务操作）
+[Normal] 备注：一个接口调用中可包含多个客户盒子配置申请单，每个客户盒子配置申请单将分配一个独立的RequestID。
+[Normal] 2）入参信息：
+[Normal] BusiParams：
+[Normal] BOXResList
+=== TABLE ===
+字段名 | 字段类型 | 字段类型 | 约束 | 宽度 | 宽度 | 描述 | 描述 | 备注取值 | 备注取值 | 备注取值
+BOXResList | 数组 | 数组 | 1 | V | V | 共享CPE Subnet更新list对象 | 共享CPE Subnet更新list对象 |  |  | 
+字段名 | 字段名 | 字段类型 | 字段类型 | 字段类型 | 约束 | 宽度 | 描述 | 描述 | 备注取值
+RequestID | RequestID | 字符串 | 字符串 | 字符串 | 1 | V15 | 接口请求ID | 接口请求ID | 字母+数字（唯一）
+boxSerNum | boxSerNum | 字符串 | 字符串 | 字符串 | 1 | V30 | 共享CPE设备序列号 | 共享CPE设备序列号 | 共享CPE的SN（设备序列号）
+custVPNID | custVPNID | 字符串 | 字符串 | 字符串 | 1 | V4 | 客户VPN实例 | 客户VPN实例 | 每个VPN将分配一个全局唯一的VPN-ID（或VPN_NUM）
+updateType | updateType | 数字 | 数字 | 数字 | 1 | F1 | Subnet更新方式 | Subnet更新方式 | 1：部分更新（增量） 2：全部更新（全量替换）
+subnetList | subnetList | 字符串数组 | 字符串数组 | 字符串数组 | 1 | V | 客户subnet列表 | 客户subnet列表 | 示例：["10.201.1.0/24","10.201.2.0/24"]
+=== END TABLE ===
+[Normal] 3）出参信息：
+[Normal] RetInfo:
+[Normal] RetList
+=== TABLE ===
+字段名 | 字段类型 | 字段类型 | 约束 | 宽度 | 宽度 | 描述 | 描述 | 备注取值 | 备注取值 | 备注取值
+RetList | 数组 | 数组 | 1 | V | V | 结果list对象 | 结果list对象 |  |  | 
+字段名 | 字段名 | 字段类型 | 字段类型 | 字段类型 | 约束 | 宽度 | 描述 | 描述 | 备注取值
+RequestID | RequestID | 字符串 | 字符串 | 字符串 | 1 | V15 | 接口请求ID | 接口请求ID | 字母+数字（唯一）
+intfStatus | intfStatus | 数字 | 数字 | 数字 | 1 | F1 | 接口返回结果 | 接口返回结果 | 0：成功 1：失败
+resCode | resCode | 字符串 | 字符串 | 字符串 | 0-1 | V4 | 失败分类码 | 失败分类码 | 100：参数格式错误 101：共享CPE不存在 102：VPN不存在 103：Node未配置Tag sxt_nni_ip 104：更新白名单失败 105：更新回程静态路由失败 106：回滚失败
+resmsg | resmsg | 字符串 | 字符串 | 字符串 | 0-1 | V100 | 返回结果描述 | 返回结果描述 | 
+=== END TABLE ===
+[Normal] 4）request实例：
+=== TABLE ===
+JSON {     "Request": {         "BusiCode": "IO_UpdateShareBOXSubnet",         "BusiParams": {             "BOXResList": [                 {                     "RequestID": "20261102090000004",                     "boxSerNum": "AE0000SHARE000001",                     "custVPNID": "1234",                     "updateType": 2,                     "subnetList": ["10.201.1.0/24", "10.201.2.0/24", "10.201.3.0/24"]                 }             ]         }     },     "PubInfo": {         "TransactionTime": "20261102 090000",         "ClientSysID": "SDWAN",         "TransactionId": "AX20261102090000"     } }
+=== END TABLE ===
+[Normal] 5）response实例：
+=== TABLE ===
+JSON {     "Response": {         "ErrorInfo": {             "Message": "成功",             "Code": "0000"         },         "RetInfo": {             "RetList": [                 {                     "RequestID": "20261102090000004",                     "intfStatus": 0,                     "resCode": "",                     "resmsg": ""                 }             ]         }     } }
+=== END TABLE ===
+[Normal] 关键语义约定
+[Normal] - 白名单更新逻辑参考原通道 LAN侧路由网段更新接口（原规范4.2.4）：全部更新以入参lanRouteList全量替换该VPN白名单；部分更新由控制器按入参lanRouteList与现网白名单比对差异后增量增删。
+[Normal] - 回程静态路由（共享CPE至商信通设备、境内POP ECR至共享CPE）随subnet增减同步更新：Route网段以更新后的客户subnet为准，Nexthop与Distance保持不变；更新共享CPE至商信通设备的回程静态路由时，Nexthop使用Node Tag（sxt_nni_ip）配置的商信通设备接口IP。
+[Normal] 4.1.5 共享CPE配置请求结果批量查询接口
+[Normal] 与通用配置请求结果查询接口共用同一个请求URL，通过BusiCode（IO_QueryShareBOXResult）进行区分；本接口为共享CPE业务配套的精简批量查询，返回结果不含 boxInfo。
+[Normal] 1）调用关系：
+[Normal] 接口URL（请求方法POST）：https://IP地址:端口号/sdwan/sharedbox/resultquery
+[Normal] 备注：入参 RequestIds 支持批量，一次可查询多个配置请求的处理结果。
+=== TABLE ===
+BusiCode | 接口描述 | 接口提供者 | 接口消费者 | 描述 | 备注取值
+IO_QueryShareBOXResult | 用于SD-WAN系统批量查询共享CPE配置请求处理结果（不含boxInfo） | 设备厂商控制器 | SD-WAN系统 | 网关设备list对象 | 
+=== END TABLE ===
+[Normal] 2）入参信息：
+[Normal] BusiParams：
+=== TABLE ===
+字段名 | 字段类型 | 约束 | 宽度 | 描述 | 备注取值
+RequestIds | 字符串数组 | 1 | V | 接口请求ID集合，支持批量 | 字母+数字（唯一）
+=== END TABLE ===
+[Normal] 3）出参信息：
+[Normal] RetInfo:
+[Normal] RetList
+=== TABLE ===
+字段名 | 字段类型 | 字段类型 | 约束 | 宽度 | 宽度 | 描述 | 描述 | 备注取值 | 备注取值 | 备注取值
+RetList | 数组 | 数组 | 1 | V | V | 结果list对象 | 结果list对象 |  |  | 
+字段名 | 字段名 | 字段类型 | 字段类型 | 字段类型 | 约束 | 宽度 | 描述 | 描述 | 备注取值
+RequestID | RequestID | 字符串 | 字符串 | 字符串 | 1 | V15 | 接口请求ID | 接口请求ID | 字母+数字（唯一）
+processID | processID | 数字 | 数字 | 数字 | 1 | F1 | 处理进程 | 处理进程 | 0: 处理中 1：已完成并成功 2：已完成并失败
+resCode | resCode | 字符串 | 字符串 | 字符串 | 0-1 | V4 | 失败分类码 | 失败分类码 | 100：RequestID不存在 101：数据同步异常 102：流程推进异常
+resmsg | resmsg | 字符串 | 字符串 | 字符串 | 0-1 | V100 | 处理结果描述 | 处理结果描述 | 
+=== END TABLE ===
+[Normal] 4）request实例：
+=== TABLE ===
+JSON {     "Request": {         "BusiParams": {             "RequestIds": ["20261103090000001", "20261103090000002"]         },         "BusiCode": "IO_QueryShareBOXResult"     },     "PubInfo": {         "TransactionTime": "20261103 090000",         "ClientSysID": "SDWAN",         "TransactionId": "AX20261103090000"     } }
+=== END TABLE ===
+[Normal] 5）response实例：
+=== TABLE ===
+JSON {     "Response": {         "ErrorInfo": {             "Message": "SUCCESS",             "Code": "0000"         },         "RetInfo": {             "RetList": [                 {                     "RequestID": "20261103090000001",                     "processID": 1,                     "resCode": "",                     "resmsg": ""                 },                 {                     "RequestID": "20261103090000002",                     "processID": 2,                     "resCode": "102",                     "resmsg": "子接口IP冲突"                 }             ]         }     } }
+=== END TABLE ===
+[Normal] 关键语义约定
+[Normal] - 与通用配置请求结果批量查询接口的区别：通用查询返回 RetList 含 boxInfo（盒子配置详情），本接口仅返回精简结果（RequestID/processID/resCode/resmsg），用于共享CPE业务开通/关闭/带宽/Subnet更新等请求的进度与结果状态查询。
+[Normal] - query语义：processID=1表示该请求已配置完成且成功；processID=2表示已完成但失败，失败原因见 resCode/resmsg；processID=0表示仍在处理中，可稍后再次查询。
+[Normal] - 入参需为创建共享CPE业务（4.1.1）等接口返回的 RequestID；未找到对应请求时 resCode 返回失败分类码。
+[Normal] 4.2 业务套餐同步更新接口
+[Normal] 业务套餐同步更新接口由SD-WAN系统调用设备厂商SDN控制器，用于终端PC上下线状态同步与客户重定向套餐（域名/源网段白名单）同步更新，采用REST风格（请求/响应为JSON，不使用BusiCode，通过URL与HTTP方法唯一标识操作；响应统一为 code/msg/requestId/data 四级结构）。接口调用与返回内容格式采用JSON格式，接口传输协议采用HTTPS。
+[Normal] 4.2.1 业务同步接口（增量更新）
+[Normal] 用于设备厂商SDN控制器按增量方式同步各共享CPE上终端PC的上线/下线状态，仅上报发生变化的PC。
+[Normal] 注：共享CPE（cpeType=share_cpe）场景下，每个pcIp必须落在该vpnId对应vpn_conf[<VPNID>].lanRouteList的网段内，否则该PC记为失败（返回码131138），不进入Policy Rule subscribers更新。
+[Normal] 1）调用方式：
+[Normal] 接口URL（请求方法PATCH）：https://IP地址:端口号/sdwan/sharedbox/synservice
+[Normal] 2）请求：
+[Normal] cpeList参数：
+=== TABLE ===
+字段名 | 字段类型 | 约束 | 宽度 | 描述 | 备注取值
+cpeList | 数组 | 1 | V | CPE列表 | 
+cpeSerNum | 字符串 | 1 | V30 | CPE序列号 | 
+vpnId | 字符串 | 1 | V4 | 业务系统的Vpnid | 
+pcList | 数组 | 1 | V | PC列表 | 
+pcIp | 字符串 | 1 | V20 | PC IP地址 | 
+status | 字符串 | 1 | V10 | PC上线状态 | 枚举值：online、offline
+change | 布尔 | 1 | V5 | 状态变化标识 | true：PC状态发生变化；false：PC状态没有发生变化
+=== END TABLE ===
+[Normal] 3）响应：
+[Normal] data参数：
+=== TABLE ===
+字段名 | 字段类型 | 约束 | 宽度 | 描述 | 备注取值
+code | 数字 | 1 | F1 | 返回码 | 0：成功或部分成功；400：失败
+requestId | 字符串 | 1 | V20 | 预留字段，用于查询本次请求的执行结果 | 当前接口为同步接口
+msg | 字符串 | 1 | V50 | 接收状态 | 成功或部分成功；失败
+data | 对象 | 1 | V | 响应具体内容 | 
+cpeList（data下） | 数组 | 1 | V | CPE列表 | 
+code（cpe下） | 数字 | 1 | F1 | 返回码 | 0：成功或部分成功；131131：CPE序列号不合法；131132：CPE与vpnip不匹配
+msg（cpe下） | 字符串 | 1 | V50 | 处理描述 | 成功；CPE序列号不合法；CPE与vpnip不匹配
+cpeSerNum | 字符串 | 1 | V30 | CPE序列号 | 
+vpnId | 字符串 | 1 | V4 | 业务系统的Vpnid | 
+pcList（cpe下） | 数组 | 1 | V | PC列表 | 
+code（pc下） | 数字 | 1 | F1 | 返回码 | 0：成功或部分成功；400：失败；131133：设备重复上线；131134：设备已上线；131135：设备重复离线；131136：设备已离线；131137：tunnel不存在
+msg（pc下） | 字符串 | 1 | V50 | 处理描述 | 成功；失败；设备重复上线；设备已上线；设备重复离线；设备已离线
+pcIp | 字符串 | 1 | V20 | PC IP地址 | 
+status | 字符串 | 1 | V10 | PC上线状态 | 枚举值：online、offline
+change | 布尔 | 1 | V5 | 状态变化标识 | true：PC状态发生变化；false：PC状态没有发生变化
+=== END TABLE ===
+[Normal] 4）报文示例：
+[Normal] 请求：
+=== TABLE ===
+JSON {     "cpeList": [         {             "cpeSerNum": "RY2002308070014",             "vpnId": "2024",             "pcList": [                 {                     "pcIp": "192.168.2.10",                     "status": "online",                     "change": true                 }             ]         }     ] }
+=== END TABLE ===
+[Normal] 响应：
+=== TABLE ===
+JSON {     "code": 0,     "msg": "部分成功",     "requestId": "a56wstf41561sdfa",     "data": {         "cpeList": [             {                 "code": 0,                 "msg": "部分成功",                 "cpeSerNum": "RY2002308070014",                 "vpnId": "2024",                 "pcList": [                     {                         "code": 0,                         "msg": "成功",                         "pcIp": "192.168.2.10",                         "status": "online",                         "change": true                     },                     {                         "code": 131133,                         "msg": "设备重复上线",                         "pcIp": "192.168.2.11",                         "status": "online",                         "change": true                     }                 ]             }         ]     } }
+=== END TABLE ===
+[Normal] 4.2.2 业务同步接口（全量更新）
+[Normal] 用于设备厂商SDN控制器按全量方式同步各共享CPE上终端PC的上线状态，上报全部在线PC。
+[Normal] 注：共享CPE（cpeType=share_cpe）场景下，每个pcIp必须落在该vpnId对应vpn_conf[<VPNID>].lanRouteList的网段内，否则该PC记为失败（返回码131138），不进入Policy Rule subscribers更新。
+[Normal] 1）调用方式：
+[Normal] 接口URL（请求方法PUT）：https://IP地址:端口号/sdwan/sharedbox/synservice
+[Normal] 2）请求：
+[Normal] cpeList参数：
+=== TABLE ===
+字段名 | 字段类型 | 约束 | 宽度 | 描述 | 备注取值
+cpeList | 数组 | 1 | V | CPE列表 | 
+cpeSerNum | 字符串 | 1 | V30 | CPE序列号 | 
+vpnId | 字符串 | 1 | V4 | 业务系统的Vpnid | 
+pcList | 数组 | 1 | V | PC列表 | 
+pcIp | 字符串 | 1 | V20 | PC IP地址 | 
+=== END TABLE ===
+[Normal] 3）响应：
+[Normal] data参数：
+=== TABLE ===
+字段名 | 字段类型 | 约束 | 宽度 | 描述 | 备注取值
+code | 数字 | 1 | F1 | 返回码 | 0：成功或部分成功；400：失败
+requestId | 字符串 | 1 | V20 | 预留字段，用于查询本次请求的执行结果 | 当前接口为同步接口
+msg | 字符串 | 1 | V50 | 接收状态 | 成功或部分成功；失败
+data | 对象 | 1 | V | 响应具体内容 | 
+cpeList（data下） | 数组 | 1 | V | CPE列表 | 
+code（cpe下） | 数字 | 1 | F1 | 返回码 | 0：成功或部分成功；131131：CPE序列号不合法；131132：CPE与vpnip不匹配；131137：tunnel不存在；400：失败
+msg（cpe下） | 字符串 | 1 | V50 | 处理描述 | 成功；CPE序列号不合法；CPE与vpnip不匹配
+cpeSerNum | 字符串 | 1 | V30 | CPE序列号 | 
+vpnId | 字符串 | 1 | V4 | 业务系统的Vpnid | 
+pcList（cpe下） | 数组 | 1 | V | PC列表 | 
+code（pc下） | 数字 | 1 | F1 | 返回码 | 0：成功或部分成功；131131：CPE序列号不合法；131132：CPE与vpnip不匹配；131137：tunnel不存在；400：失败
+msg（pc下） | 字符串 | 1 | V50 | 处理描述 | 成功；CPE序列号不合法；CPE与vpnip不匹配
+pcIp | 字符串 | 1 | V20 | PC IP地址 | 
+=== END TABLE ===
+[Normal] 4）报文示例：
+[Normal] 请求：
+=== TABLE ===
+JSON {     "cpeList": [         {             "cpeSerNum": "RY2002308070014",             "vpnId": "2024",             "pcList": [                 {                     "pcIp": "192.168.2.10"                 }             ]         }     ] }
+=== END TABLE ===
+[Normal] 响应：
+=== TABLE ===
+JSON {     "code": 0,     "msg": "部分成功",     "requestId": "a56wstf41561sdfa",     "data": {         "cpeList": [             {                 "code": 0,                 "msg": "成功",                 "cpeSerNum": "RY2002308070014",                 "vpnId": "2024",                 "pcList": [                     {                         "code": 0,                         "msg": "成功",                         "pcIp": "192.168.2.10"                     }                 ]             },             {                 "code": 400,                 "msg": "CPE序列号不合法",                 "cpeSerNum": "R14",                 "vpnId": "2024",                 "pcList": [                     {                         "code": 400,                         "msg": "成功",                         "pcIp": "192.168.2.10"                     }                 ]             }         ]     } }
+=== END TABLE ===
+[Normal] 4.2.3 套餐更新接口（增量更新）
+[Normal] 用于设备厂商SDN控制器按增量方式更新共享CPE上客户的重定向源网段与域名白名单。
+[Normal] 1）调用方式：
+[Normal] 接口URL（请求方法PATCH）：https://IP地址:端口号/sdwan/sharedbox/synPlan
+[Normal] 2）请求：
+[Normal] cpeList参数：
+=== TABLE ===
+字段名 | 字段类型 | 约束 | 宽度 | 描述 | 备注取值
+cpeList | 数组 | 1 | V | CPE列表 | 
+cpeSerNum | 字符串 | 1 | V30 | CPE序列号 | 
+srcIpList | 数组 | 1 | V | 指定重定向源网段列表 | 
+srcIp | 字符串 | 1 | V20 | 指定重定向源网段 | 当操作类型为add时：添加对应网段访问域名的策略；当操作类型为delete时：删除对应网段访问域名的策略
+domainList | 数组 | 1 | V | 域名白名单列表 | 
+domainName | 字符串 | 1 | V50 | 域名名称，通常为二级域名 | 
+action | 字符串 | 1 | V10 | 操作类型 | add；delete（目前每次传参只允许全部域名的操作类型相同）
+=== END TABLE ===
+[Normal] domainList参数：
+=== TABLE ===
+字段名 | 字段类型 | 约束 | 宽度 | 描述 | 备注取值
+cpeList | 数组 | 1 | V | CPE列表 | 
+cpeSerNum | 字符串 | 1 | V30 | CPE序列号 | 
+srcIpList | 数组 | 1 | V | 指定重定向源网段列表 | 
+srcIp | 字符串 | 1 | V20 | 指定重定向源网段 | 当操作类型为add时：添加对应网段访问域名的策略；当操作类型为delete时：删除对应网段访问域名的策略
+domainList | 数组 | 1 | V | 域名白名单列表 | 
+domainName | 字符串 | 1 | V50 | 域名名称，通常为二级域名 | 
+action | 字符串 | 1 | V10 | 操作类型 | add；delete（目前每次传参只允许全部域名的操作类型相同）
+=== END TABLE ===
+[Normal] 3）响应：
+[Normal] data参数：
+=== TABLE ===
+字段名 | 字段类型 | 约束 | 宽度 | 描述 | 备注取值
+code | 数字 | 1 | F1 | 返回码 | 0：成功或部分成功；400：失败
+requestId | 字符串 | 1 | V20 | 预留字段，用于查询本次请求的执行结果 | 当前接口为同步接口
+msg | 字符串 | 1 | V50 | 接收状态 | 成功或部分成功；失败
+data | 对象 | 1 | V | 响应具体内容 | 
+cpeList（data下） | 数组 | 1 | V | CPE列表 | 
+code（cpe下） | 数字 | 1 | F1 | 返回码 | 0：成功或部分成功；131131：CPE序列号不合法
+msg（cpe下） | 字符串 | 1 | V50 | 处理描述 | 成功；CPE序列号不合法
+cpeSerNum | 字符串 | 1 | V30 | CPE序列号 | 
+srcIpList（cpe下） | 数组 | 1 | V | 指定重定向源网段列表 | 
+srcIp | 字符串 | 1 | V20 | 指定重定向源网段 | 当操作类型为add时：添加对应网段访问域名的策略；当操作类型为delete时：删除对应网段访问域名的策略
+code（srcIp下） | 数字 | 1 | F1 | 返回码 | 0：成功；400：失败；131136：源地址格式错误
+msg（srcIp下） | 字符串 | 1 | V50 | 处理描述 | 成功；失败；源地址格式错误
+domainList（data下） | 数组 | 1 | V | 域名白名单列表 | 
+domainName | 字符串 | 1 | V50 | 域名名称，通常为二级域名 | 
+action | 字符串 | 1 | V10 | 操作类型 | add；delete
+code（domain下） | 数字 | 1 | F1 | 返回码 | 0：成功或部分成功；400：失败；131135：域名格式错误
+msg（domain下） | 字符串 | 1 | V50 | 处理描述 | 成功；部分成功；失败；域名格式错误
+=== END TABLE ===
+[Normal] 4）报文示例：
+[Normal] 请求：
+=== TABLE ===
+JSON {     "cpeList": [         {             "cpeSerNum": "RY2002308070014",             "srcIpList": [                 {                     "srcIp": "192.168.10.0/24"                 }             ]         }     ],     "domainList": [         {             "action": "add",             "domainName": "google.com"         },         {             "action": "add",             "domainName": "youtube.com"         }     ] }
+=== END TABLE ===
+[Normal] 响应：
+=== TABLE ===
+JSON {     "code": 0,     "requestId": "12345678",     "msg": "部分成功",     "data": {         "cpeList": [             {                 "code": 0,                 "msg": "部分成功",                 "cpeSerNum": "RY2002308070014",                 "srcIpList": [                     {                         "srcIp": "192.168.10.0/24",                         "code": 0,                         "msg": "成功"                     }                 ]             }         ],         "domainList": [             {                 "domainName": "google.com",                 "action": "add",                 "code": 0,                 "msg": "成功"             },             {                 "domainName": "youtube.com",                 "action": "add"             }         ]     } }
+=== END TABLE ===
+[Normal] 4.2.4 套餐同步接口（全量更新）
+[Normal] 用于设备厂商SDN控制器按全量方式同步共享CPE上客户的重定向源网段与域名白名单。
+[Normal] 1）调用方式：
+[Normal] 接口URL（请求方法PUT）：https://IP地址:端口号/sdwan/sharedbox/synPlan
+[Normal] 2）请求：
+[Normal] cpeList参数：
+=== TABLE ===
+字段名 | 字段类型 | 约束 | 宽度 | 描述 | 备注取值
+cpeList | 数组 | 1 | V | CPE列表 | 
+cpeSerNum | 字符串 | 1 | V30 | CPE序列号 | 
+domainList | 数组 | 0-1 | V | 域名白名单列表 | 全量同步：以本批 domainList 全量替换现网域名白名单
+domainName | 字符串 | 1 | V50 | 域名名称 | 可为域名（如 google25.com）或子网（如 25.5.5.0/24）
+srcIpList（domain下） | 数组 | 1 | V | 指定重定向源网段列表 | domain 下指定重定向源网段列表
+srcIp | 字符串 | 1 | V20 | 指定重定向源网段 | 重定向源网段（如 192.168.19.0/24）
+=== END TABLE ===
+[Normal] domainList参数：
+=== TABLE ===
+字段名 | 字段类型 | 约束 | 宽度 | 描述 | 备注取值
+cpeList | 数组 | 1 | V | CPE列表 | 
+cpeSerNum | 字符串 | 1 | V30 | CPE序列号 | 
+domainList | 数组 | 0-1 | V | 域名白名单列表 | 全量同步：以本批 domainList 全量替换现网域名白名单
+domainName | 字符串 | 1 | V50 | 域名名称 | 可为域名（如 google25.com）或子网（如 25.5.5.0/24）
+srcIpList（domain下） | 数组 | 1 | V | 指定重定向源网段列表 | domain 下指定重定向源网段列表
+srcIp | 字符串 | 1 | V20 | 指定重定向源网段 | 重定向源网段（如 192.168.19.0/24）
+=== END TABLE ===
+[Normal] 3）响应：
+[Normal] data参数：
+=== TABLE ===
+字段名 | 字段类型 | 约束 | 宽度 | 描述 | 备注取值
+code | 数字 | 1 | F1 | 返回码 | 0：成功或部分成功；400：失败
+requestId | 字符串 | 1 | V20 | 预留字段，用于查询本次请求的执行结果 | 当前接口为同步接口
+msg | 字符串 | 1 | V50 | 接收状态 | 成功或部分成功；失败
+data | 对象 | 1 | V | 响应具体内容 | 
+cpeList（data下） | 数组 | 1 | V | CPE列表 | 
+code（cpe下） | 数字 | 1 | F1 | 返回码 | 0：成功或部分成功；131131：CPE序列号不合法
+msg（cpe下） | 字符串 | 1 | V50 | 处理描述 | 成功；CPE序列号不合法
+cpeSerNum | 字符串 | 1 | V30 | CPE序列号 | 
+domainList（cpe下） | 数组 | 1 | V | 域名白名单列表 | 
+domainName | 字符串 | 1 | V50 | 域名名称，通常为二级域名 | 
+srcIpList（domain下） | 数组 | 1 | V | 指定重定向源网段列表 | 
+srcIp | 字符串 | 1 | V20 | 指定重定向源网段 | 当操作类型为add时：添加对应网段访问域名的策略；当操作类型为delete时：删除对应网段访问域名的策略
+code（srcIp下） | 数字 | 1 | F1 | 返回码 | 0：成功；400：失败
+msg（srcIp下） | 字符串 | 1 | V50 | 处理描述 | 成功；失败
+=== END TABLE ===
+[Normal] 4）报文示例：
+[Normal] 请求：
+=== TABLE ===
+JSON {     "cpeList": [         {             "cpeSerNum": "0Q3RW03A6MTFD",             "domainList": [                 {                     "domainName": "google25.com",                     "srcIpList": [                         {                             "srcIp": "192.168.19.0/24"                         }                     ]                 },                 {                     "domainName": "youtube25.com",                     "srcIpList": [                         {                             "srcIp": "192.168.19.0/24"                         }                     ]                 },                 {                     "domainName": "25.5.5.0/24",                     "srcIpList": [                         {                             "srcIp": "192.168.19.0/24"                         }                     ]                 },                 {                     "domainName": "25.5.6.0/24",                     "srcIpList": [                         {                             "srcIp": "192.168.19.0/24"                         }                     ]                 }             ]         }     ] }
+=== END TABLE ===
+[Normal] 响应：
+=== TABLE ===
+JSON {     "code": 0,     "requestId": "12345678",     "msg": "部分成功",     "data": {         "cpeList": [             {                 "code": 0,                 "msg": "部分成功",                 "cpeSerNum": "0Q3RW03A6MTFD",                 "domainList": [                     {                         "domainName": "google25.com",                         "srcIpList": [                             {                                 "srcIp": "192.168.19.0/24",                                 "code": 0,                                 "msg": "成功"                             }                         ]                     },                     {                         "domainName": "25.5.5.0/24",                         "srcIpList": [                             {                                 "srcIp": "192.168.19.0/24",                                 "code": 0,                                 "msg": "成功"                             }                         ]                     }                 ]             }         ]     } }
+=== END TABLE ===

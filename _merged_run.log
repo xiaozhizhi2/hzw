@@ -1,0 +1,376 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.4, pytest-8.4.1, pluggy-1.6.0
+rootdir: D:\cbc\enet-v2-internal-supporting-tools\automate_test
+configfile: pytest.ini
+plugins: base-url-2.1.0, html-4.1.1, json-report-1.5.0, metadata-3.1.1, playwright-0.7.0, rerunfailures-15.1, timeout-2.4.0
+collected 1 item
+
+tests\api\test_sharedbox.py F[Captured stdout - tests/api/test_sharedbox.py::TestSharedBoxAll::test_all_cases - call]
+<span style="color:green;">2026-11-17 17:56:53 PASS add 同步受理成功，信封 Code=0000</span>
+<span>2026-11-17 17:56:53 INFO delete 目标 CPE 不存在，预期 resCode 101</span>
+<span style="color:green;">2026-11-17 17:57:02 PASS 带宽更新 CPE 不存在，resCode 101</span>
+<span style="color:green;">2026-11-17 17:57:09 PASS Subnet 更新 CPE 不存在，resCode 101</span>
+<span style="color:green;">2026-11-17 17:57:09 PASS 空 BOXResList 被信封拦截</span>
+<span style="color:green;">2026-11-17 17:57:09 PASS RequestID 超长返回 resCode 100</span>
+<span style="color:green;">2026-11-17 17:57:45 PASS 缺 sxt_nni_ip 异步失败，processID=3</span>
+<span style="color:green;">2026-11-17 17:58:15 PASS vxlan 参数不符异步失败，processID=3</span>
+<span style="color:green;">2026-11-17 17:58:41 PASS application 不存在异步失败，processID=3</span>
+<span style="color:green;">2026-11-17 17:58:46 PASS 批量 resultquery 同时命中两个 RequestID</span>
+<span style="color:green;">2026-11-17 17:58:46 PASS 未知 ID 查询返回 resCode 100</span>
+<span style="color:green;">2026-11-17 17:58:46 PASS 查询响应含 boxInfo 字段</span>
+<span style="color:green;">2026-11-17 17:58:51 PASS synservice PATCH 非法 CPE，子码 131131</span>
+<span style="color:green;">2026-11-17 17:58:56 PASS synservice PUT 非法 CPE，子码 131131</span>
+<span style="color:green;">2026-11-17 17:59:00 PASS synPlan PATCH 非法 CPE，子码 131131</span>
+<span style="color:green;">2026-11-17 17:59:05 PASS synPlan PUT 非法 CPE，子码 131131</span>
+<span style="color:green;">2026-11-17 17:59:11 PASS 域名格式错误，子码 131135</span>
+<span style="color:green;">2026-11-17 17:59:15 PASS 源地址格式错误，子码 131136</span>
+<span style="color:green;">2026-11-17 18:01:08 PASS LAN 基线 add 成功</span>
+<span style="color:green;">2026-11-17 18:01:43 PASS 同网段 LAN 冲突被拒，processID=3</span>
+<span style="color:green;">2026-11-17 18:05:39 PASS 步骤1 开通成功</span>
+<span style="color:green;">2026-11-17 18:05:44 PASS 步骤2 重复 VPN 按预期失败</span>
+
+[Captured stdout - tests/api/test_sharedbox.py::TestSharedBoxAll::test_all_cases - teardown]
+<span style="color:green;">2026-11-17 17:56:53 PASS add 同步受理成功，信封 Code=0000</span>
+<span>2026-11-17 17:56:53 INFO delete 目标 CPE 不存在，预期 resCode 101</span>
+<span style="color:green;">2026-11-17 17:57:02 PASS 带宽更新 CPE 不存在，resCode 101</span>
+<span style="color:green;">2026-11-17 17:57:09 PASS Subnet 更新 CPE 不存在，resCode 101</span>
+<span style="color:green;">2026-11-17 17:57:09 PASS 空 BOXResList 被信封拦截</span>
+<span style="color:green;">2026-11-17 17:57:09 PASS RequestID 超长返回 resCode 100</span>
+<span style="color:green;">2026-11-17 17:57:45 PASS 缺 sxt_nni_ip 异步失败，processID=3</span>
+<span style="color:green;">2026-11-17 17:58:15 PASS vxlan 参数不符异步失败，processID=3</span>
+<span style="color:green;">2026-11-17 17:58:41 PASS application 不存在异步失败，processID=3</span>
+<span style="color:green;">2026-11-17 17:58:46 PASS 批量 resultquery 同时命中两个 RequestID</span>
+<span style="color:green;">2026-11-17 17:58:46 PASS 未知 ID 查询返回 resCode 100</span>
+<span style="color:green;">2026-11-17 17:58:46 PASS 查询响应含 boxInfo 字段</span>
+<span style="color:green;">2026-11-17 17:58:51 PASS synservice PATCH 非法 CPE，子码 131131</span>
+<span style="color:green;">2026-11-17 17:58:56 PASS synservice PUT 非法 CPE，子码 131131</span>
+<span style="color:green;">2026-11-17 17:59:00 PASS synPlan PATCH 非法 CPE，子码 131131</span>
+<span style="color:green;">2026-11-17 17:59:05 PASS synPlan PUT 非法 CPE，子码 131131</span>
+<span style="color:green;">2026-11-17 17:59:11 PASS 域名格式错误，子码 131135</span>
+<span style="color:green;">2026-11-17 17:59:15 PASS 源地址格式错误，子码 131136</span>
+<span style="color:green;">2026-11-17 18:01:08 PASS LAN 基线 add 成功</span>
+<span style="color:green;">2026-11-17 18:01:43 PASS 同网段 LAN 冲突被拒，processID=3</span>
+<span style="color:green;">2026-11-17 18:05:39 PASS 步骤1 开通成功</span>
+<span style="color:green;">2026-11-17 18:05:44 PASS 步骤2 重复 VPN 按预期失败</span>
+
+[API 性能报告] 已生成: report\api\ApiPerformanceReport_20261117_180800.html
+
+                                            [100%]
+
+================================== FAILURES ===================================
+_______________________ TestSharedBoxAll.test_all_cases _______________________
+
+self = <test_sharedbox.TestSharedBoxAll object at 0x0000020074EF1410>
+client = <lib.api.cu_sdwan_sharedbox.SharedBoxClient object at 0x00000200750D7050>
+
+    def test_all_cases(self, client):
+        """顺序执行共享 CPE 全部 20 个场景（信封/校验/异步/查询/同步 + LAN/E2E）。"""
+    
+        # ---- 1. add 同步受理：200/Code 0000，intfStatus=0、无 resCode ----
+        rid = unique_rid()
+        resp = client.add([make_box(rid)])
+        err, ret = client.parse_envelope(resp)
+        assert resp.status_code == 200
+        assert err["Code"] == "0000"
+        item = next(x for x in ret if x["RequestID"] == rid)
+        assert item["intfStatus"] == 0
+        assert item["resCode"] is None
+        log("add 同步受理成功，信封 Code=0000", "PASS")
+    
+        # ---- 2. delete 共享 CPE 不存在：intfStatus=1、resCode 101 ----
+        rid = unique_rid()
+        log("delete 目标 CPE 不存在，预期 resCode 101", "INFO")
+        resp = client.delete([{"RequestID": rid, "boxSerNum": CPEGW_SN, "custVPNID": "9999"}])
+        err, ret = client.parse_envelope(resp)
+        assert err["Code"] == "0000"
+        item = next(x for x in ret if x["RequestID"] == rid)
+        assert item["intfStatus"] == 1
+        assert item["resCode"] == "101"
+    
+        # ---- 3. 带宽更新 CPE 不存在：intfStatus=1、resCode 101 ----
+        rid = unique_rid()
+        resp = client.update_band([
+            {"RequestID": rid, "boxSerNum": CPEGW_SN, "custVPNID": "9999", "vpnBandWidth": 200}])
+        err, ret = client.parse_envelope(resp)
+        assert err["Code"] == "0000"
+        item = next(x for x in ret if x["RequestID"] == rid)
+        assert item["intfStatus"] == 1
+        assert item["resCode"] == "101"
+        log("带宽更新 CPE 不存在，resCode 101", "PASS")
+    
+        # ---- 4. Subnet 更新 CPE 不存在：intfStatus=1、resCode 101 ----
+        rid = unique_rid()
+        resp = client.update_subnet([{"RequestID": rid, "boxSerNum": CPEGW_SN,
+                                      "custVPNID": "9999", "updateType": 1,
+                                      "subnetList": ["10.201.1.0/24"]}])
+        err, ret = client.parse_envelope(resp)
+        assert err["Code"] == "0000"
+        item = next(x for x in ret if x["RequestID"] == rid)
+        assert item["intfStatus"] == 1
+        assert item["resCode"] == "101"
+        log("Subnet 更新 CPE 不存在，resCode 101", "PASS")
+    
+        # ---- 5. 空 BOXResList：信封 Code 非 0000、ret 为空 ----
+        resp = client.add([])
+        err, ret = client.parse_envelope(resp)
+        assert err["Code"] != "0000"
+        assert ret == []
+        log("空 BOXResList 被信封拦截", "PASS")
+    
+        # ---- 6. RequestID 超 15 字符：同步校验 resCode 100 ----
+        rid = "1234567890123456"  # 16 字符
+        resp = client.add([make_box(rid)])
+        _, ret = client.parse_envelope(resp)
+        item = next(x for x in ret if x["RequestID"] == rid)
+        assert item["intfStatus"] == 1
+        assert item["resCode"] == "100"
+        assert "1 to 15" in item["resmsg"]
+        log("RequestID 超长返回 resCode 100", "PASS")
+    
+        # ---- 7. 缺 sxt_nni_ip 标签(103)：异步处理失败 processID=3 ----
+        tag = find_sxt_tag(CPEGW_NODE)
+        if tag:
+            delete_tag(CPEGW_NODE, tag)
+        rid = unique_rid()
+        try:
+            assert find_sxt_tag(CPEGW_NODE) is None
+            client.add([make_box(rid)])
+            item = client.wait_terminal(rid, timeout=90)
+            assert item["processID"] == PROCESS_FAILED
+            log("缺 sxt_nni_ip 异步失败，processID=3", "PASS")
+        finally:
+            if find_sxt_tag(CPEGW_NODE) is None:
+                add_tag(CPEGW_NODE, SXT_KEY, SXT_NNI_IP)
+    
+        # ---- 8. vxlan 参数与节点标签不符(114)：异步失败 processID=3 ----
+        rid = unique_rid()
+        client.add([make_box(rid, vxlanSrcIp="1.1.1.1", vxlanDstIp="1.1.1.1")])
+        item = client.wait_terminal(rid, timeout=90)
+        assert item["processID"] == PROCESS_FAILED
+        log("vxlan 参数不符异步失败，processID=3", "PASS")
+    
+        # ---- 9. gwDevID 无对应 application(113)：异步失败 processID=3 ----
+        rid = unique_rid()
+        client.add([make_box(rid, gw=INVALID_GW)])
+        item = client.wait_terminal(rid, timeout=90)
+        assert item["processID"] == PROCESS_FAILED
+        log("application 不存在异步失败，processID=3", "PASS")
+    
+        # ---- 10. 批量 resultquery：一次能查到两个 RequestID ----
+        rid1, rid2 = unique_rid(), unique_rid()
+        client.add([make_box(rid1), make_box(rid2)])
+        resp = client.result_query([rid1, rid2])
+        _, ret = client.parse_envelope(resp)
+        ids = {x["RequestID"] for x in ret}
+        assert {rid1, rid2} <= ids
+        log("批量 resultquery 同时命中两个 RequestID", "PASS")
+    
+        # ---- 11. 查询未知 ID：processID 为 None、resCode 100 ----
+        resp = client.result_query(["NO_SUCH_ID_9999"])
+        _, ret = client.parse_envelope(resp)
+        item = ret[0]
+        assert item["processID"] is None
+        assert item["resCode"] == "100"
+        log("未知 ID 查询返回 resCode 100", "PASS")
+    
+        # ---- 12. 查询响应包含 boxInfo 字段 ----
+        resp = client.result_query(["NO_SUCH_ID_9999"])
+        _, ret = client.parse_envelope(resp)
+        assert "boxInfo" in ret[0]
+        log("查询响应含 boxInfo 字段", "PASS")
+    
+        # ---- 13. synservice PATCH 非法 CPE：code 400、子码 131131 ----
+        resp = client.syn_service(_synservice_payload("R14"), full=False)
+        body = resp.json()
+        assert set(("code", "msg", "requestId", "data")) <= set(body)
+        assert body["code"] == 400
+        assert body["data"]["cpeList"][0]["code"] == 131131
+        log("synservice PATCH 非法 CPE，子码 131131", "PASS")
+    
+        # ---- 14. synservice PUT 非法 CPE：code 400、子码 131131 ----
+        resp = client.syn_service(_synservice_payload("R14"), full=True)
+        body = resp.json()
+        assert body["code"] == 400
+        assert body["data"]["cpeList"][0]["code"] == 131131
+        log("synservice PUT 非法 CPE，子码 131131", "PASS")
+    
+        # ---- 15. synPlan PATCH 非法 CPE：子码 131131 ----
+        payload = {"cpeList": [{"cpeSerNum": "R14",
+                                "srcIpList": [{"srcIp": "192.168.10.0/24"}]}]}
+        body = client.syn_plan(payload, full=False).json()
+        assert body["code"] == 400
+        assert body["data"]["cpeList"][0]["code"] == 131131
+        log("synPlan PATCH 非法 CPE，子码 131131", "PASS")
+    
+        # ---- 16. synPlan PUT 非法 CPE：子码 131131 ----
+        payload = {"cpeList": [{"cpeSerNum": "R14", "domainList": [
+            {"domainName": "google25.com", "srcIpList": [{"srcIp": "192.168.19.0/24"}]}]}]}
+        body = client.syn_plan(payload, full=True).json()
+        assert body["code"] == 400
+        assert body["data"]["cpeList"][0]["code"] == 131131
+        log("synPlan PUT 非法 CPE，子码 131131", "PASS")
+    
+        # ---- 17. 域名格式错误：子码 131135 ----
+        payload = {"cpeList": [{"cpeSerNum": "R14"}],
+                   "domainList": [{"action": "add", "domainName": "not_a_domain!!!"}]}
+        body = client.syn_plan(payload, full=False).json()
+        assert body["data"]["domainList"][0]["code"] == 131135
+        log("域名格式错误，子码 131135", "PASS")
+    
+        # ---- 18. 源地址格式错误：子码 131136 ----
+        payload = {"cpeList": [{"cpeSerNum": "R14", "srcIpList": [{"srcIp": "not_an_ip"}]}]}
+        body = client.syn_plan(payload, full=False).json()
+        assert body["data"]["cpeList"][0]["srcIpList"][0]["code"] == 131136
+        log("源地址格式错误，子码 131136", "PASS")
+    
+        # ============================================================
+        # 19-20 端到端正向编排（受 SHAREBOX_E2E_ENABLED 控制）
+        # ============================================================
+        if config.SHAREBOX_E2E_ENABLED:
+            # ---- 19. 同 CPE LAN 路由网段冲突(115)：第二个 add 失败 ----
+            base = make_box(unique_rid(), sn=CPE01_SN, gw=config.SHAREBOX_GW_DEV_ID, portName="eth0")
+            client.add([base])
+            assert client.wait_terminal(base["RequestID"], timeout=180)["processID"] == PROCESS_SUCCESS
+            log("LAN 基线 add 成功", "PASS")
+            wait_synchronized(CPE01_NODE)
+            conflict = make_box(unique_rid(), sn=CPE01_SN, gw=config.SHAREBOX_GW_DEV_ID,
+                                portName="eth0", lanRouteList=base["lanRouteList"])
+            try:
+                client.add([conflict])
+                assert client.wait_terminal(conflict["RequestID"], timeout=120)["processID"] == PROCESS_FAILED
+                log("同网段 LAN 冲突被拒，processID=3", "PASS")
+            finally:
+                for vpn in (conflict["custVPNID"], base["custVPNID"]):
+                    rd = unique_rid()
+                    client.delete([{"RequestID": rd, "boxSerNum": CPE01_SN, "custVPNID": vpn}])
+                    client.wait_terminal(rd, timeout=180)
+    
+            # ---- 20. 端到端全生命周期：开通/重复/带宽/两次 Subnet/IP 冲突/关闭 ----
+            rid_add = unique_rid()
+            vpn = "9" + rid_add[-3:]
+            # 正确角色：boxSerNum=共享 CPE（cpe01），gwDevID=POP 网关（172.17.12.26）
+            box = make_box(rid_add, sn=CPE01_SN, gw=config.SHAREBOX_GW_DEV_ID,
+                           portName="eth0", custVPNID=vpn)
+            # 20-1) 开通成功
+            client.add([box])
+            assert client.wait_terminal(rid_add, timeout=180)["processID"] == PROCESS_SUCCESS
+            log("步骤1 开通成功", "PASS")
+    
+            # 20-2) 重复 VPN -> 失败（同报文重发，仅 RequestID 不同）
+            rid_dup = unique_rid()
+            dup_box = dict(box, RequestID=rid_dup)
+            client.add([dup_box])
+            assert client.wait_terminal(rid_dup, timeout=120)["processID"] == PROCESS_FAILED
+            log("步骤2 重复 VPN 按预期失败", "PASS")
+            ensure_nac_policy(CPE01_NODE, vpn)
+    
+            # 20-3) 带宽更新
+            rid_band = unique_rid()
+            client.update_band([{"RequestID": rid_band, "boxSerNum": CPE01_SN,
+                                 "custVPNID": vpn, "vpnBandWidth": 300}])
+>           assert client.wait_terminal(rid_band, timeout=120)["processID"] == PROCESS_SUCCESS
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+_          = {'Code': '0000', 'Message': '成功'}
+base       = {'RequestID': 'AT61e2798a6', 'boxSerNum': '0S89BZCJ3BYP0', 'custVPNID': '9008', 'gwDevID': '172.17.12.26', ...}
+body       = {'code': 400, 'data': {'cpeList': [{'code': 131131, 'cpeSerNum': 'R14', 'msg': 'CPE序列号不合法', 'srcIpList': [{'code': 131136, 'msg': '源地址格式错误', 'srcIp': 'not_an_ip'}]}], 'domainList': []}, 'msg': '失败', 'requestId': '9EPJ9qBxG8ADTxU'}
+box        = {'RequestID': 'AT515f8b5a1', 'boxSerNum': '0S89BZCJ3BYP0', 'custVPNID': '95a1', 'gwDevID': '172.17.12.26', ...}
+client     = <lib.api.cu_sdwan_sharedbox.SharedBoxClient object at 0x00000200750D7050>
+conflict   = {'RequestID': 'AT76aa4fded', 'boxSerNum': '0S89BZCJ3BYP0', 'custVPNID': '9009', 'gwDevID': '172.17.12.26', ...}
+dup_box    = {'RequestID': 'ATa4b35f55e', 'boxSerNum': '0S89BZCJ3BYP0', 'custVPNID': '95a1', 'gwDevID': '172.17.12.26', ...}
+err        = {'Code': '0001', 'Message': 'Parameter can not be null!'}
+ids        = {'AT4c1aad0c5', 'AT5702f5da8'}
+item       = {'RequestID': 'NO_SUCH_ID_9999', 'boxInfo': None, 'processID': None, 'resCode': '100', ...}
+payload    = {'cpeList': [{'cpeSerNum': 'R14', 'srcIpList': [{'srcIp': 'not_an_ip'}]}]}
+rd         = 'AT4b3b785c1'
+resp       = <Response [200]>
+ret        = [{'RequestID': 'NO_SUCH_ID_9999', 'boxInfo': None, 'processID': None, 'resCode': '100', ...}]
+rid        = 'AT26d3b6a7a'
+rid1       = 'AT5702f5da8'
+rid2       = 'AT4c1aad0c5'
+rid_add    = 'AT515f8b5a1'
+rid_band   = 'ATe9bf77aa2'
+rid_dup    = 'ATa4b35f55e'
+self       = <test_sharedbox.TestSharedBoxAll object at 0x0000020074EF1410>
+tag        = {'additionalInfo': {}, 'createdBy': '2e546c6f-e94c-469b-84f3-ff5cc740a759', 'createdTime': '2026-11-11T10:18:26Z', 'description': None, ...}
+vpn        = '95a1'
+
+tests\api\test_sharedbox.py:393: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <lib.api.cu_sdwan_sharedbox.SharedBoxClient object at 0x00000200750D7050>
+request_id = 'ATe9bf77aa2', timeout = 120, interval = 5, trigger_job = True
+job_interval = 30
+
+    def wait_terminal(self, request_id, timeout=180, interval=5,
+                      trigger_job=True, job_interval=30):
+        """轮询直到真实终态（成功/失败）。
+    
+        result_query 会把 WAITING(0) 误报为成功(1)，故以 cu_request_log.status
+        为权威：仅 db 状态为 1/3 才结束；处理中（0/2/4）继续轮询并稀疏触发 job。
+        返回值仍为 result_query 的 item（含 resCode/resmsg）。
+        """
+        deadline = time.time() + timeout
+        last_job = 0.0
+        while time.time() < deadline:
+            real = self.db_status(request_id)
+            if real in TERMINAL_STATUSES:
+                return self.query_one(request_id)
+            item = self.query_one(request_id)
+            status = item["processID"] if item else None
+            if trigger_job and (real == PROCESS_WAITING or status in (PROCESS_WAITING, None)):
+                now = time.time()
+                if now - last_job >= job_interval:
+                    try:
+                        self.run_job(timeout=min(timeout, 120))
+                    except requests.exceptions.RequestException:
+                        pass
+                    last_job = now
+            time.sleep(interval)
+>       raise TimeoutError(f"request {request_id} not terminal within {timeout}s")
+E       TimeoutError: request ATe9bf77aa2 not terminal within 120s
+
+deadline   = 1794910076.6362202
+interval   = 5
+item       = {'RequestID': 'ATe9bf77aa2', 'boxInfo': None, 'processID': 1, 'resCode': None, ...}
+job_interval = 30
+last_job   = 1794910049.619144
+now        = 1794910075.7507644
+real       = 0
+request_id = 'ATe9bf77aa2'
+self       = <lib.api.cu_sdwan_sharedbox.SharedBoxClient object at 0x00000200750D7050>
+status     = 1
+timeout    = 120
+trigger_job = True
+
+lib\api\cu_sdwan_sharedbox.py:164: TimeoutError
+---------------------------- Captured stdout call -----------------------------
+<span style="color:green;">2026-11-17 17:56:53 PASS add 同步受理成功，信封 Code=0000</span>
+<span>2026-11-17 17:56:53 INFO delete 目标 CPE 不存在，预期 resCode 101</span>
+<span style="color:green;">2026-11-17 17:57:02 PASS 带宽更新 CPE 不存在，resCode 101</span>
+<span style="color:green;">2026-11-17 17:57:09 PASS Subnet 更新 CPE 不存在，resCode 101</span>
+<span style="color:green;">2026-11-17 17:57:09 PASS 空 BOXResList 被信封拦截</span>
+<span style="color:green;">2026-11-17 17:57:09 PASS RequestID 超长返回 resCode 100</span>
+<span style="color:green;">2026-11-17 17:57:45 PASS 缺 sxt_nni_ip 异步失败，processID=3</span>
+<span style="color:green;">2026-11-17 17:58:15 PASS vxlan 参数不符异步失败，processID=3</span>
+<span style="color:green;">2026-11-17 17:58:41 PASS application 不存在异步失败，processID=3</span>
+<span style="color:green;">2026-11-17 17:58:46 PASS 批量 resultquery 同时命中两个 RequestID</span>
+<span style="color:green;">2026-11-17 17:58:46 PASS 未知 ID 查询返回 resCode 100</span>
+<span style="color:green;">2026-11-17 17:58:46 PASS 查询响应含 boxInfo 字段</span>
+<span style="color:green;">2026-11-17 17:58:51 PASS synservice PATCH 非法 CPE，子码 131131</span>
+<span style="color:green;">2026-11-17 17:58:56 PASS synservice PUT 非法 CPE，子码 131131</span>
+<span style="color:green;">2026-11-17 17:59:00 PASS synPlan PATCH 非法 CPE，子码 131131</span>
+<span style="color:green;">2026-11-17 17:59:05 PASS synPlan PUT 非法 CPE，子码 131131</span>
+<span style="color:green;">2026-11-17 17:59:11 PASS 域名格式错误，子码 131135</span>
+<span style="color:green;">2026-11-17 17:59:15 PASS 源地址格式错误，子码 131136</span>
+<span style="color:green;">2026-11-17 18:01:08 PASS LAN 基线 add 成功</span>
+<span style="color:green;">2026-11-17 18:01:43 PASS 同网段 LAN 冲突被拒，processID=3</span>
+<span style="color:green;">2026-11-17 18:05:39 PASS 步骤1 开通成功</span>
+<span style="color:green;">2026-11-17 18:05:44 PASS 步骤2 重复 VPN 按预期失败</span>
+-------------------------- Captured stdout teardown ---------------------------
+
+[API 性能报告] 已生成: report\api\ApiPerformanceReport_20261117_180800.html
+- Generated html report: file:///D:/cbc/enet-v2-internal-supporting-tools/automate_test/report/api/ApiAutomateTestReport_11111111111.html -
+=========================== short test summary info ===========================
+FAILED tests/api/test_sharedbox.py::TestSharedBoxAll::test_all_cases - Timeou...
+======================== 1 failed in 675.09s (0:11:15) ========================

@@ -1,0 +1,35 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.4, pytest-8.4.1, pluggy-1.6.0 -- D:\cbc\enet-v2-internal-supporting-tools\automate_test\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.11.4', 'Platform': 'Windows-10-10.0.26200-SP0', 'Packages': {'pytest': '8.4.1', 'pluggy': '1.6.0'}, 'Plugins': {'base-url': '2.1.0', 'html': '4.1.1', 'json-report': '1.5.0', 'metadata': '3.1.1', 'playwright': '0.7.0', 'rerunfailures': '15.1', 'timeout': '2.4.0'}, 'Base URL': ''}
+rootdir: D:\cbc\enet-v2-internal-supporting-tools\automate_test
+configfile: pytest.ini
+plugins: base-url-2.1.0, html-4.1.1, json-report-1.5.0, metadata-3.1.1, playwright-0.7.0, rerunfailures-15.1, timeout-2.4.0
+collecting ... collected 20 items
+
+tests/api/test_sharedbox.py::TestEnvelopeContract::test_add_accept_envelope PASSED [  5%]
+tests/api/test_sharedbox.py::TestEnvelopeContract::test_delete_cpe_not_exist PASSED [ 10%]
+tests/api/test_sharedbox.py::TestEnvelopeContract::test_update_band_cpe_not_exist PASSED [ 15%]
+tests/api/test_sharedbox.py::TestEnvelopeContract::test_update_subnet_cpe_not_exist PASSED [ 20%]
+tests/api/test_sharedbox.py::TestEnvelopeContract::test_empty_box_list_envelope_error PASSED [ 25%]
+tests/api/test_sharedbox.py::TestSyncValidation::test_requestid_too_long PASSED [ 30%]
+tests/api/test_sharedbox.py::TestAsyncFailure::test_missing_sxt_tag PASSED [ 35%]
+tests/api/test_sharedbox.py::TestAsyncFailure::test_vxlan_invalid PASSED [ 40%]
+tests/api/test_sharedbox.py::TestAsyncFailure::test_application_not_found PASSED [ 45%]
+tests/api/test_sharedbox.py::TestResultQuery::test_batch_query PASSED    [ 50%]
+tests/api/test_sharedbox.py::TestResultQuery::test_unknown_id PASSED     [ 55%]
+tests/api/test_sharedbox.py::TestResultQuery::test_boxinfo_field_present PASSED [ 60%]
+tests/api/test_sharedbox.py::TestSynService::test_patch_invalid_cpe PASSED [ 65%]
+tests/api/test_sharedbox.py::TestSynService::test_put_invalid_cpe PASSED [ 70%]
+tests/api/test_sharedbox.py::TestSynPlan::test_patch_invalid_cpe PASSED  [ 75%]
+tests/api/test_sharedbox.py::TestSynPlan::test_put_invalid_cpe PASSED    [ 80%]
+tests/api/test_sharedbox.py::TestSynPlan::test_bad_domain_format PASSED  [ 85%]
+tests/api/test_sharedbox.py::TestSynPlan::test_bad_srcip_format PASSED   [ 90%]
+tests/api/test_sharedbox.py::TestLanConflict::test_lan_route_overlap_rejected PASSED [ 95%]
+tests/api/test_sharedbox.py::TestE2ELifecycle::test_full_lifecycle PASSED [100%][Captured stdout - tests/api/test_sharedbox.py::TestE2ELifecycle::test_full_lifecycle - teardown]
+
+[API 性能报告] 已生成: report\api\ApiPerformanceReport_20261116_190118.html
+
+
+
+======================= 20 passed in 1051.19s (0:17:31) =======================

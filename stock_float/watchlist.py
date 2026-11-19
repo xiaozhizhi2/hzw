@@ -20,7 +20,8 @@ class Watchlist:
     def load(self) -> None:
         if os.path.exists(self.path):
             try:
-                with open(self.path, "r", encoding="utf-8") as f:
+                # utf-8-sig：兼容记事本/PowerShell 写入时带的 BOM
+                with open(self.path, "r", encoding="utf-8-sig") as f:
                     data = json.load(f)
                 self.codes = [c for c in data.get("codes", []) if isinstance(c, str)]
             except (OSError, ValueError):

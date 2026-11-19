@@ -1,0 +1,735 @@
+{
+ "listInterfaceEthernet": {
+  "total": 1,
+  "rows": [
+   {
+    "createdBy": "automate@test.com",
+    "createdTime": "2026-11-11T09:06:09Z",
+    "updatedBy": "automate@test.com",
+    "updatedTime": "2026-11-11T09:06:11Z",
+    "additionalInfo": {
+     "nodeName": "atest-sharedcpe01",
+     "organizationName": "automate_test"
+    },
+    "id": "230c4e10-6b11-49eb-93be-f4185c1abcbe",
+    "fullName": "eth0",
+    "nodeId": "3aecda28-5610-4aee-83cf-a0c31215e24d",
+    "bizType": "InterfaceEthernet",
+    "wlType": "WAN",
+    "vlan": null,
+    "description": null,
+    "vrf": {
+     "id": null,
+     "name": "default"
+    },
+    "firewall": null,
+    "tcpMss": null,
+    "rate": {
+     "in": 0,
+     "out": 0,
+     "direction": null
+    },
+    "mtu": null,
+    "ipFamily": null,
+    "ipAddresses": [],
+    "circuitId": null,
+    "organizationId": "695d02da-e695-469d-b193-ad71e281484c",
+    "name": "eth0",
+    "isConfigured": false
+   }
+  ]
+ },
+ "listNodeFirewalls": {
+  "total": 2,
+  "rows": [
+   {
+    "createdBy": "automate@test.com",
+    "createdTime": "2026-11-11T09:06:10Z",
+    "updatedBy": "automate@test.com",
+    "updatedTime": "2026-11-11T09:06:10Z",
+    "additionalInfo": {
+     "nodeName": "atest-sharedcpe01",
+     "organizationName": "automate_test"
+    },
+    "id": "9bb2eac6-c352-40cb-8c28-930ee3793564",
+    "nodeId": "3aecda28-5610-4aee-83cf-a0c31215e24d",
+    "organizationId": "695d02da-e695-469d-b193-ad71e281484c",
+    "name": "SSH_Sec_Policy",
+    "description": null,
+    "rules": [
+     {
+      "ruleId": 1,
+      "disable": false,
+      "srcAddresses": [
+       "43.254.241.0/24",
+       "203.114.246.0/24",
+       "103.229.217.116/32",
+       "103.229.216.66/32",
+       "103.23.163.80/30",
+       "43.254.248.128/27",
+       "111.118.207.152/30",
+       "111.118.202.164/30",
+       "111.118.205.40/29",
+       "103.229.217.32/27",
+       "110.43.199.200/29",
+       "43.254.240.0/24",
+       "111.118.205.184/30",
+       "103.229.219.224/28",
+       "45.125.76.240/28",
+       "103.30.49.224/28",
+       "103.30.48.208/28",
+       "118.228.153.64/27",
+       "103.114.192.176/29",
+       "172.16.0.0/12",
+       "192.168.0.0/16",
+       "10.0.0.0/8",
+       "100.64.0.0/10"
+      ],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "6188"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": null
+     },
+     {
+      "ruleId": 2,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "6188"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "drop",
+      "state": [],
+      "description": null
+     },
+     {
+      "ruleId": 3,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "all",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": null
+     }
+    ],
+    "recommendTypeList": [
+     "Bridge",
+     "LAN"
+    ]
+   },
+   {
+    "createdBy": "automate@test.com",
+    "createdTime": "2026-11-11T09:06:10Z",
+    "updatedBy": "automate@test.com",
+    "updatedTime": "2026-11-11T09:06:10Z",
+    "additionalInfo": {
+     "nodeName": "atest-sharedcpe01",
+     "organizationName": "automate_test"
+    },
+    "id": "e741dfff-4bca-4597-b772-2c05482e0ef7",
+    "nodeId": "3aecda28-5610-4aee-83cf-a0c31215e24d",
+    "organizationId": "695d02da-e695-469d-b193-ad71e281484c",
+    "name": "WanFWLocalStateV2",
+    "description": null,
+    "rules": [
+     {
+      "ruleId": 1,
+      "disable": false,
+      "srcAddresses": [
+       "43.254.241.0/24",
+       "203.114.246.0/24",
+       "103.229.217.116/32",
+       "103.229.216.66/32",
+       "103.23.163.80/30",
+       "43.254.248.128/27",
+       "111.118.207.152/30",
+       "111.118.202.164/30",
+       "111.118.205.40/29",
+       "103.229.217.32/27",
+       "110.43.199.200/29",
+       "43.254.240.0/24",
+       "111.118.205.184/30",
+       "103.229.219.224/28",
+       "45.125.76.240/28",
+       "103.30.49.224/28",
+       "103.30.48.208/28",
+       "118.228.153.64/27",
+       "103.114.192.176/29",
+       "172.16.0.0/12",
+       "192.168.0.0/16",
+       "10.0.0.0/8",
+       "100.64.0.0/10"
+      ],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "6188"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "SSH"
+     },
+     {
+      "ruleId": 2,
+      "disable": false,
+      "srcAddresses": [
+       "43.254.241.0/24",
+       "203.114.246.0/24",
+       "103.229.217.116/32",
+       "103.229.216.66/32",
+       "103.23.163.80/30",
+       "43.254.248.128/27",
+       "111.118.207.152/30",
+       "111.118.202.164/30",
+       "111.118.205.40/29",
+       "103.229.217.32/27",
+       "110.43.199.200/29",
+       "43.254.240.0/24",
+       "111.118.205.184/30",
+       "103.229.219.224/28",
+       "45.125.76.240/28",
+       "103.30.49.224/28",
+       "103.30.48.208/28",
+       "118.228.153.64/27",
+       "103.114.192.176/29",
+       "172.16.0.0/12",
+       "192.168.0.0/16",
+       "10.0.0.0/8",
+       "100.64.0.0/10"
+      ],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "8080"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "IPM-GUI"
+     },
+     {
+      "ruleId": 3,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [
+       "123"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "NTP"
+     },
+     {
+      "ruleId": 4,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [
+       "1812"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "radius"
+     },
+     {
+      "ruleId": 5,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [
+       "1813"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "radius"
+     },
+     {
+      "ruleId": 6,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "45110-45112"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "ZTNA"
+     },
+     {
+      "ruleId": 7,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "gre",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "GRE"
+     },
+     {
+      "ruleId": 8,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "l2tp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "l2tp"
+     },
+     {
+      "ruleId": 9,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "1701"
+      ],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "l2tp"
+     },
+     {
+      "ruleId": 10,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "1723"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "pptp"
+     },
+     {
+      "ruleId": 11,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "53"
+      ],
+      "protocol": "tcp_udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "dns"
+     },
+     {
+      "ruleId": 12,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "icmp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "icmp"
+     },
+     {
+      "ruleId": 13,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "179"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "bgp"
+     },
+     {
+      "ruleId": 14,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [
+       "179"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "bgp"
+     },
+     {
+      "ruleId": 15,
+      "disable": false,
+      "srcAddresses": [
+       "43.254.241.0/24",
+       "203.114.246.0/24",
+       "103.229.217.116/32",
+       "103.229.216.66/32",
+       "103.23.163.80/30",
+       "43.254.248.128/27",
+       "111.118.207.152/30",
+       "111.118.202.164/30",
+       "111.118.205.40/29",
+       "103.229.217.32/27",
+       "110.43.199.200/29",
+       "43.254.240.0/24",
+       "111.118.205.184/30",
+       "103.229.219.224/28",
+       "45.125.76.240/28",
+       "103.30.49.224/28",
+       "103.30.48.208/28",
+       "118.228.153.64/27",
+       "103.114.192.176/29",
+       "172.16.0.0/12",
+       "192.168.0.0/16",
+       "10.0.0.0/8",
+       "100.64.0.0/10"
+      ],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "22"
+      ],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "SSH"
+     },
+     {
+      "ruleId": 16,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "ipsec",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "IPsec"
+     },
+     {
+      "ruleId": 17,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "ah",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "IPsec-AH"
+     },
+     {
+      "ruleId": 18,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "esp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "IPsec-ESP"
+     },
+     {
+      "ruleId": 19,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "500",
+       "4500"
+      ],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "IPsec-AH-UDP500 and 4500"
+     },
+     {
+      "ruleId": 20,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "5201"
+      ],
+      "protocol": "tcp_udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "iperf3 server default listening port 5201"
+     },
+     {
+      "ruleId": 21,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "5001"
+      ],
+      "protocol": "tcp_udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "iperf2  server default listening port 5001"
+     },
+     {
+      "ruleId": 22,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [
+       "8090"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "STMS8090"
+     },
+     {
+      "ruleId": 23,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [
+       "5188"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "STMS5188"
+     },
+     {
+      "ruleId": 24,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [
+       "80"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "curl80"
+     },
+     {
+      "ruleId": 25,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [
+       "443"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "tcp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "cur443"
+     },
+     {
+      "ruleId": 26,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [
+       "10000-65535"
+      ],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "openvpn udp"
+     },
+     {
+      "ruleId": 27,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "10000-65535"
+      ],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "openvpn udp"
+     },
+     {
+      "ruleId": 28,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "all",
+      "schedule": null,
+      "action": "accept",
+      "state": [
+       "established"
+      ],
+      "description": null
+     },
+     {
+      "ruleId": 29,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "all",
+      "schedule": null,
+      "action": "drop",
+      "state": [
+       "invalid"
+      ],
+      "description": null
+     },
+     {
+      "ruleId": 30,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [],
+      "protocol": "all",
+      "schedule": null,
+      "action": "accept",
+      "state": [
+       "related"
+      ],
+      "description": null
+     },
+     {
+      "ruleId": 31,
+      "disable": false,
+      "srcAddresses": [],
+      "srcPorts": [],
+      "destAddresses": [],
+      "destPorts": [
+       "161"
+      ],
+      "protocol": "udp",
+      "schedule": null,
+      "action": "accept",
+      "state": [],
+      "description": "Allow_udp_161"
+     }
+    ],
+    "recommendTypeList": [
+     "WAN"
+    ]
+   }
+  ]
+ },
+ "listNodeInterfaceFirewalls": {
+  "total": 1,
+  "rows": [
+   {
+    "createdBy": "automate@test.com",
+    "createdTime": "2026-11-11T09:06:10Z",
+    "updatedBy": "automate@test.com",
+    "updatedTime": "2026-11-11T09:06:10Z",
+    "additionalInfo": {
+     "nodeName": "atest-sharedcpe01",
+     "organizationName": "automate_test"
+    },
+    "id": "70f6c9f9-0248-46ee-a3b4-cda32e43f80c",
+    "nodeId": "3aecda28-5610-4aee-83cf-a0c31215e24d",
+    "organizationId": "695d02da-e695-469d-b193-ad71e281484c",
+    "name": "WanFWLocalStateV2-eth0-InterfaceEthernet-local",
+    "firewall": {
+     "id": "e741dfff-4bca-4597-b772-2c05482e0ef7",
+     "name": "WanFWLocalStateV2"
+    },
+    "interfaceBindings": [
+     {
+      "interfaceObject": {
+       "id": "230c4e10-6b11-49eb-93be-f4185c1abcbe",
+       "address": null,
+       "name": "eth0",
+       "bizType": null
+      },
+      "direction": "local"
+     }
+    ]
+   }
+  ]
+ },
+ "listSystemBasic": {
+  "total": 1,
+  "rows": [
+   {
+    "createdBy": "automate@test.com",
+    "createdTime": "2026-11-11T09:06:08Z",
+    "updatedBy": "automate@test.com",
+    "updatedTime": "2026-11-11T09:06:11Z",
+    "additionalInfo": {
+     "nodeName": "atest-sharedcpe01",
+     "organizationName": "automate_test"
+    },
+    "id": "f8c67735-f876-42c8-b265-3b5c44b818b1",
+    "nodeId": "3aecda28-5610-4aee-83cf-a0c31215e24d",
+    "name": "systemBasic",
+    "organizationId": "695d02da-e695-469d-b193-ad71e281484c",
+    "hostname": "atest-sharedcpe01"
+   }
+  ]
+ }
+}

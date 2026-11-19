@@ -9,12 +9,19 @@ A股/港股/美股数据源（腾讯）：
 - 实时: https://polling.finance.naver.com/api/realtime/domestic/{stock|index}/<codes>
 - K线: https://fchart.stock.naver.com/sise.nhn?symbol=<code>&timeframe=<period>&count=<n>
 - 分时: https://api.stock.naver.com/chart/domestic/{index|item}/<symbol>/minute
+
+美股（代码以 us 开头，如 usSOX 费城半导体指数）：
+- 实时: https://hq.sinajs.cn/list=gb_<symbol>
+- K线/分时（雪球，需先取 cookie）: https://stock.xueqiu.com/v5/stock/chart/{kline|minute}.json?symbol=<symbol>
 """
 from __future__ import annotations
 
 import datetime as _dt
+import http.cookiejar
 import json
 import re
+import time
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 from typing import Optional
@@ -65,6 +72,11 @@ def normalize_code(code: str) -> Optional[str]:
         return code
     if code in ("kospi", "kosdaq"):
         return "kr" + code
+    # 美股：us + 代码（usSOX / usNVDA）
+    if re.fullmatch(r"us[a-z0-9.\-]{1,10}", code):
+        return code
+    if code == "sox":  # 费城半导体指数的简写
+        return "ussox"
     if not re.fullmatch(r"\d{6}", code):
         return None
     if code.startswith(("6", "9")):
@@ -88,6 +100,136 @@ def _fetch(url: str, encoding: str = "gbk") -> str:
 
 def _is_kr(code: str) -> bool:
     return code.lower().startswith("kr")
+
+
+def _is_us(code: str) -> bool:
+    return code.lower().startswith("us") and len(code) > 2
+
+
+US_HEADERS = {"User-Agent": HEADERS["User-Agent"], "Referer": "https://finance.sina.com.cn"}
+US_INDEX_SYMBOLS = {"SOX", "IXIC", "INX", "DJI", "NDX", "RUT", "SPX"}
+_XQ_SYMBOL_CACHE: dict[str, str] = {}
+_xq_opener: urllib.request.OpenerDirector | None = None
+
+
+def _us_symbol(code: str) -> str:
+    """'ussox' => 雪球代码 '.SOX'（指数加前缀点，个股用原生代码）。"""
+    symbol = code[2:].upper()
+    if symbol in _XQ_SYMBOL_CACHE:
+        return _XQ_SYMBOL_CACHE[symbol]
+    resolved = "." + symbol if symbol in US_INDEX_SYMBOLS else symbol
+    _XQ_SYMBOL_CACHE[symbol] = resolved
+    return resolved
+
+
+def _xq_json(url: str) -> dict:
+    """雪球接口：首次访问首页拿 cookie，之后复用同一个 opener。"""
+    global _xq_opener
+    if _xq_opener is None:
+        jar = http.cookiejar.CookieJar()
+        opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+        opener.addheaders = [
+            ("User-Agent", HEADERS["User-Agent"]),
+            ("Referer", "https://xueqiu.com/"),
+        ]
+        try:
+            opener.open("https://xueqiu.com/", timeout=10).read()
+        except Exception:
+            pass
+        _xq_opener = opener
+    return json.loads(_xq_opener.open(url, timeout=10).read().decode("utf-8", "ignore"))
+
+
+US_HEADERS = {"User-Agent": HEADERS["User-Agent"], "Referer": "https://finance.sina.com.cn"}
+
+
+def _fetch_us_quotes(codes: list[str]) -> dict[str, Quote]:
+    """美股实时行情（新浪 gb_<symbol>，一次批量）。
+
+    字段：0名称 1现价 2涨跌幅 3时间 4涨跌额 5开盘 6最高 7最低 8/9 52周高低 10成交量
+    """
+    symbols = [c[2:].lower() for c in codes]
+    url = "https://hq.sinajs.cn/list=" + ",".join("gb_" + s for s in symbols)
+    try:
+        raw = urllib.request.urlopen(
+            urllib.request.Request(url, headers=US_HEADERS), timeout=10
+        ).read().decode("gbk", errors="ignore")
+    except Exception:
+        return {}
+    results: dict[str, Quote] = {}
+    for line in raw.splitlines():
+        line = line.strip()
+        if not line.startswith("var hq_str_gb_"):
+            continue
+        try:
+            symbol, body = line.split("=", 1)
+        except ValueError:
+            continue
+        symbol = symbol.replace("var hq_str_gb_", "").strip()
+        fields = body.strip().strip(';").').split(",")
+        if len(fields) < 8 or _f(fields[1]) <= 0:
+            continue  # 空数据（代码不存在或停牌）
+        price, change = _f(fields[1]), _f(fields[4])
+        results["us" + symbol] = Quote(
+            code="us" + symbol,
+            name=fields[0],
+            price=price,
+            prev_close=price - change,
+            open=_f(fields[5]),
+            high=_f(fields[6]),
+            low=_f(fields[7]),
+            change=change,
+            change_pct=_f(fields[2]),
+            volume=_f(fields[10]) if len(fields) > 10 else 0.0,
+            amount=0.0,
+            time=re.sub(r"\D", "", fields[3])[:14] if len(fields) > 3 else "",
+        )
+    return results
+
+
+def _fetch_us_kline(code: str, period: str, count: int) -> list[list]:
+    """美股日/周/月K（雪球），返回 [date, open, close, high, low, volume]。"""
+    url = (
+        "https://stock.xueqiu.com/v5/stock/chart/kline.json"
+        f"?symbol={urllib.parse.quote(_us_symbol(code))}"
+        f"&begin={int(time.time() * 1000)}&period={period}&type=before"
+        f"&count=-{int(count)}&indicator=kline"
+    )
+    node = _xq_json(url).get("data") or {}
+    data: list[list] = []
+    for row in node.get("item") or []:
+        # [timestamp, volume, open, high, low, close, ...]
+        if len(row) < 6:
+            continue
+        day = _dt.datetime.fromtimestamp(row[0] / 1000).strftime("%Y-%m-%d")
+        data.append(
+            [day, float(row[2]), float(row[5]), float(row[3]), float(row[4]), _f(row[1])]
+        )
+    return data
+
+
+def _fetch_us_minute(code: str) -> tuple[str, list[list]]:
+    """美股当日分时（雪球），返回 (日期, [[时间HHMM, 价格, 成交量, 成交额, 均价], ...])。"""
+    url = (
+        "https://stock.xueqiu.com/v5/stock/chart/minute.json"
+        f"?symbol={urllib.parse.quote(_us_symbol(code))}&period=1d"
+    )
+    node = _xq_json(url).get("data") or {}
+    rows: list[list] = []
+    date = ""
+    for item in node.get("items") or []:
+        stamp = _dt.datetime.fromtimestamp(item.get("timestamp", 0) / 1000)
+        date = stamp.strftime("%Y-%m-%d")
+        rows.append(
+            [
+                stamp.strftime("%H%M"),
+                _f(item.get("current")),
+                _f(item.get("volume")),
+                _f(item.get("amount")),
+                _f(item.get("avg_price")),
+            ]
+        )
+    return date, rows
 
 
 def _fetch_kr_quotes(codes: list[str]) -> dict[str, Quote]:
@@ -135,8 +277,13 @@ def fetch_quotes(codes: list[str], retries: int = 2) -> dict[str, Quote]:
     """批量拉取实时行情，返回 {code: Quote}。网络异常时按批次重试。"""
     codes = [c.strip().lower() for c in codes]
     kr_codes = [c for c in codes if _is_kr(c)]
-    results: dict[str, Quote] = _fetch_kr_quotes(kr_codes) if kr_codes else {}
-    todo = [c for c in codes if not _is_kr(c)]
+    us_codes = [c for c in codes if _is_us(c)]
+    results: dict[str, Quote] = {}
+    if kr_codes:
+        results.update(_fetch_kr_quotes(kr_codes))
+    if us_codes:
+        results.update(_fetch_us_quotes(us_codes))
+    todo = [c for c in codes if not _is_kr(c) and not _is_us(c)]
     for _ in range(retries):
         failed: list[str] = []
         for i in range(0, len(todo), 60):
@@ -182,6 +329,8 @@ def fetch_kline(code: str, period: str = "day", count: int = 320) -> list[list]:
     """日/周/月K，返回 [date, open, close, high, low, volume] 列表。"""
     if _is_kr(code):
         return _fetch_kr_kline(code, period, count)
+    if _is_us(code):
+        return _fetch_us_kline(code, period, count)
     url = (
         "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get"
         f"?param={code},{period},,,{count},qfq"
@@ -202,6 +351,8 @@ def fetch_minute(code: str) -> tuple[str, list[list]]:
     """当日分时，返回 (日期, [[时间HHMM, 价格, 成交量, 成交额, 均价], ...])。"""
     if _is_kr(code):
         return _fetch_kr_minute(code)
+    if _is_us(code):
+        return _fetch_us_minute(code)
     url = f"https://web.ifzq.gtimg.cn/appstock/app/minute/query?code={code}"
     node = json.loads(_fetch(url))["data"][code]["data"]
     date = node.get("date", "")

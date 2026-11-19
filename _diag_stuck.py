@@ -1,0 +1,10 @@
+import pymysql
+c=pymysql.connect(host='172.17.9.193',port=3306,user='root',password='Oracle@2018',database='enet_cu_sdwan',charset='utf8mb4')
+cur=c.cursor()
+cur.execute("SELECT request_id,status,description,created_time FROM cu_request_log ORDER BY created_time DESC LIMIT 10")
+print("== request log ==")
+for r in cur.fetchall(): print(r)
+cur.execute("SELECT box_ser_num,cust_vpn_id,gw_dev_id FROM cu_cpe_vpn")
+print("== cu_cpe_vpn ==")
+for r in cur.fetchall(): print(r)
+c.close()

@@ -1,0 +1,126 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.4, pytest-8.4.1, pluggy-1.6.0
+rootdir: D:\cbc\enet-v2-internal-supporting-tools\automate_test
+configfile: pytest.ini
+plugins: base-url-2.1.0, html-4.1.1, json-report-1.5.0, metadata-3.1.1, playwright-0.7.0, rerunfailures-15.1, timeout-2.4.0
+collected 20 items
+
+tests\api\test_sharedbox.py ..................FF[Captured stdout - tests/api/test_sharedbox.py::TestE2ELifecycle::test_full_lifecycle - teardown]
+
+[API 性能报告] 已生成: report\api\ApiPerformanceReport_20261117_134647.html
+
+                         [100%]
+
+================================== FAILURES ===================================
+_______________ TestLanConflict.test_lan_route_overlap_rejected _______________
+
+self = <test_sharedbox.TestLanConflict object at 0x0000023C350FF2D0>
+client = <lib.api.cu_sdwan_sharedbox.SharedBoxClient object at 0x0000023C3513B010>
+
+    def test_lan_route_overlap_rejected(self, client):
+        base = make_box(unique_rid(), sn=CPE01_SN, gw=config.SHAREBOX_GW_DEV_ID, portName="eth0")
+        client.add([base])
+>       assert client.wait_terminal(base["RequestID"], timeout=180)["processID"] == PROCESS_SUCCESS
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+base       = {'RequestID': 'ATbb55080ec', 'boxSerNum': '0S89BZCJ3BYP0', 'custVPNID': '9008', 'gwDevID': '172.17.12.26', ...}
+client     = <lib.api.cu_sdwan_sharedbox.SharedBoxClient object at 0x0000023C3513B010>
+self       = <test_sharedbox.TestLanConflict object at 0x0000023C350FF2D0>
+
+tests\api\test_sharedbox.py:359: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <lib.api.cu_sdwan_sharedbox.SharedBoxClient object at 0x0000023C3513B010>
+request_id = 'ATbb55080ec', timeout = 180, interval = 5, trigger_job = True
+job_interval = 30
+
+    def wait_terminal(self, request_id, timeout=180, interval=5,
+                      trigger_job=True, job_interval=30):
+        """轮询直到真实终态（成功/失败）。
+    
+        result_query 会把 WAITING(0) 误报为成功(1)，故以 cu_request_log.status
+        为权威：仅 db 状态为 1/3 才结束；处理中（0/2/4）继续轮询并稀疏触发 job。
+        返回值仍为 result_query 的 item（含 resCode/resmsg）。
+        """
+        deadline = time.time() + timeout
+        last_job = 0.0
+        while time.time() < deadline:
+            real = self.db_status(request_id)
+            if real in TERMINAL_STATUSES:
+                return self.query_one(request_id)
+            item = self.query_one(request_id)
+            status = item["processID"] if item else None
+            if trigger_job and (real == PROCESS_WAITING or status in (PROCESS_WAITING, None)):
+                now = time.time()
+                if now - last_job >= job_interval:
+                    try:
+                        self.run_job(timeout=min(timeout, 120))
+                    except requests.exceptions.RequestException:
+                        pass
+                    last_job = now
+            time.sleep(interval)
+>       raise TimeoutError(f"request {request_id} not terminal within {timeout}s")
+E       TimeoutError: request ATbb55080ec not terminal within 180s
+
+deadline   = 1794894322.519813
+interval   = 5
+item       = {'RequestID': 'ATbb55080ec', 'boxInfo': None, 'processID': 1, 'resCode': None, ...}
+job_interval = 30
+last_job   = 1794894320.9457765
+now        = 1794894320.9457765
+real       = 0
+request_id = 'ATbb55080ec'
+self       = <lib.api.cu_sdwan_sharedbox.SharedBoxClient object at 0x0000023C3513B010>
+status     = 1
+timeout    = 180
+trigger_job = True
+
+lib\api\cu_sdwan_sharedbox.py:164: TimeoutError
+____________________ TestE2ELifecycle.test_full_lifecycle _____________________
+
+self = <test_sharedbox.TestE2ELifecycle object at 0x0000023C350FF750>
+client = <lib.api.cu_sdwan_sharedbox.SharedBoxClient object at 0x0000023C35139E50>
+
+    def test_full_lifecycle(self, client):
+        rid_add = unique_rid()
+        vpn = "9" + rid_add[-3:]
+        # 正确角色：boxSerNum=共享 CPE（cpe01），gwDevID=POP 网关（172.17.12.26）
+        box = make_box(rid_add, sn=CPE01_SN, gw=config.SHAREBOX_GW_DEV_ID,
+                       portName="eth0", custVPNID=vpn)
+        # 1) 开通成功
+        client.add([box])
+        assert client.wait_terminal(rid_add, timeout=180)["processID"] == PROCESS_SUCCESS
+    
+        # 2) 重复 VPN -> 失败（同报文重发，仅 RequestID 不同）
+        #    失败回滚会误删共享 NAC 策略，随后按当前 Path 重建
+        rid_dup = unique_rid()
+        dup_box = dict(box, RequestID=rid_dup)
+        client.add([dup_box])
+        assert client.wait_terminal(rid_dup, timeout=120)["processID"] == PROCESS_FAILED
+        ensure_nac_policy(CPE01_NODE, vpn)
+    
+        # 3) 带宽更新
+        rid_band = unique_rid()
+        client.update_band([{"RequestID": rid_band, "boxSerNum": CPE01_SN,
+                             "custVPNID": vpn, "vpnBandWidth": 300}])
+>       assert client.wait_terminal(rid_band, timeout=120)["processID"] == PROCESS_SUCCESS
+E       assert 3 == 1
+
+box        = {'RequestID': 'AT271a9cf18', 'boxSerNum': '0S89BZCJ3BYP0', 'custVPNID': '9f18', 'gwDevID': '172.17.12.26', ...}
+client     = <lib.api.cu_sdwan_sharedbox.SharedBoxClient object at 0x0000023C35139E50>
+dup_box    = {'RequestID': 'ATc16e29a1b', 'boxSerNum': '0S89BZCJ3BYP0', 'custVPNID': '9f18', 'gwDevID': '172.17.12.26', ...}
+rid_add    = 'AT271a9cf18'
+rid_band   = 'ATb3cb989c0'
+rid_dup    = 'ATc16e29a1b'
+self       = <test_sharedbox.TestE2ELifecycle object at 0x0000023C350FF750>
+vpn        = '9f18'
+
+tests\api\test_sharedbox.py:398: AssertionError
+-------------------------- Captured stdout teardown ---------------------------
+
+[API 性能报告] 已生成: report\api\ApiPerformanceReport_20261117_134647.html
+- Generated html report: file:///D:/cbc/enet-v2-internal-supporting-tools/automate_test/report/api/ApiAutomateTestReport_11111111111.html -
+=========================== short test summary info ===========================
+FAILED tests/api/test_sharedbox.py::TestLanConflict::test_lan_route_overlap_rejected
+FAILED tests/api/test_sharedbox.py::TestE2ELifecycle::test_full_lifecycle - a...
+================== 2 failed, 18 passed in 433.74s (0:07:13) ===================

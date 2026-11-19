@@ -1,0 +1,10 @@
+import pymysql
+c=pymysql.connect(host='172.17.9.193',port=3306,user='root',password='Oracle@2018',database='enet_mgr',charset='utf8mb4')
+cur=c.cursor()
+print('--- devices')
+cur.execute("SELECT device_sn,owner_id,assign_to_org_id FROM mgr_dm_device WHERE device_sn IN ('0S6M1M1AEXJGA','0S6N8W23YXJ5N')")
+for r in cur.fetchall(): print(r)
+print('--- nodes')
+cur.execute("SELECT id,organization_id,name FROM mgr_cm_node WHERE id IN ('3aecda28-5610-4aee-83cf-a0c31215e24d','394cd95a-3ab3-46be-8e93-dd136915b53a')")
+for r in cur.fetchall(): print(r)
+c.close()

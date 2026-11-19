@@ -1,0 +1,69 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.4, pytest-8.4.1, pluggy-1.6.0 -- D:\cbc\enet-v2-internal-supporting-tools\automate_test\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.11.4', 'Platform': 'Windows-10-10.0.26200-SP0', 'Packages': {'pytest': '8.4.1', 'pluggy': '1.6.0'}, 'Plugins': {'base-url': '2.1.0', 'html': '4.1.1', 'json-report': '1.5.0', 'metadata': '3.1.1', 'playwright': '0.7.0', 'rerunfailures': '15.1', 'timeout': '2.4.0'}, 'Base URL': ''}
+rootdir: D:\cbc\enet-v2-internal-supporting-tools\automate_test
+configfile: pytest.ini
+plugins: base-url-2.1.0, html-4.1.1, json-report-1.5.0, metadata-3.1.1, playwright-0.7.0, rerunfailures-15.1, timeout-2.4.0
+collecting ... collected 1 item
+
+tests/api/test_sharedbox.py::TestE2ELifecycle::test_full_lifecycle FAILED [100%][Captured stdout - tests/api/test_sharedbox.py::TestE2ELifecycle::test_full_lifecycle - teardown]
+
+[API 性能报告] 已生成: report\api\ApiPerformanceReport_20261116_165933.html
+
+
+
+================================== FAILURES ===================================
+____________________ TestE2ELifecycle.test_full_lifecycle _____________________
+
+self = <test_sharedbox.TestE2ELifecycle object at 0x0000023E1F3A38D0>
+client = <lib.api.cu_sdwan_sharedbox.SharedBoxClient object at 0x0000023E1F54CA50>
+
+    def test_full_lifecycle(self, client):
+        rid_add = unique_rid()
+        vpn = "9" + rid_add[-3:]
+        # 正确角色：boxSerNum=共享 CPE（cpe01），gwDevID=POP 网关（172.17.12.26）
+        box = make_box(rid_add, sn=CPE01_SN, gw=config.SHAREBOX_GW_DEV_ID,
+                       portName="eth0", custVPNID=vpn)
+        # 1) 开通成功
+        client.add([box])
+        assert client.wait_terminal(rid_add, timeout=180)["processID"] == PROCESS_SUCCESS
+    
+        # 2) 重复 VPN -> 失败（同报文重发，仅 RequestID 不同）
+        #    失败回滚会误删共享 NAC 策略，随后按当前 Path 重建
+        rid_dup = unique_rid()
+        dup_box = dict(box, RequestID=rid_dup)
+        client.add([dup_box])
+        assert client.wait_terminal(rid_dup, timeout=120)["processID"] == PROCESS_FAILED
+        ensure_nac_policy(CPE01_NODE, vpn)
+    
+        # 3) 带宽更新
+        rid_band = unique_rid()
+        client.update_band([{"RequestID": rid_band, "boxSerNum": CPE01_SN,
+                             "custVPNID": vpn, "vpnBandWidth": 300}])
+        assert client.wait_terminal(rid_band, timeout=120)["processID"] == PROCESS_SUCCESS
+    
+        # 4) Subnet 增量 / 全量
+        rid_sub1 = unique_rid()
+        client.update_subnet([{"RequestID": rid_sub1, "boxSerNum": CPE01_SN, "custVPNID": vpn,
+                               "updateType": 1, "subnetList": ["10.202.1.0/24"]}])
+>       assert client.wait_terminal(rid_sub1, timeout=120)["processID"] == PROCESS_SUCCESS
+E       assert 3 == 1
+
+box        = {'RequestID': 'AT2d2d05e42', 'boxSerNum': '0S89BZCJ3BYP0', 'custVPNID': '9e42', 'gwDevID': '172.17.12.26', ...}
+client     = <lib.api.cu_sdwan_sharedbox.SharedBoxClient object at 0x0000023E1F54CA50>
+dup_box    = {'RequestID': 'AT3774a1287', 'boxSerNum': '0S89BZCJ3BYP0', 'custVPNID': '9e42', 'gwDevID': '172.17.12.26', ...}
+rid_add    = 'AT2d2d05e42'
+rid_band   = 'AT0f006793f'
+rid_dup    = 'AT3774a1287'
+rid_sub1   = 'AT7aa8a7ca0'
+self       = <test_sharedbox.TestE2ELifecycle object at 0x0000023E1F3A38D0>
+vpn        = '9e42'
+
+tests\api\test_sharedbox.py:362: AssertionError
+-------------------------- Captured stdout teardown ---------------------------
+
+[API 性能报告] 已生成: report\api\ApiPerformanceReport_20261116_165933.html
+=========================== short test summary info ===========================
+FAILED tests/api/test_sharedbox.py::TestE2ELifecycle::test_full_lifecycle - a...
+======================== 1 failed in 124.05s (0:02:04) ========================

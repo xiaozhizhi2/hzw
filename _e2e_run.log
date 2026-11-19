@@ -1,0 +1,111 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.4, pytest-8.4.1, pluggy-1.6.0 -- D:\cbc\enet-v2-internal-supporting-tools\automate_test\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.11.4', 'Platform': 'Windows-10-10.0.26200-SP0', 'Packages': {'pytest': '8.4.1', 'pluggy': '1.6.0'}, 'Plugins': {'base-url': '2.1.0', 'html': '4.1.1', 'json-report': '1.5.0', 'metadata': '3.1.1', 'playwright': '0.7.0', 'rerunfailures': '15.1', 'timeout': '2.4.0'}, 'Base URL': ''}
+rootdir: D:\cbc\enet-v2-internal-supporting-tools\automate_test
+configfile: pytest.ini
+plugins: base-url-2.1.0, html-4.1.1, json-report-1.5.0, metadata-3.1.1, playwright-0.7.0, rerunfailures-15.1, timeout-2.4.0
+collecting ... collected 1 item
+
+tests/api/test_sharedbox.py::TestE2ELifecycle::test_full_lifecycle FAILED [100%][Captured stdout - tests/api/test_sharedbox.py::TestE2ELifecycle::test_full_lifecycle - teardown]
+
+[API 性能报告] 已生成: report\api\ApiPerformanceReport_20261116_164818.html
+
+
+
+================================== FAILURES ===================================
+____________________ TestE2ELifecycle.test_full_lifecycle _____________________
+
+self = <test_sharedbox.TestE2ELifecycle object at 0x00000189D09FFC90>
+client = <lib.api.cu_sdwan_sharedbox.SharedBoxClient object at 0x00000189D0A1E210>
+
+    def test_full_lifecycle(self, client):
+        rid_add = unique_rid()
+        vpn = "9" + rid_add[-3:]
+        # 正确角色：boxSerNum=共享 CPE（cpe01），gwDevID=POP 网关（172.17.12.26）
+        box = make_box(rid_add, sn=CPE01_SN, gw=config.SHAREBOX_GW_DEV_ID,
+                       portName="eth0", custVPNID=vpn)
+        # 1) 开通成功
+        client.add([box])
+        assert client.wait_terminal(rid_add, timeout=180)["processID"] == PROCESS_SUCCESS
+    
+        # 2) 重复 VPN -> 失败（同报文重发，仅 RequestID 不同）
+        #    失败回滚会误删共享 NAC 策略，随后按当前 Path 重建
+        rid_dup = unique_rid()
+        dup_box = dict(box, RequestID=rid_dup)
+        client.add([dup_box])
+        assert client.wait_terminal(rid_dup, timeout=120)["processID"] == PROCESS_FAILED
+>       ensure_nac_policy(CPE01_NODE, vpn)
+
+box        = {'RequestID': 'ATfaf0b0ab6', 'boxSerNum': '0S89BZCJ3BYP0', 'custVPNID': '9ab6', 'gwDevID': '172.17.12.26', ...}
+client     = <lib.api.cu_sdwan_sharedbox.SharedBoxClient object at 0x00000189D0A1E210>
+dup_box    = {'RequestID': 'AT58825d0ce', 'boxSerNum': '0S89BZCJ3BYP0', 'custVPNID': '9ab6', 'gwDevID': '172.17.12.26', ...}
+rid_add    = 'ATfaf0b0ab6'
+rid_dup    = 'AT58825d0ce'
+self       = <test_sharedbox.TestE2ELifecycle object at 0x00000189D09FFC90>
+vpn        = '9ab6'
+
+tests\api\test_sharedbox.py:350: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\api\test_sharedbox.py:145: in ensure_nac_policy
+    r.raise_for_status()
+        app        = {'additionalInfo': {'nodeName': 'atest-sharedcpe01', 'organizationName': 'CU Fabric'}, 'applicationType': 'Subnet', 'createdBy': 'CBC Connect Core', 'createdTime': '2026-11-16T07:32:56Z', ...}
+        apps       = [{'additionalInfo': {'nodeName': 'atest-sharedcpe01', 'organizationName': 'CU Fabric'}, 'applicationType': 'FQDN', 'cr...CU Fabric'}, 'applicationType': 'Subnet', 'createdBy': 'CBC Connect Core', 'createdTime': '2026-11-16T07:32:56Z', ...}]
+        body       = {'id': 'c2b31691-5f86-4d26-8d4b-d0c8ec750e6d', 'inboundInterfaces': [{'bizType': 'InterfaceEthernet', 'id': '18c87743-ba10-4987-a26e-d5fad956568b', 'name': 'eth0'}], 'isAllInboundInterface': False, 'isLocalInboundInterface': False, ...}
+        datetime   = <module 'datetime' from 'C:\\Users\\黄志文\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\datetime.py'>
+        eth0       = {'additionalInfo': {'nodeName': 'atest-sharedcpe01', 'organizationName': 'CU Fabric'}, 'bizType': 'InterfaceEthernet', 'circuitId': None, 'createdBy': 'CBC Connect Core', ...}
+        group      = 'subscriber_b7f2e5db535c'
+        i          = 2
+        mappings   = [{'ipRangeList': [], 'name': 'subscriber_02f84e2f1a60'}, {'ipRangeList': [], 'name': 'subscriber_b7f2e5db535c'}]
+        node_id    = 'eccb19cd-9fba-4b2d-a98d-6905ee375a11'
+        path       = {'additionalInfo': {'nodeName': 'atest-sharedcpe01', 'organizationName': 'CU Fabric'}, 'createdBy': 'CBC Connect Core', 'createdTime': '2026-11-16T08:47:37Z', 'description': 'CU9ab6 VPN9ab6', ...}
+        paths      = [{'additionalInfo': {'nodeName': 'atest-sharedcpe01', 'organizationName': 'CU Fabric'}, 'createdBy': 'CBC Connect Core', 'createdTime': '2026-11-16T08:47:37Z', 'description': 'CU9ab6 VPN9ab6', ...}]
+        policies   = []
+        r          = <Response [400]>
+        rules      = [{'application': {'id': '95e6e068-aab0-4aa5-aed4-3f4529786128', 'name': 'fqdn'}, 'path': {'id': '9e5ec24b-2b77-4749-9b...{'id': '9e5ec24b-2b77-4749-9bdd-cf9eca284732', 'name': 'VPN9ab6', 'pathId': 1}, 'ruleId': 2, 'sourceSubnets': [], ...}]
+        vpn        = '9ab6'
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Response [400]>
+
+    def raise_for_status(self):
+        """Raises :class:`HTTPError`, if one occurred."""
+    
+        http_error_msg = ""
+        if isinstance(self.reason, bytes):
+            # We attempt to decode utf-8 first because some servers
+            # choose to localize their reason strings. If the string
+            # isn't utf-8, we fall back to iso-8859-1 for all other
+            # encodings. (See PR #3538)
+            try:
+                reason = self.reason.decode("utf-8")
+            except UnicodeDecodeError:
+                reason = self.reason.decode("iso-8859-1")
+        else:
+            reason = self.reason
+    
+        if 400 <= self.status_code < 500:
+            http_error_msg = (
+                f"{self.status_code} Client Error: {reason} for url: {self.url}"
+            )
+    
+        elif 500 <= self.status_code < 600:
+            http_error_msg = (
+                f"{self.status_code} Server Error: {reason} for url: {self.url}"
+            )
+    
+        if http_error_msg:
+>           raise HTTPError(http_error_msg, response=self)
+E           requests.exceptions.HTTPError: 400 Client Error:  for url: http://172.17.9.192:9205/enetxus/mgr/v2/config/nodes/eccb19cd-9fba-4b2d-a98d-6905ee375a11/enet-smartpaths/policies
+
+http_error_msg = '400 Client Error:  for url: http://172.17.9.192:9205/enetxus/mgr/v2/config/nodes/eccb19cd-9fba-4b2d-a98d-6905ee375a11/enet-smartpaths/policies'
+reason     = ''
+self       = <Response [400]>
+
+.venv\Lib\site-packages\requests\models.py:1026: HTTPError
+-------------------------- Captured stdout teardown ---------------------------
+
+[API 性能报告] 已生成: report\api\ApiPerformanceReport_20261116_164818.html
+=========================== short test summary info ===========================
+FAILED tests/api/test_sharedbox.py::TestE2ELifecycle::test_full_lifecycle - r...
+======================== 1 failed in 110.14s (0:01:50) ========================
