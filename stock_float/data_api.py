@@ -13,6 +13,10 @@ A股/港股/美股数据源（腾讯）：
 美股（代码以 us 开头，如 usSOX 费城半导体指数）：
 - 实时: https://hq.sinajs.cn/list=gb_<symbol>
 - K线/分时（雪球，需先取 cookie）: https://stock.xueqiu.com/v5/stock/chart/{kline|minute}.json?symbol=<symbol>
+
+外盘期货（代码以 hf 开头，如 hfNQ 纳斯达克100期货）/ 上金所现货（gds 开头，如 gdsAU9999）：
+- 实时: https://hq.sinajs.cn/list=hf_<symbol> / gds_<symbol>
+- 期货K线/分时: https://stock2.finance.sina.com.cn/futures/api/jsonp.php/.../GlobalFuturesService.get{GlobalFuturesDailyKLine|GlobalFuturesMinLine}?symbol=<symbol>
 """
 from __future__ import annotations
 
@@ -77,6 +81,11 @@ def normalize_code(code: str) -> Optional[str]:
         return code
     if code == "sox":  # 费城半导体指数的简写
         return "ussox"
+    # 外盘期货：hf + 代码（hfNQ）；上金所现货：gds + 代码（gdsAU9999）
+    if re.fullmatch(r"hf[a-z0-9]{1,8}", code):
+        return code
+    if re.fullmatch(r"gds[a-z0-9]{1,8}", code):
+        return code
     if not re.fullmatch(r"\d{6}", code):
         return None
     if code.startswith(("6", "9")):
@@ -138,9 +147,6 @@ def _xq_json(url: str) -> dict:
             pass
         _xq_opener = opener
     return json.loads(_xq_opener.open(url, timeout=10).read().decode("utf-8", "ignore"))
-
-
-US_HEADERS = {"User-Agent": HEADERS["User-Agent"], "Referer": "https://finance.sina.com.cn"}
 
 
 def _fetch_us_quotes(codes: list[str]) -> dict[str, Quote]:
@@ -232,6 +238,128 @@ def _fetch_us_minute(code: str) -> tuple[str, list[list]]:
     return date, rows
 
 
+def _is_hf(code: str) -> bool:
+    return code.lower().startswith("hf")
+
+
+def _is_gds(code: str) -> bool:
+    return code.lower().startswith("gds")
+
+
+def _fetch_ext_quotes(codes: list[str]) -> dict[str, Quote]:
+    """新浪外盘期货(hf_) / 上金所现货(gds_) 批量行情。
+
+    字段：0现价 2买 3卖 4最高 5最低 6时间 7昨结/昨收 8开盘 9成交量 12日期 13名称
+    """
+    def _tag(c: str) -> str:
+        prefix = "gds" if c.startswith("gds") else "hf"
+        return prefix + "_" + c[len(prefix):].upper()
+
+    tags = [_tag(c) for c in codes]
+    tag_to_code = {_tag(c): c for c in codes}
+    url = "https://hq.sinajs.cn/list=" + ",".join(tags)
+    try:
+        raw = urllib.request.urlopen(
+            urllib.request.Request(url, headers=US_HEADERS), timeout=10
+        ).read().decode("gbk", errors="ignore")
+    except Exception:
+        return {}
+    results: dict[str, Quote] = {}
+    for line in raw.splitlines():
+        line = line.strip()
+        if not line.startswith("var hq_str_"):
+            continue
+        head, body = line.split("=", 1)
+        tag = head.replace("var hq_str_", "").strip()
+        code = tag_to_code.get(tag)
+        if not code:
+            continue
+        fields = body.strip().strip('";').split(",")
+        if len(fields) < 14 or _f(fields[0]) <= 0:
+            continue
+        price, prev = _f(fields[0]), _f(fields[7])
+        change = price - prev
+        pct = change / prev * 100.0 if prev > 0 else 0.0
+        results[code] = Quote(
+            code=code,
+            name=fields[13],
+            price=price,
+            prev_close=prev,
+            open=_f(fields[8]),
+            high=_f(fields[4]),
+            low=_f(fields[5]),
+            change=change,
+            change_pct=pct,
+            volume=_f(fields[9]),
+            amount=0.0,
+            time=re.sub(r"\D", "", fields[12] + " " + fields[6])[:14],
+        )
+    return results
+
+
+def _fetch_hf_kline(code: str, period: str, count: int) -> list[list]:
+    """外盘期货日K（新浪 GlobalFuturesDailyKLine），返回 [date, open, close, high, low, volume]。"""
+    sym = code[2:].upper()
+    url = (
+        "https://stock2.finance.sina.com.cn/futures/api/jsonp.php"
+        f"/var%20_{sym}/GlobalFuturesService.getGlobalFuturesDailyKLine?symbol={sym}"
+    )
+    try:
+        text = _fetch(url, "utf-8")
+    except Exception:
+        return []
+    m = re.search(r"\((\[.*\])\)", text, re.S)
+    if not m:
+        return []
+    try:
+        arr = json.loads(m.group(1))
+    except ValueError:
+        return []
+    data: list[list] = []
+    for r in arr[-count:]:
+        data.append(
+            [
+                r.get("date", ""),
+                _f(r.get("open")),
+                _f(r.get("close")),
+                _f(r.get("high")),
+                _f(r.get("low")),
+                _f(r.get("volume")),
+            ]
+        )
+    return data
+
+
+def _fetch_hf_minute(code: str) -> tuple[str, list[list]]:
+    """外盘期货当日分时（新浪 GlobalFuturesMinLine）。"""
+    sym = code[2:].upper()
+    url = (
+        "https://stock2.finance.sina.com.cn/futures/api/jsonp.php"
+        f"/var%20_{sym}/GlobalFuturesService.getGlobalFuturesMinLine?symbol={sym}"
+    )
+    try:
+        text = _fetch(url, "utf-8")
+    except Exception:
+        return "", []
+    m = re.search(r"\((\{.*\})\)", text, re.S)
+    if not m:
+        return "", []
+    try:
+        node = json.loads(m.group(1))
+    except ValueError:
+        return "", []
+    rows = node.get("minLine_1d") or []
+    out: list[list] = []
+    date = ""
+    for r in rows:
+        if len(r) >= 6 and len(r[0]) == 5 and ":" in r[0]:
+            date = r[5][:10]
+            out.append([r[0].replace(":", ""), _f(r[1]), _f(r[2]), _f(r[3]), _f(r[4])])
+        elif len(r) >= 10:
+            date = r[0]
+    return date, out
+
+
 def _fetch_kr_quotes(codes: list[str]) -> dict[str, Quote]:
     """韩国（KRX）实时行情，Naver 接口支持批量拉取。"""
     stocks = [c[2:] for c in codes if c[2:].isdigit()]
@@ -278,12 +406,15 @@ def fetch_quotes(codes: list[str], retries: int = 2) -> dict[str, Quote]:
     codes = [c.strip().lower() for c in codes]
     kr_codes = [c for c in codes if _is_kr(c)]
     us_codes = [c for c in codes if _is_us(c)]
+    ext_codes = [c for c in codes if _is_hf(c) or _is_gds(c)]
     results: dict[str, Quote] = {}
     if kr_codes:
         results.update(_fetch_kr_quotes(kr_codes))
     if us_codes:
         results.update(_fetch_us_quotes(us_codes))
-    todo = [c for c in codes if not _is_kr(c) and not _is_us(c)]
+    if ext_codes:
+        results.update(_fetch_ext_quotes(ext_codes))
+    todo = [c for c in codes if not _is_kr(c) and not _is_us(c) and not _is_hf(c) and not _is_gds(c)]
     for _ in range(retries):
         failed: list[str] = []
         for i in range(0, len(todo), 60):
@@ -331,6 +462,10 @@ def fetch_kline(code: str, period: str = "day", count: int = 320) -> list[list]:
         return _fetch_kr_kline(code, period, count)
     if _is_us(code):
         return _fetch_us_kline(code, period, count)
+    if _is_hf(code):
+        return _fetch_hf_kline(code, period, count)
+    if _is_gds(code):
+        return []
     url = (
         "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get"
         f"?param={code},{period},,,{count},qfq"
@@ -353,6 +488,10 @@ def fetch_minute(code: str) -> tuple[str, list[list]]:
         return _fetch_kr_minute(code)
     if _is_us(code):
         return _fetch_us_minute(code)
+    if _is_hf(code):
+        return _fetch_hf_minute(code)
+    if _is_gds(code):
+        return "", []
     url = f"https://web.ifzq.gtimg.cn/appstock/app/minute/query?code={code}"
     node = json.loads(_fetch(url))["data"][code]["data"]
     date = node.get("date", "")
