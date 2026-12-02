@@ -1,0 +1,62 @@
+﻿===  0SCTS6DZ2WPBG  state= enrolled  task= Synchronized
+{
+ "createdTime": "2026-11-30T09:31:44Z",
+ "updatedTime": "2026-11-30T09:33:27Z",
+ "id": "8218ba84-c407-4229-a64d-b9b244d98b3c",
+ "deviceSn": "0SCTS6DZ2WPBG",
+ "deviceType": "ecr",
+ "osType": "eNetOS",
+ "osVersion": "23.08",
+ "releaseVersion": null,
+ "patchVersion": null,
+ "cpuArch": "x86_64",
+ "ownerId": null,
+ "assignToOrgId": null,
+ "mac0": null,
+ "description": null,
+ "modelId": "eb19b305-3e41-11ed-a93a-0050568d69ef",
+ "controllers": [
+  {
+   "id": "4add517e-bab5-11f0-bba2-0242ac210003",
+   "name": "defaultCtrl",
+   "priority": 1
+  }
+ ],
+ "state": "enrolled",
+ "taskState": "Synchronized",
+ "enlistedTime": "2026-11-30T09:32:20Z",
+ "registeredTime": null,
+ "enrolledTime": "2026-11-30T09:32:48Z",
+ "model": "VX"
+}
+===  0SCTRQZ92WMT2  state= enrolled  task= Unsynchronized
+{
+ "createdTime": "2026-11-30T09:29:45Z",
+ "updatedTime": "2026-11-30T09:31:14Z",
+ "id": "8f93ef3e-ada9-4391-85d5-6411443edc1f",
+ "deviceSn": "0SCTRQZ92WMT2",
+ "deviceType": "ecr",
+ "osType": "eNetOS",
+ "osVersion": "23.08",
+ "releaseVersion": null,
+ "patchVersion": null,
+ "cpuArch": "x86_64",
+ "ownerId": null,
+ "assignToOrgId": null,
+ "mac0": null,
+ "description": null,
+ "modelId": "eb19b305-3e41-11ed-a93a-0050568d69ef",
+ "controllers": [
+  {
+   "id": "4add517e-bab5-11f0-bba2-0242ac210003",
+   "name": "defaultCtrl",
+   "priority": 1
+  }
+ ],
+ "state": "enrolled",
+ "taskState": "Unsynchronized",
+ "enlistedTime": "2026-11-30T09:30:26Z",
+ "registeredTime": null,
+ "enrolledTime": "2026-11-30T09:30:38Z",
+ "model": "VX"
+}

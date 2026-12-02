@@ -1,0 +1,17 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.4, pytest-8.4.1, pluggy-1.6.0 -- D:\cbc\enet-v2-internal-supporting-tools\automate_test\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.11.4', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.4.1', 'pluggy': '1.6.0'}, 'Plugins': {'base-url': '2.1.0', 'html': '4.1.1', 'json-report': '1.5.0', 'metadata': '3.1.1', 'playwright': '0.7.0', 'rerunfailures': '15.1', 'timeout': '2.4.0'}, 'Base URL': ''}
+rootdir: D:\cbc\enet-v2-internal-supporting-tools\automate_test
+configfile: pytest.ini
+plugins: base-url-2.1.0, html-4.1.1, json-report-1.5.0, metadata-3.1.1, playwright-0.7.0, rerunfailures-15.1, timeout-2.4.0
+collecting ... collected 1 item
+
+tests/api/test_sharedbox.py::TestSharedBoxAll::test_all_cases FAILED     [100%][Captured stdout - tests/api/test_sharedbox.py::TestSharedBoxAll::test_all_cases - call]
+<span style="color:green;">2026-11-30 17:58:27 PASS add 同步受理成功，外层响应 Code=0000</span>
+<span>2026-11-30 17:58:27 INFO delete 目标 CPE 不存在，预期 resCode 101</span>
+<span style="color:green;">2026-11-30 17:58:29 PASS 带宽更新 CPE 不存在，resCode 101</span>
+<span style="color:green;">2026-11-30 17:58:31 PASS Subnet 更新 CPE 不存在，resCode 101</span>
+<span style="color:green;">2026-11-30 17:58:31 PASS 空 BOXResList 被外层响应拦截</span>
+<span style="color:green;">2026-11-30 17:58:31 PASS RequestID 超长返回 resCode 100</span>
+

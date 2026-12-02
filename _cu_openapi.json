@@ -1,0 +1,4148 @@
+{
+ "openapi": "3.0.1",
+ "info": {
+  "title": "OpenAPI definition",
+  "version": "v0"
+ },
+ "servers": [
+  {
+   "url": "http://172.16.30.171:9213",
+   "description": "Generated server url"
+  }
+ ],
+ "tags": [
+  {
+   "name": "Share Box Operation API",
+   "description": "the Share Box Operation API API"
+  },
+  {
+   "name": "Cloud GW Operation API",
+   "description": "the Cloud GW Operation API API"
+  },
+  {
+   "name": "CPE Operation API",
+   "description": "the CPE Operation API API"
+  },
+  {
+   "name": "Monitor Operation API",
+   "description": "the Monitor Operation API API"
+  },
+  {
+   "name": "GW Operation API",
+   "description": "the GW Operation API API"
+  },
+  {
+   "name": "Cross Border GW Operation API",
+   "description": "the Cross Border GW Operation API API"
+  },
+  {
+   "name": "Cross Border Operation API",
+   "description": "the Cross Border Operation API API"
+  },
+  {
+   "name": "Request Operation API",
+   "description": "the Request Operation API API"
+  },
+  {
+   "name": "Job Operation API",
+   "description": "the Job Operation API API"
+  }
+ ],
+ "paths": {
+  "/enetxus/cu-sdwan/v2/sharedbox/synservice": {
+   "put": {
+    "tags": [
+     "CPE Operation API",
+     "Share Box Operation API"
+    ],
+    "summary": "UpdateFullSourceSubnet",
+    "description": "Update full source subnet and outbound interface",
+    "operationId": "updateFullSourceSubnet",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CpeSmpPcRequestVO"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CpeSmpPcResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "tags": [
+     "CPE Operation API",
+     "Share Box Operation API"
+    ],
+    "summary": "UpdateIncrementSourceSubnet",
+    "description": "Update increment source subnet and outbound interface",
+    "operationId": "updateIncrementSourceSubnet",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CpeSmpPcRequestVO"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CpeSmpPcResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/sharedbox/synPlan": {
+   "put": {
+    "tags": [
+     "CPE Operation API",
+     "Share Box Operation API"
+    ],
+    "summary": "UpdateFullAppDestination",
+    "description": "Update full application destination list",
+    "operationId": "updateFullAppDestination",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CpeSmpSynPlanFullRequestVO"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CpeSmpSynPlanFullResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "tags": [
+     "CPE Operation API",
+     "Share Box Operation API"
+    ],
+    "summary": "UpdateIncrementAppDestination",
+    "description": "Update increment application destination list",
+    "operationId": "updateIncrementAppDestination",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CpeSmpSynPlanRequestVO"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CpeSmpSynPlanResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/internal/requests/{id}": {
+   "put": {
+    "tags": [
+     "Request Operation API"
+    ],
+    "summary": "UpdateRequest",
+    "description": "update request",
+    "operationId": "updateRequest",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "description": "ID of request to update",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CuRequestVO"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "successful operation",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/IdEntityVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/api/biz/synservice": {
+   "put": {
+    "tags": [
+     "CPE Operation API"
+    ],
+    "summary": "UpdateFullSmartPathSourceSubnet",
+    "description": "Update full smartPath source subnet and outbound interface",
+    "operationId": "updateFullSmartPathSourceSubnet",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CpeSmpPcRequestVO"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CpeSmpPcResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "tags": [
+     "CPE Operation API"
+    ],
+    "summary": "UpdateIncrementSmartPathSourceSubnet",
+    "description": "Update increment SmartPath source subnet and outbound interface",
+    "operationId": "updateIncrementSmartPathSourceSubnet",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CpeSmpPcRequestVO"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CpeSmpPcResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/api/biz/synPlan": {
+   "put": {
+    "tags": [
+     "CPE Operation API"
+    ],
+    "summary": "UpdateFullSmpAppDestination",
+    "description": "Update full smartPath application destination list",
+    "operationId": "updateFullSmartPathApplicationDestination",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CpeSmpSynPlanFullRequestVO"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CpeSmpSynPlanFullResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "tags": [
+     "CPE Operation API"
+    ],
+    "summary": "UpdateIncrementSmpAppDestination",
+    "description": "Update increment smartPath application destination list",
+    "operationId": "updateIncrementSmartPathApplicationDestination",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CpeSmpSynPlanRequestVO"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CpeSmpSynPlanResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/sharedbox/update": {
+   "post": {
+    "tags": [
+     "Share Box Operation API"
+    ],
+    "summary": "UpdateShareBox",
+    "description": "update share box",
+    "operationId": "updateShareBox",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "param"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "CPE action response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/sharedbox/resultquery": {
+   "post": {
+    "tags": [
+     "Share Box Operation API",
+     "Request Operation API"
+    ],
+    "summary": "QueryShareBoxResult",
+    "description": "Query share box request result",
+    "operationId": "queryShareBoxResult",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "param"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "CPE action response",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ResponseVO"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/sharedbox/delete": {
+   "post": {
+    "tags": [
+     "Share Box Operation API"
+    ],
+    "summary": "DeleteShareBox",
+    "description": "delete share box",
+    "operationId": "deleteShareBox",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "param"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "CPE action response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/sharedbox/add": {
+   "post": {
+    "tags": [
+     "Share Box Operation API"
+    ],
+    "summary": "AddShareBox",
+    "description": "Add share box",
+    "operationId": "addShareBox",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "param"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "CPE action response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/request/resultquery": {
+   "post": {
+    "tags": [
+     "Request Operation API"
+    ],
+    "summary": "QueryRequestResult",
+    "description": "Query request result",
+    "operationId": "queryRequestResult",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "param"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "CPE action response",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ResponseVO"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/nms/perf/tunnelPerf": {
+   "post": {
+    "tags": [
+     "Monitor Operation API"
+    ],
+    "summary": "Query tunnel performance",
+    "description": "Query tunnel performance for a single device.",
+    "operationId": "queryTunnelPerformance",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DevicePerformanceQuery"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Tunnel performance collection result",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/TunnelPerformanceResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/nms/perf/intfPerf": {
+   "post": {
+    "tags": [
+     "Monitor Operation API"
+    ],
+    "summary": "Query interface performance",
+    "description": "Query interface performance for a single device.",
+    "operationId": "queryInterfacePerformance",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DevicePerformanceQuery"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Interface performance collection result",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/InterfacePerformanceResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/nms/perf/dpiPerf": {
+   "post": {
+    "tags": [
+     "Monitor Operation API"
+    ],
+    "summary": "Query DPI performance",
+    "description": "Query DPI performance for a single device.",
+    "operationId": "queryDpiPerformance",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DevicePerformanceQuery"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "DPI performance collection result",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DpiPerformanceResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/nms/perf/devStatus": {
+   "post": {
+    "tags": [
+     "Monitor Operation API"
+    ],
+    "summary": "Query device status",
+    "operationId": "queryDeviceStatus",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DeviceStatusRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Device status",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DeviceStatusResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/nms/perf/devPerf": {
+   "post": {
+    "tags": [
+     "Monitor Operation API"
+    ],
+    "summary": "Query device performance",
+    "description": "Query device performance for a single device.",
+    "operationId": "queryDevicePerformance",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DevicePerformanceQuery"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Device performance collection result",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DevicePerformanceQueryResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/nms/command/devPing": {
+   "post": {
+    "tags": [
+     "Monitor Operation API"
+    ],
+    "summary": "Execute synchronous device ping",
+    "operationId": "executeDevicePing",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DevicePingRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Ping operation result.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/DevicePingResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/internal/requests/{id}/switch-os-type": {
+   "post": {
+    "tags": [
+     "Request Operation API"
+    ],
+    "summary": "SwitchRequestOsType",
+    "description": "switch request os type",
+    "operationId": "switchRequestOsType",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "description": "ID of request to update",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CuSwitchRequestOsTypeVO"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "successful operation",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/IdEntityVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/internal/job/upload/tunnel-perf": {
+   "post": {
+    "tags": [
+     "Job Operation API"
+    ],
+    "summary": "Trigger tunnel performance reporting",
+    "description": "Collects tunnel performance using the configured interval and forwards it through the reporting Feign API.",
+    "operationId": "triggerTunnelPerformanceReporting",
+    "responses": {
+     "200": {
+      "description": "Reporting job triggered"
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/internal/job/upload/intf-perf": {
+   "post": {
+    "tags": [
+     "Job Operation API"
+    ],
+    "summary": "Trigger interface performance reporting",
+    "description": "Collects interface performance using the configured interval and forwards it through the reporting Feign API.",
+    "operationId": "triggerInterfacePerformanceReporting",
+    "responses": {
+     "200": {
+      "description": "Reporting job triggered"
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/internal/job/upload/dpi-perf": {
+   "post": {
+    "tags": [
+     "Job Operation API"
+    ],
+    "summary": "Trigger DPI performance reporting",
+    "description": "Collects DPI performance using the configured interval and forwards it through the reporting Feign API.",
+    "operationId": "triggerDpiPerformanceReporting",
+    "responses": {
+     "200": {
+      "description": "Reporting job triggered"
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/internal/job/upload/dev-perf": {
+   "post": {
+    "tags": [
+     "Job Operation API"
+    ],
+    "summary": "Trigger device performance reporting",
+    "description": "Collects device performance using the configured interval and forwards it through the reporting Feign API.",
+    "operationId": "triggerDevicePerformanceReporting",
+    "responses": {
+     "200": {
+      "description": "Reporting job triggered"
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/internal/job/syn-service/logs": {
+   "post": {
+    "tags": [
+     "Job Operation API"
+    ],
+    "summary": "HandleSynServiceTask",
+    "description": "handle SynService request log",
+    "operationId": "handleSynServiceTask",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/internal/job/syn-plan/logs": {
+   "post": {
+    "tags": [
+     "Job Operation API"
+    ],
+    "summary": "HandleSynPlanTask",
+    "description": "handle SynPlan request log",
+    "operationId": "handleSynPlanTask",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/internal/job/share-box/logs": {
+   "post": {
+    "tags": [
+     "Job Operation API"
+    ],
+    "summary": "HandleShareBoxTask",
+    "description": "handle share box (shared CPE) request log",
+    "operationId": "handleShareBoxTask",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/internal/job/cross-border/logs": {
+   "post": {
+    "tags": [
+     "Job Operation API"
+    ],
+    "summary": "HandleCrossBorderTask",
+    "description": "handle cross border request log",
+    "operationId": "handleCrossBorderTask",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/internal/job/access/logs": {
+   "post": {
+    "tags": [
+     "Job Operation API"
+    ],
+    "summary": "HandleAccessTask",
+    "description": "handle access request log",
+    "operationId": "handleAccessTask",
+    "responses": {
+     "200": {
+      "description": "OK"
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/gwpop/query": {
+   "post": {
+    "tags": [
+     "GW Operation API"
+    ],
+    "summary": "QueryPop",
+    "description": "Query pop",
+    "operationId": "queryPop",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "param"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Pop action response",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ResponseVO"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/gwcust/update": {
+   "post": {
+    "tags": [
+     "GW Operation API"
+    ],
+    "summary": "UpdateGW",
+    "description": "Update GW",
+    "operationId": "updateGw",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "param"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "GW action response",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/CommonResponseVO"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CommonResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/gwcust/query": {
+   "post": {
+    "tags": [
+     "GW Operation API"
+    ],
+    "summary": "QueryGW",
+    "description": "Query GW",
+    "operationId": "queryGw",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "param"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "GW action response",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/CommonResponseVO"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CommonResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/gwcust/delete": {
+   "post": {
+    "tags": [
+     "GW Operation API"
+    ],
+    "summary": "DeleteGW",
+    "description": "Delete GW",
+    "operationId": "deleteGw",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "param"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "GW action response",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/CommonResponseVO"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CommonResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/gwcust/add": {
+   "post": {
+    "tags": [
+     "GW Operation API"
+    ],
+    "summary": "AddGW",
+    "description": "Add GW",
+    "operationId": "addGw",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "param"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "GW action response",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/CommonResponseVO"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CommonResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/cloudgwcust/update": {
+   "post": {
+    "tags": [
+     "Cloud GW Operation API"
+    ],
+    "summary": "UpdateCloudGW",
+    "description": "Update cloud GW",
+    "operationId": "updateCloudGw",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "param"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Cloud GW action response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CommonResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/cloudgwcust/query": {
+   "post": {
+    "tags": [
+     "Cloud GW Operation API"
+    ],
+    "summary": "QueryCloudGW",
+    "description": "Query cloud GW",
+    "operationId": "queryCloudGw",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "param"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Cloud GW action response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CommonResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/cloudgwcust/delete": {
+   "post": {
+    "tags": [
+     "Cloud GW Operation API"
+    ],
+    "summary": "DeleteCloudGW",
+    "description": "Delete cloud GW",
+    "operationId": "deleteCloudGw",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "param"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Cloud GW action response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CommonResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/cloudgwcust/add": {
+   "post": {
+    "tags": [
+     "Cloud GW Operation API"
+    ],
+    "summary": "AddCloudGW",
+    "description": "Add cloud GW",
+    "operationId": "addCloudGW",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "param"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Cloud GW action response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CommonResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/cbrequest/resultquery": {
+   "post": {
+    "tags": [
+     "Request Operation API"
+    ],
+    "summary": "QueryCrossBoardRequestResult",
+    "description": "Query cross board request result",
+    "operationId": "queryCrossBoardRequestResult",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "param"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "CPE action response",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ResponseVO"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "*/*": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/cbgwcust/delete": {
+   "post": {
+    "tags": [
+     "Cross Border GW Operation API"
+    ],
+    "summary": "DeleteCrossBorderGW",
+    "description": "Delete Cross Border GW",
+    "operationId": "deleteCrossBorderGw",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "param"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Cross Border GW action response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CommonResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/cbgwcust/add": {
+   "post": {
+    "tags": [
+     "Cross Border GW Operation API"
+    ],
+    "summary": "AddCrossBorderGW",
+    "description": "Add Cross Border GW",
+    "operationId": "addCrossBorderGW",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "param"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "Cross Border GW action response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CommonResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/cbaccessbox/update": {
+   "post": {
+    "tags": [
+     "Cross Border Operation API"
+    ],
+    "summary": "UpdateCrossBorderCPE",
+    "description": "update cross border CPE",
+    "operationId": "updateCrossBorderCPE",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "param"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "CPE action response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/cbaccessbox/delete": {
+   "post": {
+    "tags": [
+     "Cross Border Operation API"
+    ],
+    "summary": "DeleteCrossBorderCPE",
+    "description": "delete cross border CPE",
+    "operationId": "deleteCrossBorderCPE",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "param"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "CPE action response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/cbaccessbox/add": {
+   "post": {
+    "tags": [
+     "Cross Border Operation API"
+    ],
+    "summary": "AddCrossBorderCPE",
+    "description": "Add cross border CPE",
+    "operationId": "addCrossBorderCPE",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "param"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "CPE action response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/accessbox/update": {
+   "post": {
+    "tags": [
+     "CPE Operation API"
+    ],
+    "summary": "UpdateCPE",
+    "description": "Update CPE",
+    "operationId": "updateCPE",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "param"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "CPE action response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/accessbox/query": {
+   "post": {
+    "tags": [
+     "CPE Operation API"
+    ],
+    "summary": "QueryCPE",
+    "description": "Query CPE",
+    "operationId": "queryCPE",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "param"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "CPE action response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/accessbox/delete": {
+   "post": {
+    "tags": [
+     "CPE Operation API"
+    ],
+    "summary": "DeleteCPE",
+    "description": "delete CPE",
+    "operationId": "deleteCPE",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "param"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "CPE action response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/accessbox/add": {
+   "post": {
+    "tags": [
+     "CPE Operation API"
+    ],
+    "summary": "AddCPE",
+    "description": "Add CPE",
+    "operationId": "addCPE",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "description": "param"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "description": "CPE action response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResponseVO"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/enetxus/cu-sdwan/v2/internal/requests": {
+   "get": {
+    "tags": [
+     "Request Operation API"
+    ],
+    "summary": "ListRequest",
+    "description": "Get a list of all request info",
+    "operationId": "listRequest",
+    "parameters": [
+     {
+      "name": "pageNum",
+      "in": "query",
+      "description": "Page num",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer",
+       "format": "int32"
+      }
+     },
+     {
+      "name": "pageSize",
+      "in": "query",
+      "description": "Page size",
+      "required": false,
+      "schema": {
+       "minimum": 1,
+       "type": "integer",
+       "format": "int32"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "description": "Query information, include object ID or name",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "description": "Sort field",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "order",
+      "in": "query",
+      "description": "Order",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "requestId",
+      "in": "query",
+      "description": "Request ID filter",
+      "required": false,
+      "schema": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Get interface tunnel list successfully",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CuRequestList"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Bad request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BadRequestResponse"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Unauthorized request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/UnauthorizedResponse"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "Forbidden request",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForbiddenResponse"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "CpeSmpPcRespDataVO": {
+    "type": "object",
+    "properties": {
+     "cpeList": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CpeSmpPcRespVO"
+      }
+     }
+    }
+   },
+   "CpeSmpPcRespVO": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "cpeSerNum": {
+      "type": "string"
+     },
+     "msg": {
+      "type": "string"
+     },
+     "pcList": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/PcCfgResponseVO"
+      }
+     },
+     "vpnId": {
+      "type": "string"
+     }
+    }
+   },
+   "CpeSmpPcResponseVO": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "msg": {
+      "type": "string"
+     },
+     "requestId": {
+      "type": "string"
+     },
+     "data": {
+      "$ref": "#/components/schemas/CpeSmpPcRespDataVO"
+     }
+    }
+   },
+   "PcCfgResponseVO": {
+    "type": "object",
+    "properties": {
+     "change": {
+      "type": "boolean"
+     },
+     "code": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "msg": {
+      "type": "string"
+     },
+     "pcIp": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     }
+    }
+   },
+   "BadRequestResponse": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "integer",
+      "format": "int32",
+      "example": 400
+     },
+     "message": {
+      "type": "string",
+      "description": "This is the error message",
+      "example": "Bad Request"
+     }
+    }
+   },
+   "UnauthorizedResponse": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "integer",
+      "format": "int32",
+      "example": 401
+     },
+     "message": {
+      "type": "string",
+      "description": "This is the error message",
+      "example": "Unauthorized"
+     }
+    }
+   },
+   "ForbiddenResponse": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "integer",
+      "format": "int32",
+      "example": 403
+     },
+     "message": {
+      "type": "string",
+      "description": "This is the error message",
+      "example": "Forbidden"
+     }
+    }
+   },
+   "CpePcCfgRequestVO": {
+    "required": [
+     "cpeSerNum",
+     "pcList",
+     "vpnId"
+    ],
+    "type": "object",
+    "properties": {
+     "cpeSerNum": {
+      "type": "string"
+     },
+     "pcList": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/PcCfgRequestVO"
+      }
+     },
+     "vpnId": {
+      "type": "string"
+     }
+    }
+   },
+   "CpeSmpPcRequestVO": {
+    "required": [
+     "cpeList"
+    ],
+    "type": "object",
+    "properties": {
+     "cpeList": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CpePcCfgRequestVO"
+      }
+     }
+    },
+    "description": "request"
+   },
+   "PcCfgRequestVO": {
+    "required": [
+     "change",
+     "pcIp",
+     "status"
+    ],
+    "type": "object",
+    "properties": {
+     "pcIp": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     },
+     "change": {
+      "type": "boolean"
+     },
+     "tunnel": {
+      "type": "string"
+     }
+    }
+   },
+   "CpeSmpPlanFullDomainRespVO": {
+    "type": "object",
+    "properties": {
+     "domainName": {
+      "type": "string"
+     },
+     "srcIpList": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CpeSmpSrcCfgResponseVO"
+      }
+     }
+    }
+   },
+   "CpeSmpPlanRespVO": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "msg": {
+      "type": "string"
+     },
+     "cpeSerNum": {
+      "type": "string"
+     },
+     "domainList": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CpeSmpPlanFullDomainRespVO"
+      }
+     }
+    }
+   },
+   "CpeSmpSrcCfgResponseVO": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "msg": {
+      "type": "string"
+     },
+     "srcIp": {
+      "type": "string"
+     }
+    }
+   },
+   "CpeSmpSynPlanFullRespDataVO": {
+    "type": "object",
+    "properties": {
+     "cpeList": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CpeSmpPlanRespVO"
+      }
+     }
+    }
+   },
+   "CpeSmpSynPlanFullResponseVO": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "msg": {
+      "type": "string"
+     },
+     "requestId": {
+      "type": "string"
+     },
+     "data": {
+      "$ref": "#/components/schemas/CpeSmpSynPlanFullRespDataVO"
+     }
+    }
+   },
+   "CpeSmpSynPlanFullCfgRequestVO": {
+    "required": [
+     "cpeSerNum"
+    ],
+    "type": "object",
+    "properties": {
+     "cpeSerNum": {
+      "type": "string"
+     },
+     "domainList": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CpeSmpSynPlanFullDomainCfgRequestVO"
+      }
+     }
+    }
+   },
+   "CpeSmpSynPlanFullDomainCfgRequestVO": {
+    "type": "object",
+    "properties": {
+     "domainName": {
+      "type": "string"
+     },
+     "srcIpList": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CpeSrcCfgRequestVO"
+      }
+     }
+    }
+   },
+   "CpeSmpSynPlanFullRequestVO": {
+    "required": [
+     "cpeList"
+    ],
+    "type": "object",
+    "properties": {
+     "cpeList": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CpeSmpSynPlanFullCfgRequestVO"
+      }
+     }
+    },
+    "description": "request"
+   },
+   "CpeSrcCfgRequestVO": {
+    "required": [
+     "srcIp"
+    ],
+    "type": "object",
+    "properties": {
+     "srcIp": {
+      "type": "string"
+     }
+    }
+   },
+   "IdEntityVO": {
+    "required": [
+     "id"
+    ],
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "This is the id of object"
+     }
+    }
+   },
+   "CuRequestVO": {
+    "type": "object",
+    "properties": {
+     "createdBy": {
+      "maxLength": 36,
+      "minLength": 0,
+      "pattern": "^$|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+      "type": "string",
+      "description": "This is the UUID of the object",
+      "example": "159ad7d1-6b1c-aa69-97c2-e9ed1d65b6a2"
+     },
+     "createdTime": {
+      "type": "string",
+      "description": "This is the time of the operation",
+      "format": "date-time",
+      "example": "2025-06-09T08:00:00Z"
+     },
+     "updatedBy": {
+      "maxLength": 36,
+      "minLength": 0,
+      "pattern": "^$|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+      "type": "string",
+      "description": "This is the UUID of the object",
+      "example": "159ad7d1-6b1c-aa69-97c2-e9ed1d65b6a2"
+     },
+     "updatedTime": {
+      "type": "string",
+      "description": "This is the time of the operation",
+      "format": "date-time",
+      "example": "2025-06-09T08:00:00Z"
+     },
+     "additionalInfo": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string",
+       "description": "Additional information as key-value pairs"
+      },
+      "description": "Additional information as key-value pairs"
+     },
+     "id": {
+      "maxLength": 36,
+      "minLength": 0,
+      "pattern": "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+      "type": "string",
+      "description": "This is the UUID of the object",
+      "example": "159ad7d1-6b1c-aa69-97c2-e9ed1d65b6a2"
+     },
+     "bizType": {
+      "type": "integer",
+      "description": "This is the type of the request, 1:GW 2:CPE",
+      "format": "int32"
+     },
+     "requestId": {
+      "type": "string",
+      "description": "This is the request ID"
+     },
+     "bizCode": {
+      "type": "string",
+      "description": "This is the code of the request"
+     },
+     "subAction": {
+      "type": "string",
+      "description": "This is the sub action of the request"
+     },
+     "objectId": {
+      "type": "string",
+      "description": "This is the object ID of the request"
+     },
+     "requestParam": {
+      "type": "string",
+      "description": "This is the request parameter of the request"
+     },
+     "requestPubInfo": {
+      "type": "string",
+      "description": "This is the request public information of the request"
+     },
+     "taskInfo": {
+      "type": "string",
+      "description": "This is the task information of the request"
+     },
+     "taskIdList": {
+      "type": "array",
+      "description": "This is the ids of task",
+      "items": {
+       "type": "string",
+       "description": "This is the ids of task"
+      }
+     },
+     "description": {
+      "maxLength": 100,
+      "minLength": 0,
+      "type": "string",
+      "description": "Description"
+     },
+     "status": {
+      "type": "integer",
+      "description": "This is the status of the request 0: Processing 1: Completed successfully 2: Completed with failure 3: Incomplete failure",
+      "format": "int32"
+     }
+    },
+    "description": "This is the data of the current page"
+   },
+   "CommonResponseVO": {
+    "type": "object",
+    "properties": {
+     "ErrorInfo": {
+      "type": "object"
+     },
+     "RetInfo": {
+      "type": "object"
+     }
+    }
+   },
+   "ResponseVO": {
+    "type": "object",
+    "properties": {
+     "Response": {
+      "$ref": "#/components/schemas/CommonResponseVO"
+     }
+    }
+   },
+   "DeviceStatusResponseInfo": {
+    "type": "object",
+    "properties": {
+     "devIP": {
+      "type": "string"
+     },
+     "retStatus": {
+      "type": "integer",
+      "description": "0 success, 1 error",
+      "format": "int32",
+      "example": 0
+     }
+    }
+   },
+   "TunnelPerformanceResponse": {
+    "type": "object",
+    "properties": {
+     "Response": {
+      "$ref": "#/components/schemas/TunnelPerformanceResponseBody"
+     }
+    },
+    "description": "PDF V1.5 section 5.3.4 marks the tunnel collection operation as not yet implemented."
+   },
+   "TunnelPerformanceResponseBody": {
+    "type": "object",
+    "properties": {
+     "ErrorInfo": {
+      "$ref": "#/components/schemas/DeviceStatusResponseInfo"
+     },
+     "RetInfo": {
+      "$ref": "#/components/schemas/TunnelPerformanceResponseBodyRetInfo"
+     }
+    }
+   },
+   "TunnelPerformanceResponseBodyRetInfo": {
+    "type": "object"
+   },
+   "DevicePerformanceQuery": {
+    "type": "object",
+    "properties": {
+     "Request": {
+      "$ref": "#/components/schemas/DevicePerformanceQueryRequest"
+     }
+    },
+    "description": "param"
+   },
+   "DevicePerformanceQueryParams": {
+    "type": "object",
+    "properties": {
+     "devIP": {
+      "type": "string",
+      "description": "Device management IP (System-IP)"
+     }
+    }
+   },
+   "DevicePerformanceQueryRequest": {
+    "type": "object",
+    "properties": {
+     "BusiCode": {
+      "type": "string"
+     },
+     "BusiParams": {
+      "$ref": "#/components/schemas/DevicePerformanceQueryParams"
+     }
+    }
+   },
+   "InterfacePerformanceResponse": {
+    "type": "object",
+    "properties": {
+     "Response": {
+      "$ref": "#/components/schemas/InterfacePerformanceResponseBody"
+     }
+    },
+    "description": "PDF V1.5 section 5.3.3 marks the interface collection operation as not yet implemented."
+   },
+   "InterfacePerformanceResponseBody": {
+    "type": "object",
+    "properties": {
+     "ErrorInfo": {
+      "$ref": "#/components/schemas/DeviceStatusResponseInfo"
+     },
+     "RetInfo": {
+      "$ref": "#/components/schemas/InterfacePerformanceResponseBodyRetInfo"
+     }
+    }
+   },
+   "InterfacePerformanceResponseBodyRetInfo": {
+    "type": "object"
+   },
+   "DpiPerformanceResponse": {
+    "type": "object",
+    "properties": {
+     "Response": {
+      "$ref": "#/components/schemas/DpiPerformanceResponseBody"
+     }
+    },
+    "description": "PDF V1.5 section 5.3.5 marks the application recognition collection operation as not yet implemented."
+   },
+   "DpiPerformanceResponseBody": {
+    "type": "object",
+    "properties": {
+     "ErrorInfo": {
+      "$ref": "#/components/schemas/DeviceStatusResponseInfo"
+     },
+     "RetInfo": {
+      "$ref": "#/components/schemas/DpiPerformanceResponseBodyRetInfo"
+     }
+    }
+   },
+   "DpiPerformanceResponseBodyRetInfo": {
+    "type": "object"
+   },
+   "DeviceStatusResponse": {
+    "type": "object",
+    "properties": {
+     "Response": {
+      "$ref": "#/components/schemas/DeviceStatusResponseBody"
+     }
+    }
+   },
+   "DeviceStatusResponseBody": {
+    "type": "object",
+    "properties": {
+     "ErrorInfo": {
+      "$ref": "#/components/schemas/DeviceStatusResponseInfo"
+     },
+     "RetInfo": {
+      "$ref": "#/components/schemas/DeviceStatusResponseBodyRetInfo"
+     }
+    }
+   },
+   "DeviceStatusResponseBodyRetInfo": {
+    "type": "object"
+   },
+   "DeviceStatusQueryParams": {
+    "type": "object",
+    "properties": {
+     "devIP": {
+      "type": "string"
+     },
+     "serNum": {
+      "type": "string"
+     }
+    },
+    "description": "Provide devIP or serNum. If devIP cannot locate a device, use serNum."
+   },
+   "DeviceStatusRequest": {
+    "type": "object",
+    "properties": {
+     "Request": {
+      "$ref": "#/components/schemas/DeviceStatusRequestRequest"
+     }
+    },
+    "description": "param"
+   },
+   "DeviceStatusRequestRequest": {
+    "type": "object",
+    "properties": {
+     "BusiCode": {
+      "type": "string",
+      "example": "IO_nmsDevStat"
+     },
+     "BusiParams": {
+      "$ref": "#/components/schemas/DeviceStatusQueryParams"
+     }
+    }
+   },
+   "DevicePerformanceQueryResponse": {
+    "type": "object",
+    "properties": {
+     "Response": {
+      "$ref": "#/components/schemas/DevicePerformanceQueryResponseBody"
+     }
+    }
+   },
+   "DevicePerformanceQueryResponseBody": {
+    "type": "object",
+    "properties": {
+     "ErrorInfo": {
+      "$ref": "#/components/schemas/DeviceStatusResponseInfo"
+     },
+     "RetInfo": {
+      "$ref": "#/components/schemas/DevicePerformanceQueryResponseBodyRetInfo"
+     }
+    }
+   },
+   "DevicePerformanceQueryResponseBodyRetInfo": {
+    "type": "object"
+   },
+   "DevicePingResponse": {
+    "type": "object",
+    "properties": {
+     "ErrorInfo": {
+      "$ref": "#/components/schemas/DevicePingStatus"
+     },
+     "RetInfo": {
+      "$ref": "#/components/schemas/DevicePingResponseRetInfo"
+     }
+    }
+   },
+   "DevicePingResponseRetInfo": {
+    "type": "object"
+   },
+   "DevicePingStatus": {
+    "type": "object",
+    "properties": {
+     "devIP": {
+      "type": "string"
+     },
+     "custVPNID": {
+      "type": "string"
+     },
+     "destIP": {
+      "type": "string"
+     },
+     "retStatus": {
+      "type": "integer",
+      "format": "int32"
+     }
+    }
+   },
+   "DevicePingRequest": {
+    "type": "object",
+    "properties": {
+     "Request": {
+      "$ref": "#/components/schemas/DevicePingRequestRequest"
+     }
+    },
+    "description": "param"
+   },
+   "DevicePingRequestRequest": {
+    "type": "object",
+    "properties": {
+     "BusiCode": {
+      "type": "string",
+      "example": "IO_nmsDevPing"
+     },
+     "BusiParams": {
+      "$ref": "#/components/schemas/LegacyDevicePingParams"
+     }
+    }
+   },
+   "LegacyDevicePingParams": {
+    "type": "object",
+    "properties": {
+     "devIP": {
+      "maxLength": 30,
+      "minLength": 1,
+      "type": "string"
+     },
+     "custVPNID": {
+      "maxLength": 4,
+      "minLength": 1,
+      "type": "string"
+     },
+     "sourceIntf": {
+      "maxLength": 30,
+      "minLength": 1,
+      "type": "string"
+     },
+     "destIP": {
+      "maxLength": 30,
+      "minLength": 1,
+      "type": "string"
+     },
+     "packetNum": {
+      "maximum": 100,
+      "minimum": 5,
+      "type": "integer",
+      "format": "int32"
+     },
+     "packetSize": {
+      "maximum": 512,
+      "minimum": 32,
+      "type": "integer",
+      "format": "int32"
+     }
+    }
+   },
+   "CuSwitchRequestOsTypeVO": {
+    "required": [
+     "osType"
+    ],
+    "type": "object",
+    "properties": {
+     "osType": {
+      "type": "string",
+      "enum": [
+       "eNetOS",
+       "eNetLite",
+       "Others"
+      ]
+     }
+    },
+    "description": "Switch request parameters"
+   },
+   "CpeSmpDomainRespVO": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "msg": {
+      "type": "string"
+     },
+     "domainName": {
+      "type": "string"
+     },
+     "action": {
+      "type": "string"
+     }
+    }
+   },
+   "CpeSmpSrcRespVO": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "cpeSerNum": {
+      "type": "string"
+     },
+     "msg": {
+      "type": "string"
+     },
+     "srcIpList": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CpeSmpSrcCfgResponseVO"
+      }
+     }
+    }
+   },
+   "CpeSmpSynPlanRespDataVO": {
+    "type": "object",
+    "properties": {
+     "cpeList": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CpeSmpSrcRespVO"
+      }
+     },
+     "domainList": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CpeSmpDomainRespVO"
+      }
+     }
+    }
+   },
+   "CpeSmpSynPlanResponseVO": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "integer",
+      "format": "int32"
+     },
+     "msg": {
+      "type": "string"
+     },
+     "requestId": {
+      "type": "string"
+     },
+     "data": {
+      "$ref": "#/components/schemas/CpeSmpSynPlanRespDataVO"
+     }
+    }
+   },
+   "CpeDomainCfgRequestVO": {
+    "required": [
+     "action",
+     "domainName"
+    ],
+    "type": "object",
+    "properties": {
+     "domainName": {
+      "type": "string"
+     },
+     "action": {
+      "type": "string",
+      "description": "add or delete"
+     }
+    }
+   },
+   "CpeSmpSynPlanCfgRequestVO": {
+    "required": [
+     "cpeSerNum",
+     "srcIpList"
+    ],
+    "type": "object",
+    "properties": {
+     "cpeSerNum": {
+      "type": "string"
+     },
+     "srcIpList": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CpeSrcCfgRequestVO"
+      }
+     }
+    }
+   },
+   "CpeSmpSynPlanRequestVO": {
+    "required": [
+     "cpeList",
+     "domainList"
+    ],
+    "type": "object",
+    "properties": {
+     "cpeList": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CpeSmpSynPlanCfgRequestVO"
+      }
+     },
+     "domainList": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/CpeDomainCfgRequestVO"
+      }
+     }
+    },
+    "description": "request"
+   },
+   "CuRequestList": {
+    "type": "object",
+    "properties": {
+     "total": {
+      "type": "integer",
+      "description": "This is the total number of rows",
+      "format": "int32"
+     },
+     "rows": {
+      "type": "array",
+      "description": "This is the data of the current page",
+      "items": {
+       "$ref": "#/components/schemas/CuRequestVO"
+      }
+     }
+    }
+   }
+  }
+ }
+}

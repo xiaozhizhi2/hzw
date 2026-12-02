@@ -1,0 +1,1684 @@
+﻿python.exe : 2026-11-30 17:31:41,169 paramiko.transport INFO     Connected (version 2.0, client OpenSSH_9.2p1)
+所在位置 行:1 字符: 72
++ ... mate_test'; & '.\.venv\Scripts\python.exe' device_to_enrolled.py --de ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (2026-11-30 17:3... OpenSSH_9.2p1):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+2026-11-30 17:31:41,682 paramiko.transport INFO     Authentication (password) successful!
+origin result Welcome to
+
+        _   __     __  ____  _____
+
+  ___  / | / /__  / /_/ __ \/ ___/
+
+ / _ \/  |/ / _ \/ __/ / / /\__ \ 
+
+/  __/ /|  /  __/ /_/ /_/ /___/ / 
+
+\___/_/ |_/\___/\__/\____//____/  
+
+                                  
+
+
+
+configure
+
+configure
+
+set system static-host-mapping host-name enetmanager-test.cbccom.cn inet '172.16.30.171'
+
+set system static-host-mapping host-name gr-test.cbccom.cn inet '172.16.30.170'
+
+enet@CBCECR:~$ configure
+
+set system static-host-mapping host-name sw-repo.cbctech.com inet '172.17.9.191'
+
+set system static-host-mapping host-name enetmanager-dev.cbccom.cn inet '172.17.9.192'
+
+set system static-host-mapping host-name gr-dev.cbccom.cn inet '172.17.9.191'
+
+commit;save;exit
+
+[edit]
+
+
+enet@CBCECR# set system static-host-mapping host-name enetmanager-test.cbccom.cn 
+ inet '172.16.30.171'
+
+[edit]
+
+
+enet@CBCECR# set system static-host-mapping host-name gr-test.cbccom.cn inet '17 
+2.16.30.170'
+
+[edit]
+
+
+enet@CBCECR# set system static-host-mapping host-name sw-repo.cbctech.com inet ' 
+172.17.9.191'
+
+[edit]
+
+
+enet@CBCECR# set system static-host-mapping host-name enetmanager-dev.cbccom.cn  
+inet '172.17.9.192'
+
+[edit]
+
+
+enet@CBCECR# set system static-host-mapping host-name gr-dev.cbccom.cn inet '172 
+.17.9.191'
+
+ origin result end
+Execute cmd: sudo ztp -o setstate -a initial
+Execute cmd result: OK: ZTP state-machine is rotated to "initial".
+
+End of ZTP operation. Press enter or Ctrl-C to break and continue.
+
+
+Execute cmd: sudo ztp -o setpsn -n 0SCTS6DZ2WPBG
+Execute cmd result: Updating inventory cache...
+
+Persistent SN is set.
+
+End of ZTP operation. Press enter or Ctrl-C to break and continue.
+
+
+Execute cmd: sudo yes Y| sudo ztp -o deldk
+Execute cmd result: Warning: Deletion of device key file will force device to disconnect home controller and evolve to "initial" state.
+
+
+OK: Device key file is removed and auto_ztp job is stopped. Generate or set a new key in order that device can re-connect to home controller.
+
+
+End of ZTP operation. Press enter or Ctrl-C to break and continue.
+
+
+
+Execute cmd: sudo ztp -o setdk -a activation:e899cf0301ded15bb239d42a03a271f60a0a11cf
+Execute cmd result: OK: Set device key to activation:e899cf0301ded15bb239d42a03a271f60a0a11cf
+
+Info: auto_ztp is enabled as background job.
+
+End of ZTP operation. Press enter or Ctrl-C to break and continue.
+
+
+Execute cmd: sudo ztp -S
+Execute cmd result:  + Device SN:           0SCTS6DZ2WPBG
+
+ + Device Key:          activation:e899cf0301ded15bb239d42a03a271f60a0a11cf
+
+ + ZTP State:           initial
+
+ + Global-Register URL: https://gr.enetxus.net
+
+ + Home-Manager URL:    <not set>
+
+ + Home-Controller connection Info:<not set>
+
+
+Execute cmd: sudo yes Y| sudo ztp -o delgr
+Execute cmd result: Warning: Deletion of root URL of Global-Register will force device to disconnect home controller and fallback to STMS connections.
+
+
+Info: auto_ztp backgroud job is stopped.
+
+
+OK: Root URL of Global Register is removed. You can fallback to STMS connections via 'ztp -o ztp'.
+
+
+End of ZTP operation. Press enter or Ctrl-C to break and continue.
+
+
+
+Execute cmd: sudo ztp -o setgr -a https://gr-test.cbccom.cn
+Execute cmd result: OK: Root URL of Global Register is set.
+
+Info: auto_ztp is enabled/reneabled.
+
+End of ZTP operation. Press enter or Ctrl-C to break and continue.
+
+
+Execute cmd: sudo ztp -o auto_ztp -v
+Execute cmd result: Info: trying to update/insall required DEBs...
+
+Info: Using SW repository https://sw-repo.cbctech.com...
+
+Info: Succeeded to get package device type based metadata.
+
+Info: Downloading enet-depm-1.0.9-x86_64.deb from https://sw-repo.cbctech.com...
+
+Info: Succeeded to download enet-depm-1.0.9-x86_64.deb.
+
+Info: Installing enet-depm-1.0.9-x86_64.deb...
+
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 83575 files and directories currently installed.)
+
+Preparing to unpack .../enet-depm-1.0.9-x86_64.deb ...
+
+Unpacking enet-depm (1.0.9) over (1.0.2) ...
+
+Setting up enet-depm (1.0.9) ...
+
+depm is successfully installed.
+
+Info: Succeeded to install enet-depm-1.0.9-x86_64.deb.
+
+Info: Downloading enet-homelinker-1.0.9-x86_64.deb from https://sw-repo.cbctech.com...
+
+Info: Succeeded to download enet-homelinker-1.0.9-x86_64.deb.
+
+Info: Installing enet-homelinker-1.0.9-x86_64.deb...
+
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 83574 files and directories currently installed.)
+
+Preparing to unpack .../enet-homelinker-1.0.9-x86_64.deb ...
+
+preinst [INFO] enet-homelinker is supported on kernel version 6.6.79.
+
+Unpacking enet-homelinker (1.0.9+2844800) over (1.0.2+5c1111f) ...
+
+postrm [INFO] Nothing to do for upgrade...
+
+Setting up enet-homelinker (1.0.9+2844800) ...
+
+postinst [INFO] script triggered by action configure.
+
+postinst [INFO] marking restart required...
+
+postinst [INFO] enet-homelinker is successfully installed.
+
+Info: Succeeded to install enet-homelinker-1.0.9-x86_64.deb.
+
+Info: Downloading enet-inventory-1.1.5-x86_64.deb from https://sw-repo.cbctech.com...
+
+Info: Succeeded to download enet-inventory-1.1.5-x86_64.deb.
+
+Info: Installing enet-inventory-1.1.5-x86_64.deb...
+
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 83574 files and directories currently installed.)
+
+Preparing to unpack .../enet-inventory-1.1.5-x86_64.deb ...
+
+Unpacking enet-inventory (1.1.5+f4eb243) over (1.1.0+d4c2674) ...
+
+Setting up enet-inventory (1.1.5+f4eb243) ...
+
+Start to install enet inventory ......
+
+Installed enet-inventory.
+
+Remove cached uname_result.
+
+postinst:[INFO] upgrade softdog tool.
+
+postinst:[INFO] upgrade keepalive tool.
+
+Info: Succeeded to install enet-inventory-1.1.5-x86_64.deb.
+
+Info: Downloading enet-configd-1.1.2-x86_64.deb from https://sw-repo.cbctech.com...
+
+Info: Succeeded to download enet-configd-1.1.2-x86_64.deb.
+
+Info: Installing enet-configd-1.1.2-x86_64.deb...
+
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 83575 files and directories currently installed.)
+
+Preparing to unpack .../enet-configd-1.1.2-x86_64.deb ...
+
+preinst [INFO] kernel version checking OK: 6.6.79.
+
+Unpacking enet-configd (1.1.2+a3af310) over (1.0.2+75e5d65) ...
+
+postrm [INFO] Nothing to do for upgrade...
+
+Setting up enet-configd (1.1.2+a3af310) ...
+
+postinst [INFO] action configure starts...
+
+postinst [INFO] create directory for cli patches
+
+postinst [INFO] mark configd as to be restarted...
+
+postinst [INFO] enet-configd is successfully installed.
+
+Info: Succeeded to install enet-configd-1.1.2-x86_64.deb.
+
+Info: Downloading ztp-1.1.7-x86_64.deb from https://sw-repo.cbctech.com...
+
+Info: Succeeded to download ztp-1.1.7-x86_64.deb.
+
+Info: Installing ztp-1.1.7-x86_64.deb...
+
+Warning: Failed to install ztp-1.1.7-x86_64.deb. Please try it later.
+
+Info: Downloading enetroutemanager-2.0.5-x86_64.deb from https://sw-repo.cbctech.com...
+
+Info: Succeeded to download enetroutemanager-2.0.5-x86_64.deb.
+
+Info: Installing enetroutemanager-2.0.5-x86_64.deb...
+
+Warning: Failed to install enetroutemanager-2.0.5-x86_64.deb. Please try it later.
+
+Debug: Generated totp and masked SN:
+
+  - Timestamp and dividen: 1796031129 => 20787
+
+  - Device SN:             0SCTS6DZ2WPBG
+
+  - Device Key Type:       activation
+
+  - Device Key Value:      e899cf0301ded15bb239d42a03a271f60a0a11cf
+
+  - Device SN Hashed:      c952410c55d07dfcfa2e46ca1e414fecd58bdb4d
+
+  - AES SALT:              76697665204c41206362635465636821
+
+  - AES KEY(TOTP):         4feb8ced9e8632672491e2c5820704dd137d9f625897bba5328cc385dc58ae76
+
+  - AES INPUT (masked SN): 21cb8e0f540eaca7481792e01de33e1adf81ca82
+
+  - AES OUTPUT(encrypted): JI7amOxz43dVk2yAZZWBFMOGoGHxz4YW0lEbeSeTnbltsFu01XiM/N5Ycg+ZRFWT
+
+Debug: curl  -v -k -s -X POST https://gr-test.cbccom.cn/v2/ztp/devices/0SCTS6DZ2WPBG/activate -H 'Content-Type: application/json' -d '{"keyType":"activation", "encryptedKey":"JI7amOxz43dVk2yAZZWBFMOGoGHxz4YW0lEbeSeTnbltsFu01XiM/N5Ycg+ZRFWT", "timestamp":1796031129, "salt":"76697665204c41206362635465636821", "ztpVersion":"1.1.4"}'
+
+*   Trying 172.16.30.170:443...
+
+* Connected to gr-test.cbccom.cn (172.16.30.170) port 443 (#0)
+
+* ALPN: offers h2,http/1.1
+
+} [5 bytes data]
+
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+
+} [512 bytes data]
+
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+
+{ [112 bytes data]
+
+* TLSv1.2 (IN), TLS handshake, Certificate (11):
+
+{ [970 bytes data]
+
+* TLSv1.2 (IN), TLS handshake, Server key exchange (12):
+
+{ [300 bytes data]
+
+* TLSv1.2 (IN), TLS handshake, Request CERT (13):
+
+{ [251 bytes data]
+
+* TLSv1.2 (IN), TLS handshake, Server finished (14):
+
+{ [4 bytes data]
+
+* TLSv1.2 (OUT), TLS handshake, Certificate (11):
+
+} [7 bytes data]
+
+* TLSv1.2 (OUT), TLS handshake, Client key exchange (16):
+
+} [37 bytes data]
+
+* TLSv1.2 (OUT), TLS change cipher, Change cipher spec (1):
+
+} [1 bytes data]
+
+* TLSv1.2 (OUT), TLS handshake, Finished (20):
+
+} [16 bytes data]
+
+* TLSv1.2 (IN), TLS handshake, Finished (20):
+
+{ [16 bytes data]
+
+* SSL connection using TLSv1.2 / ECDHE-RSA-AES256-GCM-SHA384
+
+* ALPN: server accepted http/1.1
+
+* Server certificate:
+
+*  subject: C=CN; ST=Shanghai; O=CBCTech; OU=GR; CN=gr-test.cbccom.cn
+
+*  start date: Jun 25 07:12:00 2025 GMT
+
+*  expire date: Jun 13 07:12:00 2075 GMT
+
+*  issuer: C=CN; ST=Shanghai; O=CBCTech; OU=GR; CN=CBC_Intermediate_CA
+
+*  SSL certificate verify result: unable to get local issuer certificate (20), continuing anyway.
+
+* using HTTP/1.1
+
+} [5 bytes data]
+
+> POST /v2/ztp/devices/0SCTS6DZ2WPBG/activate HTTP/1.1
+
+
+> Host: gr-test.cbccom.cn
+
+
+> User-Agent: curl/7.88.1
+
+
+> Accept: */*
+
+
+> Content-Type: application/json
+
+
+> Content-Length: 196
+
+
+> 
+
+
+} [196 bytes data]
+
+< HTTP/1.1 200 
+
+
+< Server: nginx
+
+
+< Date: Mon, 30 Nov 2026 09:32:10 GMT
+
+
+< Content-Type: application/json
+
+
+< Transfer-Encoding: chunked
+
+
+< Connection: keep-alive
+
+
+< 
+
+
+{ [7014 bytes data]
+
+* Connection #0 to host gr-test.cbccom.cn left intact
+
+Debug: Device is successfully activated in GR. Response received:
+
+{"caCert":"-----BEGIN CERTIFICATE-----\nMIIDpjCCAo6gAwIBAgIUS3Swj0VfrY+mPvilZiGlmUmM6okwDQYJKoZIhvcNAQELBQAwXDELMAkGA1UEBhMCQ04xETAPBgNVBAgMCFNoYW5naGFpMRAwDgYDVQQKDAdDQkNUZWNoMRIwEAYDVQQLDAlDVE9PZmZpY2UxFDASBgNVBAMMC0NCQ19ST09UX0NBMCAXDTI1MDQwNzA2NTIzMloYDzIwNzUwMzI2MDY1MjMyWjBdMQswCQYDVQQGEwJDTjERMA8GA1UECAwIU2hhbmdoYWkxEDAOBgNVBAoMB0NCQ1RlY2gxCzAJBgNVBAsMAkdSMRwwGgYDVQQDDBNDQkNfSW50ZXJtZWRpYXRlX0NBMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyYTt4OqscvekRd9ULzwBsecsbythn6x+sZS5TpjtgEJAnx/TuFKE6yogfHxG4JbBOTzVpm2yS/8GokW+2AlIeLzMRiS0QJqFuiNUs+xwhJMgc6ylQlEhKdcQTkw5sUh3lFQGxvxcoSGixjcekI6K3Ao8yp7PYyE33wjxwzzNBtUeF1NedASkpmKT8Rx7OfkhB4MgNtByoxlN2OJXnkGka2eafk8utagDWh2Mmj+xdA8FVBfCf7XJjdgtAOQfmZtO9PmdWS2RWCpcXiPW4O3DSDeB/yUKpQINhawkGJMZUDTOLiWdrYHLUqRtpObumvxq/qrcqkm1qXm9MTA+lDCiNQIDAQABo10wWzAMBgNVHRMEBTADAQH/MAsGA1UdDwQEAwIBhjAfBgNVHSMEGDAWgBQlBbP4vo1tlBAznIJSxTQOrdiSjDAdBgNVHQ4EFgQUmFwtuwD5q20+/UR3F/xT3FhyY/MwDQYJKoZIhvcNAQELBQADggEBACB+mH+QFEO1aiK5rB0fLJ4Z5saCwKHxtuQu9ps4GjSGc3xhE1rehFGxLNwyB32YEuuT2GmSipexhiGhRmHuuTUzveLe9PgjVsQEhELALbuAMYZg99GwINxOBmnnHpU8Gt8DsrIfgDjjyUwN+4Lc/eoOIRTNaH52JG2VRbPrhf+1wEdMmFUe3QFGp9oUzplM56krvUmikHISiQcFi065IU+SlqehHKLmYeR4R8hHK2pCE/4LGgsYYhLn9oGtDQ03tWN8m5UpzRUwgrUIc5Xr1zNcOmSTwrr/XL0ymHjYrDouYe8GAJIcib81tQbah+YEco55RdCYGsa3X0gB5H03NcU=\n-----END CERTIFICATE-----\n\n-----BEGIN CERTIFICATE-----\nMIIDmzCCAoOgAwIBAgIUD7P+lQD1wAYXbQGKmlLTRo1YyIowDQYJKoZIhvcNAQELBQAwXDELMAkGA1UEBhMCQ04xETAPBgNVBAgMCFNoYW5naGFpMRAwDgYDVQQKDAdDQkNUZWNoMRIwEAYDVQQLDAlDVE9PZmZpY2UxFDASBgNVBAMMC0NCQ19ST09UX0NBMCAXDTI1MDQwNzA2NDkzNVoYDzIwNzUwMzI2MDY0OTM1WjBcMQswCQYDVQQGEwJDTjERMA8GA1UECAwIU2hhbmdoYWkxEDAOBgNVBAoMB0NCQ1RlY2gxEjAQBgNVBAsMCUNUT09mZmljZTEUMBIGA1UEAwwLQ0JDX1JPT1RfQ0EwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCte7Ls2g6IH7+rjjQiiSn0iD6hcNRTs5Kagr7ICwiDjqA/TZrv29lJm9vsakj4SMXiiU93aojIVBav1LLFpoIwzdPWojcm9dLdRNIzE1Kj1cB9S/7NAnjfN2REDY7yGDtu5VWnxkKoDCz4Q2UhRAx6RUd2l9Ubo6CIi+uSDmTbAR1Z367vERVov8LbjL9A7FXS19sH/cofaND1HK1IHwSfDeMtvsAjplMY1Qwc4MDeG0PSBCaYN0SR77aJaVJZCsQGqLWFOdvsqTjzP52HlgD3R97ibaqVB8SNkpyTAE0sLQUqZeEzVHp3Sf9vthcnxqGhRz+hkzy8kscG2Ngv/lQ7AgMBAAGjUzBRMB0GA1UdDgQWBBQlBbP4vo1tlBAznIJSxTQOrdiSjDAfBgNVHSMEGDAWgBQlBbP4vo1tlBAznIJSxTQOrdiSjDAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3DQEBCwUAA4IBAQBXWr7hIe10OA/OwTLKatMQQ/YeBoHVQuhCB7xpgdpTyeLhkGYnlV6tSgOzp066SZWLZZXhXEOV2JvNDbAryNIJH3C0x9xijJJtPzGwvcf2qdilpixE6C/uFqxUO2Xx5Y+kR5wVTg3DdaMIPHZsx4CZsujvrqCj5LP3ZaxZNpPCP3Q3o+QfjIraalcjmYNgI3+JwyF1tN7sC+zR4phb+OS7P0aGxiCASZVNI9W9M2h6b/NFF4ynPvwC+dbziGPXbi1tZgkoODsPdnPAX+VtN1DBNLRwY1vaY6PQuBx5KNO814AGWe1PM+804cASIJrb6wJabeqn51DPV+sAWWDaYP/b\n-----END CERTIFICATE-----\n","privateKey":"-----BEGIN RSA PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQC5NLKGFPipoD/rL4Az+kmb4rx0mfws/ymPHAahsJfpA3PSKKqFe0Y8e84GEcPqGWdTl5Ln8mGZ9E1HwA6lYgNCplEaZ8roAfU1ISNzAjP5TvN1eJHyA38YKgIqLdMpeanRe6SBpEwMbS1VvRULEXY7VQK63NtkORuJ0gzib+hfh/RKD6ajH6sFdXwufIJNJvb6frBHqYtsU/vpnnxhaK7SEC+c+whXcrmDXu4j141k/PllVrOEyeQV1FBcUqaBb+xgrFxFWBEFTroc6jVLTRmbMYuuVsiDRnIJ+2ZPKO9/EMXVV63eBvif2lhNNVZK4bA1tBofU9eWSIXgpVZy3cpHAgMBAAECggEAVj3dQcWDM029ZfFVFB8g5reSxQMtY/CftBW7WtCGNImYhczM9uI8Bw8plTbxkVGqBUloLZz26P9Tey1KRKXa2c7jplWdrSK4QbjALp5ggF/My69M2rLZHHH3VxfGpCIUu0kFhh7xELpIKYwmP+SuNxuzbTtJ6CYVljxbJpgwz0aOZUfx2yRhR8ByW28pwpMzXvtBsAySWS5SUwjojWiYyJ028E4abjWu2zFU0FFygx3Hpm/T77g8WGab6L/q39C30UI/qQH9UR7bda7cg9UKlcEurkz9Qhr9EeM+5RGnzRz86oc9nt1X4XasghsvO9tyag4JdhtY4rbedTgW2Q/76QKBgQDFGBsd6Sbul++sz0XGtCzqdP7nO9oxL4/akg2x/iP1aBch56iPU1/IBT6MxfS1TqjsUClgJL7YOwDyfxDIsAoEsHhf03LAPtBhMuuNKcKpqvwQd+z4K6zMvO4HMrEcp6h72pMgSNiP3UI+B+BCLEZ9w4A4TkR+JojpyAZyCGdTTwKBgQDwjwDTk9SrdwRHwhYR7mx1Kwj9A+wn3I0jdzBTJi1QbsRY66rkHosZ/FLN6QA+U8oTrske0NkJdWydrYK7Avc4W5UMJF75HP7hpOhSBBNCvObdFTSc1uMdtU2wYKrNaWekj1IZ/rPAuIGhNT3Hz+Gyb4O3b6LST9x08QakavE7iQKBgGWkpudoBCHrzTjrs+pjpP5M0+BgZ4gSJTftNo7ip5y5z6Q2miFAOBcpTTbAKBEQveEQ/iWNDbbpxvVIPlmhH6mHcKzKmVU3j7Nw1TV5oeBqQ5AiqNzbeUQk8wRXSiui8yrccB+oMbcPvkfLPAYkWz4kgo2HH5+HM/iMpXZNiyvVAoGAcTgM/oecV5srg46Ajq31k+vOTi8Tbetq7h9BulDEkQ+hD+zTQIxzkaZlXo5kU/FhsYPZGszW6ZG/rjKkzdnmezr3WoCfxoV0HMVdpoROgGGiErnRSmQE/s1/JB1LJmSOqC/gR2XOOk1cjYAedLWNl0rO5n3/VxbJPqzWIHpI0WkCgYAB1jOPN+o+xyNlAYrl7A5s4yaYgZg2qRax+oKZJ5W8AvQZVTgh5QDTqYN8NXdsBpofpqKJvgtOfopXmnrscEDAtQPrpiSLj7w7GrXGh0jmPztHxJrmBQuwJMK57/EDR2Lj2ep3S22/4OT6msJhbF8vi2Scl/A29McwvoUrf3VL+Q==\n-----END RSA PRIVATE KEY-----\n","clientCert":"-----BEGIN CERTIFICATE-----\nMIIDrzCCApegAwIBAgIGAaIry7oiMA0GCSqGSIb3DQEBCwUAMF0xCzAJBgNVBAYTAkNOMREwDwYDVQQIDAhTaGFuZ2hhaTEQMA4GA1UECgwHQ0JDVGVjaDELMAkGA1UECwwCR1IxHDAaBgNVBAMME0NCQ19JbnRlcm1lZGlhdGVfQ0EwIBcNMjYxMTMwMDkzMTQxWhgPMjA3NjExMTcwOTMxNDFaMFsxCzAJBgNVBAYTAkNOMREwDwYDVQQIDAhTaGFuZ0hhaTEQMA4GA1UECgwHQ0JDVGVjaDEPMA0GA1UECwwGRGV2aWNlMRYwFAYDVQQDDA0wU0NUUzZEWjJXUEJHMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuTSyhhT4qaA/6y+AM/pJm+K8dJn8LP8pjxwGobCX6QNz0iiqhXtGPHvOBhHD6hlnU5eS5/JhmfRNR8AOpWIDQqZRGmfK6AH1NSEjcwIz+U7zdXiR8gN/GCoCKi3TKXmp0XukgaRMDG0tVb0VCxF2O1UCutzbZDkbidIM4m/oX4f0Sg+mox+rBXV8LnyCTSb2+n6wR6mLbFP76Z58YWiu0hAvnPsIV3K5g17uI9eNZPz5ZVazhMnkFdRQXFKmgW/sYKxcRVgRBU66HOo1S00ZmzGLrlbIg0ZyCftmTyjvfxDF1Vet3gb4n9pYTTVWSuGwNbQaH1PXlkiF4KVWct3KRwIDAQABo3UwczAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFJhcLbsA+attPv1Edxf8U9xYcmPzMB0GA1UdDgQWBBQpp2anC3l8nweYvp24uv9c6ueUwTAOBgNVHQ8BAf8EBAMCBPAwEwYDVR0lBAwwCgYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAMAooAaD8C/NP71HR+NjxQoVKZkt+9JqPTwZzq0nHUGQLGxjHT2uAOIxwopdGboArqar/ZWQEPkS0Wd8eiZG7p3M+hHvEW0spaKXyMFcuwcBiX8oM685q2h2W809AJteGgGF632SSWtSxOfepvizv6J4nj9/3ZJGIqJk7TjGsofun/wcUxhJyxh2IM9ofNC+kAMfim0SLIR9DcQnu9spGcs3b9BI3CBXU45NbAAjxJJ3ot/Q8w0auPA5XOQVo+qLkwDASxWRtwHo/h7U5ziT/oxkAac6s4zwK7RFpk9DksKgMGo2S9c4Yzukbs4YniPyYNdNmwnujtuhJm623z9/7c8=\n-----END CERTIFICATE-----\n","serverCert":"-----BEGIN CERTIFICATE-----\nMIIDrzCCApegAwIBAgIGAaIry7odMA0GCSqGSIb3DQEBCwUAMF0xCzAJBgNVBAYTAkNOMREwDwYDVQQIDAhTaGFuZ2hhaTEQMA4GA1UECgwHQ0JDVGVjaDELMAkGA1UECwwCR1IxHDAaBgNVBAMME0NCQ19JbnRlcm1lZGlhdGVfQ0EwIBcNMjYxMTMwMDkzMTQxWhgPMjA3NjExMTcwOTMxNDFaMFsxCzAJBgNVBAYTAkNOMREwDwYDVQQIDAhTaGFuZ0hhaTEQMA4GA1UECgwHQ0JDVGVjaDEPMA0GA1UECwwGRGV2aWNlMRYwFAYDVQQDDA0wU0NUUzZEWjJXUEJHMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuTSyhhT4qaA/6y+AM/pJm+K8dJn8LP8pjxwGobCX6QNz0iiqhXtGPHvOBhHD6hlnU5eS5/JhmfRNR8AOpWIDQqZRGmfK6AH1NSEjcwIz+U7zdXiR8gN/GCoCKi3TKXmp0XukgaRMDG0tVb0VCxF2O1UCutzbZDkbidIM4m/oX4f0Sg+mox+rBXV8LnyCTSb2+n6wR6mLbFP76Z58YWiu0hAvnPsIV3K5g17uI9eNZPz5ZVazhMnkFdRQXFKmgW/sYKxcRVgRBU66HOo1S00ZmzGLrlbIg0ZyCftmTyjvfxDF1Vet3gb4n9pYTTVWSuGwNbQaH1PXlkiF4KVWct3KRwIDAQABo3UwczAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFJhcLbsA+attPv1Edxf8U9xYcmPzMB0GA1UdDgQWBBQpp2anC3l8nweYvp24uv9c6ueUwTAOBgNVHQ8BAf8EBAMCBPAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwDQYJKoZIhvcNAQELBQADggEBALq+WfB2JR/HsBbkDHVFJB9XVoQv+6xoYkDWwGu7CgUtPX5fj41pe9qxzl3R+SQ9R4rM4C+N+HgOTtdE5C256rb+qWNG53ovYIilVxP0FDssfZVE2XFtwMw3hYxdZ6tyt5MfkJ/JbFPCpx1i2zKibsexgFHU3rJCZF0BFUx2ZhvKciE58ECXml/cWebpjABSFP3Tt16FLTu/VYDQfijb6lafo+yH9bhlSCaz6OlOC6UJeAmWKeNbWzyF3lVJBueUBJobuZFfHHp3AlRqGFYiwySqzpIRmkqSYrEXGViK2RW7UxC3//XtFUzNRmM4DjE+vbnX/SNLpQh68V0W7z4t5Dg=\n-----END CERTIFICATE-----\n"}
+
+ztp-cert got arg2: -----BEGIN CERTIFICATE-----
+
+MIIDpjCCAo6gAwIBAgIUS3Swj0VfrY+mPvilZiGlmUmM6okwDQYJKoZIhvcNAQELBQAwXDELMAkGA1UEBhMCQ04xETAPBgNVBAgMCFNoYW5naGFpMRAwDgYDVQQKDAdDQkNUZWNoMRIwEAYDVQQLDAlDVE9PZmZpY2UxFDASBgNVBAMMC0NCQ19ST09UX0NBMCAXDTI1MDQwNzA2NTIzMloYDzIwNzUwMzI2MDY1MjMyWjBdMQswCQYDVQQGEwJDTjERMA8GA1UECAwIU2hhbmdoYWkxEDAOBgNVBAoMB0NCQ1RlY2gxCzAJBgNVBAsMAkdSMRwwGgYDVQQDDBNDQkNfSW50ZXJtZWRpYXRlX0NBMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAyYTt4OqscvekRd9ULzwBsecsbythn6x+sZS5TpjtgEJAnx/TuFKE6yogfHxG4JbBOTzVpm2yS/8GokW+2AlIeLzMRiS0QJqFuiNUs+xwhJMgc6ylQlEhKdcQTkw5sUh3lFQGxvxcoSGixjcekI6K3Ao8yp7PYyE33wjxwzzNBtUeF1NedASkpmKT8Rx7OfkhB4MgNtByoxlN2OJXnkGka2eafk8utagDWh2Mmj+xdA8FVBfCf7XJjdgtAOQfmZtO9PmdWS2RWCpcXiPW4O3DSDeB/yUKpQINhawkGJMZUDTOLiWdrYHLUqRtpObumvxq/qrcqkm1qXm9MTA+lDCiNQIDAQABo10wWzAMBgNVHRMEBTADAQH/MAsGA1UdDwQEAwIBhjAfBgNVHSMEGDAWgBQlBbP4vo1tlBAznIJSxTQOrdiSjDAdBgNVHQ4EFgQUmFwtuwD5q20+/UR3F/xT3FhyY/MwDQYJKoZIhvcNAQELBQADggEBACB+mH+QFEO1aiK5rB0fLJ4Z5saCwKHxtuQu9ps4GjSGc3xhE1rehFGxLNwyB32YEuuT2GmSipexhiGhRmHuuTUzveLe9PgjVsQEhELALbuAMYZg99GwINxOBmnnHpU8Gt8DsrIfgDjjyUwN+4Lc/eoOIRTNaH52JG2VRbPrhf+1wEdMmFUe3QFGp9oUzplM56krvUmikHISiQcFi065IU+SlqehHKLmYeR4R8hHK2pCE/4LGgsYYhLn9oGtDQ03tWN8m5UpzRUwgrUIc5Xr1zNcOmSTwrr/XL0ymHjYrDouYe8GAJIcib81tQbah+YEco55RdCYGsa3X0gB5H03NcU=
+
+-----END CERTIFICATE-----
+
+
+
+-----BEGIN CERTIFICATE-----
+
+MIIDmzCCAoOgAwIBAgIUD7P+lQD1wAYXbQGKmlLTRo1YyIowDQYJKoZIhvcNAQELBQAwXDELMAkGA1UEBhMCQ04xETAPBgNVBAgMCFNoYW5naGFpMRAwDgYDVQQKDAdDQkNUZWNoMRIwEAYDVQQLDAlDVE9PZmZpY2UxFDASBgNVBAMMC0NCQ19ST09UX0NBMCAXDTI1MDQwNzA2NDkzNVoYDzIwNzUwMzI2MDY0OTM1WjBcMQswCQYDVQQGEwJDTjERMA8GA1UECAwIU2hhbmdoYWkxEDAOBgNVBAoMB0NCQ1RlY2gxEjAQBgNVBAsMCUNUT09mZmljZTEUMBIGA1UEAwwLQ0JDX1JPT1RfQ0EwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCte7Ls2g6IH7+rjjQiiSn0iD6hcNRTs5Kagr7ICwiDjqA/TZrv29lJm9vsakj4SMXiiU93aojIVBav1LLFpoIwzdPWojcm9dLdRNIzE1Kj1cB9S/7NAnjfN2REDY7yGDtu5VWnxkKoDCz4Q2UhRAx6RUd2l9Ubo6CIi+uSDmTbAR1Z367vERVov8LbjL9A7FXS19sH/cofaND1HK1IHwSfDeMtvsAjplMY1Qwc4MDeG0PSBCaYN0SR77aJaVJZCsQGqLWFOdvsqTjzP52HlgD3R97ibaqVB8SNkpyTAE0sLQUqZeEzVHp3Sf9vthcnxqGhRz+hkzy8kscG2Ngv/lQ7AgMBAAGjUzBRMB0GA1UdDgQWBBQlBbP4vo1tlBAznIJSxTQOrdiSjDAfBgNVHSMEGDAWgBQlBbP4vo1tlBAznIJSxTQOrdiSjDAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3DQEBCwUAA4IBAQBXWr7hIe10OA/OwTLKatMQQ/YeBoHVQuhCB7xpgdpTyeLhkGYnlV6tSgOzp066SZWLZZXhXEOV2JvNDbAryNIJH3C0x9xijJJtPzGwvcf2qdilpixE6C/uFqxUO2Xx5Y+kR5wVTg3DdaMIPHZsx4CZsujvrqCj5LP3ZaxZNpPCP3Q3o+QfjIraalcjmYNgI3+JwyF1tN7sC+zR4phb+OS7P0aGxiCASZVNI9W9M2h6b/NFF4ynPvwC+dbziGPXbi1tZgkoODsPdnPAX+VtN1DBNLRwY1vaY6PQuBx5KNO814AGWe1PM+804cASIJrb6wJabeqn51DPV+sAWWDaYP/b
+
+-----END CERTIFICATE-----
+
+
+
+ztp-cert got arg3: -----BEGIN RSA PRIVATE KEY-----
+
+MIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQC5NLKGFPipoD/rL4Az+kmb4rx0mfws/ymPHAahsJfpA3PSKKqFe0Y8e84GEcPqGWdTl5Ln8mGZ9E1HwA6lYgNCplEaZ8roAfU1ISNzAjP5TvN1eJHyA38YKgIqLdMpeanRe6SBpEwMbS1VvRULEXY7VQK63NtkORuJ0gzib+hfh/RKD6ajH6sFdXwufIJNJvb6frBHqYtsU/vpnnxhaK7SEC+c+whXcrmDXu4j141k/PllVrOEyeQV1FBcUqaBb+xgrFxFWBEFTroc6jVLTRmbMYuuVsiDRnIJ+2ZPKO9/EMXVV63eBvif2lhNNVZK4bA1tBofU9eWSIXgpVZy3cpHAgMBAAECggEAVj3dQcWDM029ZfFVFB8g5reSxQMtY/CftBW7WtCGNImYhczM9uI8Bw8plTbxkVGqBUloLZz26P9Tey1KRKXa2c7jplWdrSK4QbjALp5ggF/My69M2rLZHHH3VxfGpCIUu0kFhh7xELpIKYwmP+SuNxuzbTtJ6CYVljxbJpgwz0aOZUfx2yRhR8ByW28pwpMzXvtBsAySWS5SUwjojWiYyJ028E4abjWu2zFU0FFygx3Hpm/T77g8WGab6L/q39C30UI/qQH9UR7bda7cg9UKlcEurkz9Qhr9EeM+5RGnzRz86oc9nt1X4XasghsvO9tyag4JdhtY4rbedTgW2Q/76QKBgQDFGBsd6Sbul++sz0XGtCzqdP7nO9oxL4/akg2x/iP1aBch56iPU1/IBT6MxfS1TqjsUClgJL7YOwDyfxDIsAoEsHhf03LAPtBhMuuNKcKpqvwQd+z4K6zMvO4HMrEcp6h72pMgSNiP3UI+B+BCLEZ9w4A4TkR+JojpyAZyCGdTTwKBgQDwjwDTk9SrdwRHwhYR7mx1Kwj9A+wn3I0jdzBTJi1QbsRY66rkHosZ/FLN6QA+U8oTrske0NkJdWydrYK7Avc4W5UMJF75HP7hpOhSBBNCvObdFTSc1uMdtU2wYKrNaWekj1IZ/rPAuIGhNT3Hz+Gyb4O3b6LST9x08QakavE7iQKBgGWkpudoBCHrzTjrs+pjpP5M0+BgZ4gSJTftNo7ip5y5z6Q2miFAOBcpTTbAKBEQveEQ/iWNDbbpxvVIPlmhH6mHcKzKmVU3j7Nw1TV5oeBqQ5AiqNzbeUQk8wRXSiui8yrccB+oMbcPvkfLPAYkWz4kgo2HH5+HM/iMpXZNiyvVAoGAcTgM/oecV5srg46Ajq31k+vOTi8Tbetq7h9BulDEkQ+hD+zTQIxzkaZlXo5kU/FhsYPZGszW6ZG/rjKkzdnmezr3WoCfxoV0HMVdpoROgGGiErnRSmQE/s1/JB1LJmSOqC/gR2XOOk1cjYAedLWNl0rO5n3/VxbJPqzWIHpI0WkCgYAB1jOPN+o+xyNlAYrl7A5s4yaYgZg2qRax+oKZJ5W8AvQZVTgh5QDTqYN8NXdsBpofpqKJvgtOfopXmnrscEDAtQPrpiSLj7w7GrXGh0jmPztHxJrmBQuwJMK57/EDR2Lj2ep3S22/4OT6msJhbF8vi2Scl/A29McwvoUrf3VL+Q==
+
+-----END RSA PRIVATE KEY-----
+
+
+
+ztp-cert got arg4: -----BEGIN CERTIFICATE-----
+
+MIIDrzCCApegAwIBAgIGAaIry7oiMA0GCSqGSIb3DQEBCwUAMF0xCzAJBgNVBAYTAkNOMREwDwYDVQQIDAhTaGFuZ2hhaTEQMA4GA1UECgwHQ0JDVGVjaDELMAkGA1UECwwCR1IxHDAaBgNVBAMME0NCQ19JbnRlcm1lZGlhdGVfQ0EwIBcNMjYxMTMwMDkzMTQxWhgPMjA3NjExMTcwOTMxNDFaMFsxCzAJBgNVBAYTAkNOMREwDwYDVQQIDAhTaGFuZ0hhaTEQMA4GA1UECgwHQ0JDVGVjaDEPMA0GA1UECwwGRGV2aWNlMRYwFAYDVQQDDA0wU0NUUzZEWjJXUEJHMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuTSyhhT4qaA/6y+AM/pJm+K8dJn8LP8pjxwGobCX6QNz0iiqhXtGPHvOBhHD6hlnU5eS5/JhmfRNR8AOpWIDQqZRGmfK6AH1NSEjcwIz+U7zdXiR8gN/GCoCKi3TKXmp0XukgaRMDG0tVb0VCxF2O1UCutzbZDkbidIM4m/oX4f0Sg+mox+rBXV8LnyCTSb2+n6wR6mLbFP76Z58YWiu0hAvnPsIV3K5g17uI9eNZPz5ZVazhMnkFdRQXFKmgW/sYKxcRVgRBU66HOo1S00ZmzGLrlbIg0ZyCftmTyjvfxDF1Vet3gb4n9pYTTVWSuGwNbQaH1PXlkiF4KVWct3KRwIDAQABo3UwczAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFJhcLbsA+attPv1Edxf8U9xYcmPzMB0GA1UdDgQWBBQpp2anC3l8nweYvp24uv9c6ueUwTAOBgNVHQ8BAf8EBAMCBPAwEwYDVR0lBAwwCgYIKwYBBQUHAwIwDQYJKoZIhvcNAQELBQADggEBAMAooAaD8C/NP71HR+NjxQoVKZkt+9JqPTwZzq0nHUGQLGxjHT2uAOIxwopdGboArqar/ZWQEPkS0Wd8eiZG7p3M+hHvEW0spaKXyMFcuwcBiX8oM685q2h2W809AJteGgGF632SSWtSxOfepvizv6J4nj9/3ZJGIqJk7TjGsofun/wcUxhJyxh2IM9ofNC+kAMfim0SLIR9DcQnu9spGcs3b9BI3CBXU45NbAAjxJJ3ot/Q8w0auPA5XOQVo+qLkwDASxWRtwHo/h7U5ziT/oxkAac6s4zwK7RFpk9DksKgMGo2S9c4Yzukbs4YniPyYNdNmwnujtuhJm623z9/7c8=
+
+-----END CERTIFICATE-----
+
+
+
+ztp-cert got arg5: -----BEGIN CERTIFICATE-----
+
+MIIDrzCCApegAwIBAgIGAaIry7odMA0GCSqGSIb3DQEBCwUAMF0xCzAJBgNVBAYTAkNOMREwDwYDVQQIDAhTaGFuZ2hhaTEQMA4GA1UECgwHQ0JDVGVjaDELMAkGA1UECwwCR1IxHDAaBgNVBAMME0NCQ19JbnRlcm1lZGlhdGVfQ0EwIBcNMjYxMTMwMDkzMTQxWhgPMjA3NjExMTcwOTMxNDFaMFsxCzAJBgNVBAYTAkNOMREwDwYDVQQIDAhTaGFuZ0hhaTEQMA4GA1UECgwHQ0JDVGVjaDEPMA0GA1UECwwGRGV2aWNlMRYwFAYDVQQDDA0wU0NUUzZEWjJXUEJHMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuTSyhhT4qaA/6y+AM/pJm+K8dJn8LP8pjxwGobCX6QNz0iiqhXtGPHvOBhHD6hlnU5eS5/JhmfRNR8AOpWIDQqZRGmfK6AH1NSEjcwIz+U7zdXiR8gN/GCoCKi3TKXmp0XukgaRMDG0tVb0VCxF2O1UCutzbZDkbidIM4m/oX4f0Sg+mox+rBXV8LnyCTSb2+n6wR6mLbFP76Z58YWiu0hAvnPsIV3K5g17uI9eNZPz5ZVazhMnkFdRQXFKmgW/sYKxcRVgRBU66HOo1S00ZmzGLrlbIg0ZyCftmTyjvfxDF1Vet3gb4n9pYTTVWSuGwNbQaH1PXlkiF4KVWct3KRwIDAQABo3UwczAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFJhcLbsA+attPv1Edxf8U9xYcmPzMB0GA1UdDgQWBBQpp2anC3l8nweYvp24uv9c6ueUwTAOBgNVHQ8BAf8EBAMCBPAwEwYDVR0lBAwwCgYIKwYBBQUHAwEwDQYJKoZIhvcNAQELBQADggEBALq+WfB2JR/HsBbkDHVFJB9XVoQv+6xoYkDWwGu7CgUtPX5fj41pe9qxzl3R+SQ9R4rM4C+N+HgOTtdE5C256rb+qWNG53ovYIilVxP0FDssfZVE2XFtwMw3hYxdZ6tyt5MfkJ/JbFPCpx1i2zKibsexgFHU3rJCZF0BFUx2ZhvKciE58ECXml/cWebpjABSFP3Tt16FLTu/VYDQfijb6lafo+yH9bhlSCaz6OlOC6UJeAmWKeNbWzyF3lVJBueUBJobuZFfHHp3AlRqGFYiwySqzpIRmkqSYrEXGViK2RW7UxC3//XtFUzNRmM4DjE+vbnX/SNLpQh68V0W7z4t5Dg=
+
+-----END CERTIFICATE-----
+
+
+
+Info: Device is successfully activated in Global Register, device certificates are downloaded.
+
+OK: ZTP state-machine is rotated to "activated".
+
+Debug: Generated payload to register device:
+
+  - Device SN:       0SCTS6DZ2WPBG
+
+  - Request Payload: {"model": "VX", "node_type": "ECR", "system_type": "virtualized", "os_release": "enetos_23.08", "os_version": 23.08, "os_type": 1, "hw_arch": "x86_64", "hw_vendor": "CBC", "hw_model": "virtualized", "hw_sn": "005056A4A217", "persistent_sn": "0SCTS6DZ2WPBG", "hw_cpu_model": "virtualized", "hw_cpu_socket_number": 2, "hw_cpu_core_number": 2, "hw_memory_size": 2048, "hw_disk_size": 20480, "hw_interface_number": 2, "4g": "NONE", "5g": "NONE", "ethernet_itfs_info": "eth0:TP:;eth1:TP:;", "cellular_itfs_info": "", "image_release": "eNetOS 23.08 R3-P3", "wifi_module_type": "", "ztpVersion": "1.1.4"}
+
+
+
+curl  -v --cacert /root/cbc/ztp/certs/ca.cert --cert /root/cbc/ztp/certs/client.cert --key /root/cbc/ztp/certs/private_key.pem -X POST https://gr-test.cbccom.cn/cert/v2/ztp/devices/0SCTS6DZ2WPBG/register -H 'Content-Type: application/json' -d '{"model": "VX", "node_type": "ECR", "system_type": "virtualized", "os_release": "enetos_23.08", "os_version": 23.08, "os_type": 1, "hw_arch": "x86_64", "hw_vendor": "CBC", "hw_model": "virtualized", "hw_sn": "005056A4A217", "persistent_sn": "0SCTS6DZ2WPBG", "hw_cpu_model": "virtualized", "hw_cpu_socket_number": 2, "hw_cpu_core_number": 2, "hw_memory_size": 2048, "hw_disk_size": 20480, "hw_interface_number": 2, "4g": "NONE", "5g": "NONE", "ethernet_itfs_info": "eth0:TP:;eth1:TP:;", "cellular_itfs_info": "", "image_release": "eNetOS 23.08 R3-P3", "wifi_module_type": "", "ztpVersion": "1.1.4"}'
+
+Note: Unnecessary use of -X or --request, POST is already inferred.
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 172.16.30.170:443...
+
+* Connected to gr-test.cbccom.cn (172.16.30.170) port 443 (#0)
+
+* ALPN: offers h2,http/1.1
+
+} [5 bytes data]
+
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+
+} [512 bytes data]
+
+*  CAfile: /root/cbc/ztp/certs/ca.cert
+
+*  CApath: /etc/ssl/certs
+
+{ [5 bytes data]
+
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+
+{ [112 bytes data]
+
+* TLSv1.2 (IN), TLS handshake, Certificate (11):
+
+{ [970 bytes data]
+
+* TLSv1.2 (IN), TLS handshake, Server key exchange (12):
+
+{ [300 bytes data]
+
+* TLSv1.2 (IN), TLS handshake, Request CERT (13):
+
+{ [251 bytes data]
+
+* TLSv1.2 (IN), TLS handshake, Server finished (14):
+
+{ [4 bytes data]
+
+* TLSv1.2 (OUT), TLS handshake, Certificate (11):
+
+} [1898 bytes data]
+
+* TLSv1.2 (OUT), TLS handshake, Client key exchange (16):
+
+} [37 bytes data]
+
+* TLSv1.2 (OUT), TLS handshake, CERT verify (15):
+
+} [264 bytes data]
+
+* TLSv1.2 (OUT), TLS change cipher, Change cipher spec (1):
+
+} [1 bytes data]
+
+* TLSv1.2 (OUT), TLS handshake, Finished (20):
+
+} [16 bytes data]
+
+* TLSv1.2 (IN), TLS handshake, Finished (20):
+
+{ [16 bytes data]
+
+* SSL connection using TLSv1.2 / ECDHE-RSA-AES256-GCM-SHA384
+
+* ALPN: server accepted http/1.1
+
+* Server certificate:
+
+*  subject: C=CN; ST=Shanghai; O=CBCTech; OU=GR; CN=gr-test.cbccom.cn
+
+*  start date: Jun 25 07:12:00 2025 GMT
+
+*  expire date: Jun 13 07:12:00 2075 GMT
+
+*  subjectAltName: host "gr-test.cbccom.cn" matched cert's "gr-test.cbccom.cn"
+
+*  issuer: C=CN; ST=Shanghai; O=CBCTech; OU=GR; CN=CBC_Intermediate_CA
+
+*  SSL certificate verify ok.
+
+* using HTTP/1.1
+
+} [5 bytes data]
+
+> POST /cert/v2/ztp/devices/0SCTS6DZ2WPBG/register HTTP/1.1
+
+
+> Host: gr-test.cbccom.cn
+
+
+> User-Agent: curl/7.88.1
+
+
+> Accept: */*
+
+
+> Content-Type: application/json
+
+
+> Content-Length: 597
+
+
+> 
+
+
+} [597 bytes data]
+
+< HTTP/1.1 200 
+
+
+< Server: nginx
+
+
+< Date: Mon, 30 Nov 2026 09:32:18 GMT
+
+
+< Content-Type: application/json
+
+
+< Content-Length: 34
+
+
+< Connection: keep-alive
+
+
+< 
+
+
+{ [34 bytes data]
+
+
+100   631  100    34  100   597     70   1230 --:--:-- --:--:-- --:--:--  1298
+100   631  100    34  100   597     69   1227 --:--:-- --:--:-- --:--:--  1295
+
+* Connection #0 to host gr-test.cbccom.cn left intact
+
+Info: Device is successfully registered in Global Register.
+
+Info: Home-manager URL is https://enetmanager-test.cbccom.cn
+
+OK: ZTP state-machine is rotated to "registered".
+
+Debug: curl  -v --cacert /root/cbc/ztp/certs/ca.cert --cert /root/cbc/ztp/certs/client.cert --key /root/cbc/ztp/certs/private_key.pem -X POST https://enetmanager-test.cbccom.cn/cert/v2/ensrv/ztp/devices/0SCTS6DZ2WPBG/enroll          -H 'Content-Type: application/json' -d '{"finger_print":"BD8A1A08C94F94E71109C250DFD0B025B38E599D", "ztpVersion":"1.1.4"}'
+
+Note: Unnecessary use of -X or --request, POST is already inferred.
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 172.16.30.171:443...
+
+* Connected to enetmanager-test.cbccom.cn (172.16.30.171) port 443 (#0)
+
+* ALPN: offers h2,http/1.1
+
+} [5 bytes data]
+
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+
+} [512 bytes data]
+
+*  CAfile: /root/cbc/ztp/certs/ca.cert
+
+*  CApath: /etc/ssl/certs
+
+{ [5 bytes data]
+
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+
+{ [112 bytes data]
+
+* TLSv1.2 (IN), TLS handshake, Certificate (11):
+
+{ [999 bytes data]
+
+* TLSv1.2 (IN), TLS handshake, Server key exchange (12):
+
+{ [300 bytes data]
+
+* TLSv1.2 (IN), TLS handshake, Request CERT (13):
+
+{ [251 bytes data]
+
+* TLSv1.2 (IN), TLS handshake, Server finished (14):
+
+{ [4 bytes data]
+
+* TLSv1.2 (OUT), TLS handshake, Certificate (11):
+
+} [1898 bytes data]
+
+* TLSv1.2 (OUT), TLS handshake, Client key exchange (16):
+
+} [37 bytes data]
+
+* TLSv1.2 (OUT), TLS handshake, CERT verify (15):
+
+} [264 bytes data]
+
+* TLSv1.2 (OUT), TLS change cipher, Change cipher spec (1):
+
+} [1 bytes data]
+
+* TLSv1.2 (OUT), TLS handshake, Finished (20):
+
+} [16 bytes data]
+
+* TLSv1.2 (IN), TLS handshake, Finished (20):
+
+{ [16 bytes data]
+
+* SSL connection using TLSv1.2 / ECDHE-RSA-AES256-GCM-SHA384
+
+* ALPN: server accepted http/1.1
+
+* Server certificate:
+
+*  subject: C=CN; ST=ShangHai; O=CBCTech; OU=MANAGER; CN=Manager
+
+*  start date: Jun 25 07:24:02 2025 GMT
+
+*  expire date: Jun 13 07:24:02 2075 GMT
+
+*  subjectAltName: host "enetmanager-test.cbccom.cn" matched cert's "enetmanager-test.cbccom.cn"
+
+*  issuer: C=CN; ST=Shanghai; O=CBCTech; OU=GR; CN=CBC_Intermediate_CA
+
+*  SSL certificate verify ok.
+
+* using HTTP/1.1
+
+} [5 bytes data]
+
+> POST /cert/v2/ensrv/ztp/devices/0SCTS6DZ2WPBG/enroll HTTP/1.1
+
+
+> Host: enetmanager-test.cbccom.cn
+
+
+> User-Agent: curl/7.88.1
+
+
+> Accept: */*
+
+
+> Content-Type: application/json
+
+
+> Content-Length: 81
+
+
+> 
+
+
+} [81 bytes data]
+
+< HTTP/1.1 200 
+
+
+< Server: nginx
+
+
+< Date: Mon, 30 Nov 2026 09:32:19 GMT
+
+
+< Content-Type: application/json
+
+
+< Transfer-Encoding: chunked
+
+
+< Connection: keep-alive
+
+
+< 
+
+
+{ [73 bytes data]
+
+
+100   143    0    62  100    81    104    137 --:--:-- --:--:-- --:--:--   242
+
+* Connection #0 to host enetmanager-test.cbccom.cn left intact
+
+Debug: Response received from home-manager:
+
+{"id":"8218ba84-c407-4229-a64d-b9b244d98b3c","controllers":{}}
+
+Info: updating argus hostname...
+
+Info: updating argus agent configuration file /opt/cbc/enet-homelinker/argus-agent.json
+
+Info: building home anchor configuration...
+
+Info: Device is successfully enlisted in Home-Manager
+
+OK: ZTP state-machine is rotated to "enlisted".
+
+End of ZTP operation. Press enter or Ctrl-C to break and continue.
+
+
+Execute cmd: sudo ztp -S
+Execute cmd result:  + Device SN:           0SCTS6DZ2WPBG
+
+ + Device Key:          activation:e899cf0301ded15bb239d42a03a271f60a0a11cf
+
+ + ZTP State:           enlisted
+
+ + Global-Register URL: https://gr-test.cbccom.cn
+
+ + Home-Manager URL:    https://enetmanager-test.cbccom.cn
+
+ + Home-Controller connection Info:<not set>
+
+
+Execute cmd: sudo ztp -o auto_ztp -v
+Execute cmd result: dns-servers target address(es) [101.226.4.6 123.125.81.6 1.0.0.1] added to route manager
+
+Debug: route manager configuration so far...
+
+{"target_addresses": {"ztp": {"dns-servers": ["101.226.4.6", "123.125.81.6", "1.0.0.1"]}}}
+
+Error: Configuation file does not exist.
+
+Info: successfully determined IP address for 0.cn.pool.ntp.org using device configured DNS servers: 193.182.111.12 5.79.108.34 139.199.214.202 193.182.111.142
+
+ntp-servers target address(es) [ 193.182.111.12 5.79.108.34 139.199.214.202 193.182.111.142] added to route manager
+
+Debug: route manager configuration so far...
+
+{"target_addresses": {"ztp": {"dns-servers": ["101.226.4.6", "123.125.81.6", "1.0.0.1"], "ntp-servers": ["193.182.111.12", "5.79.108.34", "139.199.214.202", "193.182.111.142"]}}}
+
+Error: Configuation file does not exist.
+
+Info: successfully determined IP address for SW-Repo sw-repo.cbctech.com using device configured DNS servers: 172.17.9.191
+
+swrepo target address(es) [172.17.9.191] added to route manager
+
+Debug: route manager configuration so far...
+
+{"target_addresses": {"ztp": {"dns-servers": ["101.226.4.6", "123.125.81.6", "1.0.0.1"], "ntp-servers": ["193.182.111.12", "5.79.108.34", "139.199.214.202", "193.182.111.142"], "swrepo": ["172.17.9.191"]}}}
+
+Error: Configuation file does not exist.
+
+Info: trying to update/insall required DEBs with default DNS...
+
+Info: Using SW repository https://sw-repo.cbctech.com...
+
+Info: Succeeded to get device type based package metadata.
+
+Info: Downloading enetroutemanager-2.0.5-x86_64.deb from https://sw-repo.cbctech.com...
+
+Info: Succeeded to download enetroutemanager-2.0.5-x86_64.deb.
+
+Info: Installing enetroutemanager-2.0.5-x86_64.deb...
+
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 83574 files and directories currently installed.)
+
+Preparing to unpack .../enetroutemanager-2.0.5-x86_64.deb ...
+
+Unpacking enetroutemanager (2.0.5+061a92+061a92f) over (0.0.9+39f415+872479e) ...
+
+Setting up enetroutemanager (2.0.5+061a92+061a92f) ...
+
+Done!
+
+Info: Succeeded to install enetroutemanager-2.0.5-x86_64.deb.
+
+Info: Downloading argus-agent-2.2.9-x86_64.deb from https://sw-repo.cbctech.com...
+
+Info: Succeeded to download argus-agent-2.2.9-x86_64.deb.
+
+Info: Installing argus-agent-2.2.9-x86_64.deb...
+
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 83590 files and directories currently installed.)
+
+Preparing to unpack .../argus-agent-2.2.9-x86_64.deb ...
+
+begin to keepalive agent......
+
+Killing cron work......
+
+begin to enable agent......
+
+enable agent...
+
+checking old process about agent......
+
+has no old process!!!
+
+Killing cron work......
+
+checking old agent dir......
+
+clearing old agent dir......
+
+Unpacking argus-agent (2.2.9) over (2.2.2+d0a6837) ...
+
+Setting up argus-agent (2.2.9) ...
+
+apply homelinker generated config file......
+
+Clean old caches ......
+
+virtualized
+
+ECR delete unnecessary plugins ......
+
+Delete plugin *_cellular_rate.py finish.
+
+Delete plugin *_cellular_net_used_in_this_cycle.py finish.
+
+Delete ztna plugins as ztna service is not installed.
+
+begin to keepalive agent......
+
+crontab agent keepalive
+
+begin to enable agent......
+
+enable agent...
+
+start agent.....
+
+argus-agent is successfully installed/upgraded
+
+Info: Succeeded to install argus-agent-2.2.9-x86_64.deb.
+
+Info: Downloading ipm-agent-2.1.25-x86_64.deb from https://sw-repo.cbctech.com...
+
+Info: Succeeded to download ipm-agent-2.1.25-x86_64.deb.
+
+Info: Installing ipm-agent-2.1.25-x86_64.deb...
+
+Selecting previously unselected package ipm-agent.
+
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 83635 files and directories currently installed.)
+
+Preparing to unpack .../ipm-agent-2.1.25-x86_64.deb ...
+
+checking old failure-data dir......
+
+has no old ipm agent!!!
+
+Unpacking ipm-agent (2.1.25) ...
+
+Setting up ipm-agent (2.1.25) ...
+
+Killing cron work......
+
+clean ipm data...
+
+begin to keepalive agent......
+
+crontab agent keepalive
+
+crontab work is successful!!!
+
+begin to enable agent......
+
+enable ipm agent...
+
+start ipm agent.....
+
+Done :)
+
+Info: Succeeded to install ipm-agent-2.1.25-x86_64.deb.
+
+Info: successfully determined IP address for Home-Manager enetmanager-test.cbccom.cn using device configured DNS servers: 172.16.30.171
+
+home-manager target address(es) [172.16.30.171] added to route manager
+
+Debug: route manager configuration so far...
+
+{"target_addresses": {"ztp": {"dns-servers": ["101.226.4.6", "123.125.81.6", "1.0.0.1"], "ntp-servers": ["193.182.111.12", "5.79.108.34", "139.199.214.202", "193.182.111.142"], "swrepo": ["172.17.9.191"], "home-manager": ["172.16.30.171"]}}}
+
+Configuration of target_addresses for ztp has been updated.
+
+Restart eNetRouteManager service...
+
+OK.
+
+Debug: curl   -v --cacert /root/cbc/ztp/certs/ca.cert --cert /root/cbc/ztp/certs/client.cert --key /root/cbc/ztp/certs/private_key.pem -X POST https://enetmanager-test.cbccom.cn/cert/v2/ensrv/ztp/devices/0SCTS6DZ2WPBG/enroll          -H 'Content-Type: application/json' -d '{"finger_print":"BD8A1A08C94F94E71109C250DFD0B025B38E599D", "ztpVersion":"1.1.7"}'
+
+Note: Unnecessary use of -X or --request, POST is already inferred.
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 172.16.30.171:443...
+
+* Connected to enetmanager-test.cbccom.cn (172.16.30.171) port 443 (#0)
+
+* ALPN: offers h2,http/1.1
+
+} [5 bytes data]
+
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+
+} [512 bytes data]
+
+*  CAfile: /root/cbc/ztp/certs/ca.cert
+
+*  CApath: /etc/ssl/certs
+
+{ [5 bytes data]
+
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+
+{ [112 bytes data]
+
+* TLSv1.2 (IN), TLS handshake, Certificate (11):
+
+{ [999 bytes data]
+
+* TLSv1.2 (IN), TLS handshake, Server key exchange (12):
+
+{ [300 bytes data]
+
+* TLSv1.2 (IN), TLS handshake, Request CERT (13):
+
+{ [251 bytes data]
+
+* TLSv1.2 (IN), TLS handshake, Server finished (14):
+
+{ [4 bytes data]
+
+* TLSv1.2 (OUT), TLS handshake, Certificate (11):
+
+} [1898 bytes data]
+
+* TLSv1.2 (OUT), TLS handshake, Client key exchange (16):
+
+} [37 bytes data]
+
+* TLSv1.2 (OUT), TLS handshake, CERT verify (15):
+
+} [264 bytes data]
+
+* TLSv1.2 (OUT), TLS change cipher, Change cipher spec (1):
+
+} [1 bytes data]
+
+* TLSv1.2 (OUT), TLS handshake, Finished (20):
+
+} [16 bytes data]
+
+* TLSv1.2 (IN), TLS handshake, Finished (20):
+
+{ [16 bytes data]
+
+* SSL connection using TLSv1.2 / ECDHE-RSA-AES256-GCM-SHA384
+
+* ALPN: server accepted http/1.1
+
+* Server certificate:
+
+*  subject: C=CN; ST=ShangHai; O=CBCTech; OU=MANAGER; CN=Manager
+
+*  start date: Jun 25 07:24:02 2025 GMT
+
+*  expire date: Jun 13 07:24:02 2075 GMT
+
+*  subjectAltName: host "enetmanager-test.cbccom.cn" matched cert's "enetmanager-test.cbccom.cn"
+
+*  issuer: C=CN; ST=Shanghai; O=CBCTech; OU=GR; CN=CBC_Intermediate_CA
+
+*  SSL certificate verify ok.
+
+* using HTTP/1.1
+
+} [5 bytes data]
+
+> POST /cert/v2/ensrv/ztp/devices/0SCTS6DZ2WPBG/enroll HTTP/1.1
+
+
+> Host: enetmanager-test.cbccom.cn
+
+
+> User-Agent: curl/7.88.1
+
+
+> Accept: */*
+
+
+> Content-Type: application/json
+
+
+> Content-Length: 81
+
+
+> 
+
+
+} [81 bytes data]
+
+< HTTP/1.1 200 
+
+
+< Server: nginx
+
+
+< Date: Mon, 30 Nov 2026 09:32:47 GMT
+
+
+< Content-Type: application/json
+
+
+< Transfer-Encoding: chunked
+
+
+< Connection: keep-alive
+
+
+< 
+
+
+{ [247 bytes data]
+
+
+100   317    0   236  100    81    748    256 --:--:-- --:--:-- --:--:--  1006
+
+* Connection #0 to host enetmanager-test.cbccom.cn left intact
+
+Debug: Response received from home-manager:
+
+{"id":"8218ba84-c407-4229-a64d-b9b244d98b3c","controllers":{"defaultCtrl":{"forwardTlsAuthMode":"mtls","forwardConnectAddress":"172.16.30.173:9099","reverseTlsAuthMode":"mtls","reverseConnectAddress":"172.16.30.173:8099","priority":1}}}
+
+Info: updating argus hostname...
+
+Info: hostname is not changed
+
+Info: updating argus agent configuration file /root/cbc/agent/agent/config/cfg.json
+
+Info: building home anchor configuration...
+
+Info: Device is successfully enrolled in Home-Manager
+
+Info: ZTP state-machine is rotated to "enrolled".
+
+Info: ZTP state-machine evolution is completed and auto_ztp job is stopped.
+
+anchors target address(es) [172.16.30.173] added to route manager
+
+Debug: route manager configuration so far...
+
+{"target_addresses": {"ztp": {"dns-servers": ["101.226.4.6", "123.125.81.6", "1.0.0.1"], "ntp-servers": ["193.182.111.12", "5.79.108.34", "139.199.214.202", "193.182.111.142"], "swrepo": ["172.17.9.191"], "home-manager": ["172.16.30.171"], "anchors": ["172.16.30.173"]}}}
+
+Configuration of target_addresses for ztp has been updated.
+
+Reload configuration ...
+
+Configuration reloaded successfully; service continues running.
+
+OK.
+
+Info: try to upgrade/install mandatory packages...
+
+Info: Using SW repository https://sw-repo.cbctech.com...
+
+Info: Succeeded to get device type based package metadata.
+
+Info: Downloading enetpatch2308r3-5.0.0-x86_64.deb from https://sw-repo.cbctech.com...
+
+Info: Succeeded to download enetpatch2308r3-5.0.0-x86_64.deb.
+
+Info: Installing enetpatch2308r3-5.0.0-x86_64.deb...
+
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 83650 files and directories currently installed.)
+
+Preparing to unpack .../enetpatch2308r3-5.0.0-x86_64.deb ...
+
+The OS version is 23.08, now installing enetpatch2308r3.
+
+Unpacking enetpatch2308r3 (5.0.0+d6ae662) over (3.0.0+a20d1fb) ...
+
+Setting up enetpatch2308r3 (5.0.0+d6ae662) ...
+
+Info: Succeeded to install enetpatch2308r3-5.0.0-x86_64.deb.
+
+Info: Downloading static-track-4.1.5-x86_64.deb from https://sw-repo.cbctech.com...
+
+Info: Succeeded to download static-track-4.1.5-x86_64.deb.
+
+Info: Installing static-track-4.1.5-x86_64.deb...
+
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 83654 files and directories currently installed.)
+
+Preparing to unpack .../static-track-4.1.5-x86_64.deb ...
+
+Unpacking static-track (4.1.5+0fc194+0fc1949) over (4.1.1+5a89b3+39f4153) ...
+
+Setting up static-track (4.1.5+0fc194+0fc1949) ...
+
+Done!
+
+Info: Succeeded to install static-track-4.1.5-x86_64.deb.
+
+Info: Downloading traffic-breakout-1.2.5-x86_64.deb from https://sw-repo.cbctech.com...
+
+Info: Succeeded to download traffic-breakout-1.2.5-x86_64.deb.
+
+Info: Installing traffic-breakout-1.2.5-x86_64.deb...
+
+Selecting previously unselected package traffic-breakout.
+
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 83657 files and directories currently installed.)
+
+Preparing to unpack .../traffic-breakout-1.2.5-x86_64.deb ...
+
+Installing traffic breakout.
+
+Unpacking traffic-breakout (1.2.5+1588df9) ...
+
+Setting up traffic-breakout (1.2.5+1588df9) ...
+
+Restarting enettbo.service
+
+[eNetTBO] Running in operation mode.
+
+TBO is running in policy mode.
+
+[eNetTBO] Reload eNetTBO service
+
+[eNetTBO] Update completed.
+
+Installation is completed.
+
+Info: Succeeded to install traffic-breakout-1.2.5-x86_64.deb.
+
+Info: Downloading enettcpmss-1.1.1-x86_64.deb from https://sw-repo.cbctech.com...
+
+Info: Succeeded to download enettcpmss-1.1.1-x86_64.deb.
+
+Info: Installing enettcpmss-1.1.1-x86_64.deb...
+
+Selecting previously unselected package enettcpmss.
+
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 83727 files and directories currently installed.)
+
+Preparing to unpack .../enettcpmss-1.1.1-x86_64.deb ...
+
+Unpacking enettcpmss (1.1.1+4d2eb8-af0af7+4f4cfb0) ...
+
+Setting up enettcpmss (1.1.1+4d2eb8-af0af7+4f4cfb0) ...
+
+Info: Succeeded to install enettcpmss-1.1.1-x86_64.deb.
+
+Info: Downloading enet-command-line-1.2.2-x86_64.deb from https://sw-repo.cbctech.com...
+
+Info: Succeeded to download enet-command-line-1.2.2-x86_64.deb.
+
+Info: Installing enet-command-line-1.2.2-x86_64.deb...
+
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 83789 files and directories currently installed.)
+
+Preparing to unpack .../enet-command-line-1.2.2-x86_64.deb ...
+
+Unpacking enet-command-line (1.2.2+c7dcca+c7dcca3) over (1.1.7+d24ca3+d24ca35) ...
+
+Setting up enet-command-line (1.2.2+c7dcca+c7dcca3) ...
+
+Done!
+
+Info: Succeeded to install enet-command-line-1.2.2-x86_64.deb.
+
+Info: successfully determined IP address for Home-Manager enetmanager-test.cbccom.cn using device configured DNS servers: 172.16.30.171
+
+Debug: Generated payload to register device:
+
+  - Device SN:       0SCTS6DZ2WPBG
+
+  - Request Payload:
+
+ {"sysInfo": {"model": "VX", "node_type": "ECR", "system_type": "virtualized", "os_release": "enetos_23.08", "os_version": 23.08, "os_type": 1, "hw_arch": "x86_64", "hw_vendor": "CBC", "hw_model": "virtualized", "hw_sn": "005056A4A217", "persistent_sn": "0SCTS6DZ2WPBG", "hw_cpu_model": "virtualized", "hw_cpu_socket_number": 2, "hw_cpu_core_number": 2, "hw_memory_size": 2048, "hw_disk_size": 20480, "hw_interface_number": 2, "4g": "NONE", "5g": "NONE", "ethernet_itfs_info": "eth0:TP:;eth1:TP:;", "cellular_itfs_info": "", "image_release": "eNetOS 23.08 R3-P3", "wifi_module_type": ""}, "pkgInfo": {"argus-agent": "2.2.9", "enet-command-line": "1.2.2+c7dcca+c7dcca3", "enet-configd": "1.1.2+a3af310", "enet-depm": "1.0.9", "enet-homelinker": "1.0.9+2844800", "enet-interface-mgmt": "1.0.6+10b8ed-5c0d46+a20d1fb", "enet-inventory": "1.1.5+f4eb243", "enet-user-level": "1.0.8+a20d1fb", "enet-vpn-ipsec-patch2308": "1.0.5+5bd36e-cf0907+a20d1fb", "enetcommit": "1.1.2+a20d1fb", "enetfirewall": "1.0.7+b148b01", "enetpatch2308r3": "5.0.0+d6ae662", "enetroutemanager": "2.0.5+061a92+061a92f", "enettcpmss": "1.1.1+4d2eb8-af0af7+4f4cfb0", "enetuser": "1.0.6+59af511", "ipm-agent": "2.1.25", "static-track": "4.1.5+0fc194+0fc1949", "traffic-breakout": "1.2.5+1588df9", "ztp": "1.1.7+70d54ab"}, "ztpVersion": "1.1.7"}
+
+
+
+Note: Unnecessary use of -X or --request, POST is already inferred.
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 172.16.30.171:443...
+
+* Connected to enetmanager-test.cbccom.cn (172.16.30.171) port 443 (#0)
+
+* ALPN: offers h2,http/1.1
+
+} [5 bytes data]
+
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+
+} [512 bytes data]
+
+*  CAfile: /root/cbc/ztp/certs/ca.cert
+
+*  CApath: /etc/ssl/certs
+
+{ [5 bytes data]
+
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+
+{ [112 bytes data]
+
+* TLSv1.2 (IN), TLS handshake, Certificate (11):
+
+{ [999 bytes data]
+
+* TLSv1.2 (IN), TLS handshake, Server key exchange (12):
+
+{ [300 bytes data]
+
+* TLSv1.2 (IN), TLS handshake, Request CERT (13):
+
+{ [251 bytes data]
+
+* TLSv1.2 (IN), TLS handshake, Server finished (14):
+
+{ [4 bytes data]
+
+* TLSv1.2 (OUT), TLS handshake, Certificate (11):
+
+} [1898 bytes data]
+
+* TLSv1.2 (OUT), TLS handshake, Client key exchange (16):
+
+} [37 bytes data]
+
+* TLSv1.2 (OUT), TLS handshake, CERT verify (15):
+
+} [264 bytes data]
+
+* TLSv1.2 (OUT), TLS change cipher, Change cipher spec (1):
+
+} [1 bytes data]
+
+* TLSv1.2 (OUT), TLS handshake, Finished (20):
+
+} [16 bytes data]
+
+* TLSv1.2 (IN), TLS handshake, Finished (20):
+
+{ [16 bytes data]
+
+* SSL connection using TLSv1.2 / ECDHE-RSA-AES256-GCM-SHA384
+
+* ALPN: server accepted http/1.1
+
+* Server certificate:
+
+*  subject: C=CN; ST=ShangHai; O=CBCTech; OU=MANAGER; CN=Manager
+
+*  start date: Jun 25 07:24:02 2025 GMT
+
+*  expire date: Jun 13 07:24:02 2075 GMT
+
+*  subjectAltName: host "enetmanager-test.cbccom.cn" matched cert's "enetmanager-test.cbccom.cn"
+
+*  issuer: C=CN; ST=Shanghai; O=CBCTech; OU=GR; CN=CBC_Intermediate_CA
+
+*  SSL certificate verify ok.
+
+* using HTTP/1.1
+
+} [5 bytes data]
+
+> POST /cert/v2/dm/ztp/devices/0SCTS6DZ2WPBG/report HTTP/1.1
+
+
+> Host: enetmanager-test.cbccom.cn
+
+
+> User-Agent: curl/7.88.1
+
+
+> Accept: */*
+
+
+> Content-Type: application/json
+
+
+> Content-Length: 1309
+
+
+> 
+
+
+} [1309 bytes data]
+
+
+100  1309    0     0  100  1309      0   1087  0:00:01  0:00:01 --:--:--  1088< HTTP/1.1 200 
+
+
+< Server: nginx
+
+
+< Date: Mon, 30 Nov 2026 09:33:26 GMT
+
+
+< Content-Type: application/json
+
+
+< Content-Length: 13
+
+
+< Connection: keep-alive
+
+
+< 
+
+
+{ [13 bytes data]
+
+
+100  1322  100    13  100  1309      9    917  0:00:01  0:00:01 --:--:--   926
+100  1322  100    13  100  1309      9    917  0:00:01  0:00:01 --:--:--   926
+
+* Connection #0 to host enetmanager-test.cbccom.cn left intact
+
+Debug: Response received from home-manager:
+
+0SCTS6DZ2WPBG
+
+End of ZTP operation. Press enter or Ctrl-C to break and continue.
+
+
+Execute cmd: sudo ztp -S
+Execute cmd result:  + Device SN:           0SCTS6DZ2WPBG
+
+ + Device Key:          activation:e899cf0301ded15bb239d42a03a271f60a0a11cf
+
+ + ZTP State:           enrolled
+
+ + Global-Register URL: https://gr-test.cbccom.cn
+
+ + Home-Manager URL:    https://enetmanager-test.cbccom.cn
+
+ + Home-Controller connection to defaultCtrl:
+
+   - Reverse tunnel admin state:    Enabled
+
+   - Reverse tunnel address:        172.16.30.173:8099 [Connected]
+
+   - Reverse tunnel TLS encryption: Enabled
+
+   - Forward tunnel admin state:    Enabled
+
+   - Forward tunnel address:        172.16.30.173:9099 [Connected]
+
+   - Forward tunnel TLS encryption: Enabled
+
+ + Reverse tunnel address: 172.16.30.173:24413
+
+
+SUCCESS. deviceSn=0SCTS6DZ2WPBG, deviceId=3c7a5dc0-419f-4c02-aeb0-9459d2da3c2f, dmDeviceId=8218ba84-c407-4229-a64d-b9b244d98b3c, state=enrolled

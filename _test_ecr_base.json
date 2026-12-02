@@ -1,0 +1,814 @@
+{
+  "site_type1": {
+    "addresses": [],
+    "netboxClusters": [],
+    "netboxPrefixes": [
+      {
+        "clusterId": 9,
+        "clusterName": "SH406-RND",
+        "id": 19,
+        "networkSegmentAddress": "172.17.13.0/24",
+        "resourcesType": "Internet",
+        "usable": true,
+        "vlanName": "SH406_RND_V82_Internet"
+      },
+      {
+        "clusterId": 9,
+        "clusterName": "SH406-RND",
+        "id": 1,
+        "networkSegmentAddress": "192.168.109.0/24",
+        "resourcesType": "PDIA-BGP",
+        "usable": true,
+        "vlanName": "SH406_RND_V100_Internet_Test"
+      }
+    ],
+    "netboxVlans": []
+  },
+  "site_type2": {
+    "addresses": [],
+    "netboxClusters": [
+      {
+        "id": 9,
+        "name": "SH406-RND"
+      }
+    ],
+    "netboxPrefixes": [],
+    "netboxVlans": []
+  },
+  "image_versions": [
+    {
+      "eNetOS-1.2.8": {
+        "id": null,
+        "os": "1.2.8",
+        "type": "ecr",
+        "name": null,
+        "nameTemp": "ECR-TEMP-128-1019-%dG",
+        "diskRange": null,
+        "visible": true,
+        "funcs": [
+          "needDhcp",
+          "noChangeEth0",
+          "noChangeDisk"
+        ]
+      },
+      "FortiGate-7.2.7": {
+        "id": null,
+        "os": "7.2.7",
+        "type": "forti",
+        "name": "FortiGate-7.2.7",
+        "nameTemp": null,
+        "diskRange": "30-200",
+        "visible": true,
+        "funcs": [
+          "supportSn",
+          "supportVapp"
+        ]
+      },
+      "FortiGate-7.4.5": {
+        "id": null,
+        "os": "7.4.5",
+        "type": "forti",
+        "name": "FortiGate-7.4.5",
+        "nameTemp": null,
+        "diskRange": "30-200",
+        "visible": true,
+        "funcs": [
+          "supportSn",
+          "supportVapp"
+        ]
+      },
+      "FortiGate-7.6.7": {
+        "id": null,
+        "os": "fortigate",
+        "type": "forti",
+        "name": "FortiGate-7.6.7",
+        "nameTemp": null,
+        "diskRange": "30-200",
+        "visible": true,
+        "funcs": [
+          "supportSn",
+          "supportVapp"
+        ]
+      },
+      "eNetOS-2109-CP1": {
+        "id": null,
+        "os": "1.2.8",
+        "type": "ecr",
+        "name": "eNetOS-2109-CP1",
+        "nameTemp": null,
+        "diskRange": "10-200",
+        "visible": true,
+        "funcs": [
+          "supportSn",
+          "supportVapp"
+        ]
+      },
+      "FortiGate-7.2.11": {
+        "id": null,
+        "os": "7.2.11",
+        "type": "forti",
+        "name": "FortiGate-7.2.11",
+        "nameTemp": null,
+        "diskRange": "30-200",
+        "visible": true,
+        "funcs": [
+          "supportSn",
+          "supportVapp"
+        ]
+      },
+      "CentOS-7-20260916": {
+        "id": null,
+        "os": "centos",
+        "type": "centos",
+        "name": "Centos7_Template_260916",
+        "nameTemp": null,
+        "diskRange": "10-500",
+        "visible": true,
+        "funcs": [
+          "supportVapp"
+        ]
+      },
+      "eNetOS-2109-CP1-GR": {
+        "id": null,
+        "os": "1.2.8",
+        "type": "ecr",
+        "name": "eNetOS-2109-CP1-251216",
+        "nameTemp": null,
+        "diskRange": "10-200",
+        "visible": true,
+        "funcs": [
+          "supportSn",
+          "supportVapp",
+          "supportGr"
+        ]
+      },
+      "eNetOS-2308-R3P3-251230": {
+        "id": null,
+        "os": "eNetOS 23.08 R3-P3",
+        "type": "ecr",
+        "name": "eNetOS-2308-R3-P3-251230",
+        "nameTemp": null,
+        "diskRange": "10-200",
+        "visible": true,
+        "funcs": [
+          "supportSn",
+          "supportVapp",
+          "supportGr"
+        ]
+      },
+      "Ubuntu-Ser-24.04.2-20261010": {
+        "id": null,
+        "os": "ubuntu",
+        "type": "ubuntu",
+        "name": "ubuntu-ser-24.04.2-template",
+        "nameTemp": null,
+        "diskRange": "50-500",
+        "visible": true,
+        "funcs": [
+          "supportVapp"
+        ]
+      }
+    },
+    {
+      "eNetOS-1.2.8": {
+        "id": null,
+        "os": "1.2.8",
+        "type": "ecr",
+        "name": null,
+        "nameTemp": "ECR-TEMP-128-1019-%dG",
+        "diskRange": null,
+        "visible": true,
+        "funcs": [
+          "needDhcp",
+          "noChangeEth0",
+          "noChangeDisk"
+        ]
+      },
+      "FortiGate-7.2.7": {
+        "id": null,
+        "os": "7.2.7",
+        "type": "forti",
+        "name": "FortiGate-7.2.7",
+        "nameTemp": null,
+        "diskRange": "30-200",
+        "visible": true,
+        "funcs": [
+          "supportSn",
+          "supportVapp"
+        ]
+      },
+      "eNetOS-2109-CP1": {
+        "id": null,
+        "os": "1.2.8",
+        "type": "ecr",
+        "name": "eNetOS-2109-CP1",
+        "nameTemp": null,
+        "diskRange": "10-200",
+        "visible": true,
+        "funcs": [
+          "supportSn",
+          "supportVapp"
+        ]
+      },
+      "FortiGate-7.0.15": {
+        "id": null,
+        "os": "7.0.15",
+        "type": "forti",
+        "name": "FortiGate-7.0.15",
+        "nameTemp": null,
+        "diskRange": "30-200",
+        "visible": true,
+        "funcs": [
+          "supportSn",
+          "supportVapp"
+        ]
+      },
+      "eNetOS-2308-R1P0": {
+        "id": null,
+        "os": "eNetOS 23.08 R1-P0",
+        "type": "ecr",
+        "name": "eNetOS-2308-R1-P0",
+        "nameTemp": null,
+        "diskRange": "10-200",
+        "visible": null,
+        "funcs": [
+          "supportSn",
+          "supportVapp"
+        ]
+      },
+      "eNetOS-2308-R2P0": {
+        "id": null,
+        "os": "eNetOS 23.08 R2-P0",
+        "type": "ecr",
+        "name": "eNetOS-2308-R2-P0",
+        "nameTemp": null,
+        "diskRange": "10-200",
+        "visible": null,
+        "funcs": [
+          "supportSn",
+          "supportVapp"
+        ]
+      },
+      "eNetOS-2308-R2P0 20250311": {
+        "id": null,
+        "os": "eNetOS 23.08 R2-P0",
+        "type": "ecr",
+        "name": "eNetOS-2308-R2-P0-0311",
+        "nameTemp": null,
+        "diskRange": "10-200",
+        "visible": true,
+        "funcs": [
+          "supportSn",
+          "supportVapp"
+        ]
+      },
+      "eNetOS-2308-R2P0 20250331": {
+        "id": null,
+        "os": "eNetOS 23.08 R2-P0",
+        "type": "ecr",
+        "name": "eNetOS-2308-R2-P0-0331",
+        "nameTemp": null,
+        "diskRange": "10-200",
+        "visible": true,
+        "funcs": [
+          "supportSn",
+          "supportVapp"
+        ]
+      },
+      "eNetOS-2308-R3P0 20250410": {
+        "id": null,
+        "os": "eNetOS 23.08 R3-P0",
+        "type": "ecr",
+        "name": "eNetOS-2308-R3-P0-0410",
+        "nameTemp": null,
+        "diskRange": "10-200",
+        "visible": true,
+        "funcs": [
+          "supportSn",
+          "supportVapp"
+        ]
+      }
+    },
+    {
+      "eNetOS-1.2.8": {
+        "id": "ami-0cfe05837fb8a6c0b",
+        "os": "eNetOS-2109-CP1",
+        "type": "ecr",
+        "name": null,
+        "nameTemp": null,
+        "diskRange": null,
+        "visible": true,
+        "funcs": [
+          "noChangeEth0"
+        ]
+      }
+    },
+    {
+      "eNetOS-1.2.8": {
+        "id": "img-35hx931n",
+        "os": "1.2.8",
+        "type": "ecr",
+        "name": null,
+        "nameTemp": null,
+        "diskRange": null,
+        "visible": true,
+        "funcs": []
+      }
+    },
+    {
+      "eNetOS-1.2.8": {
+        "id": "ocid1.image.oc1..aaaaaaaaiulr5emgsy6gc5uyutjggz5cwhcvkdv4aij7nlz5oftzse5iwasq",
+        "os": "1.2.8",
+        "type": "ecr",
+        "name": null,
+        "nameTemp": null,
+        "diskRange": null,
+        "visible": true,
+        "funcs": []
+      }
+    },
+    {
+      "eNetOS-1.2.8": {
+        "id": "m-uf67pssu4amffjzm97mk",
+        "os": "1.2.8",
+        "type": "ecr",
+        "name": null,
+        "nameTemp": null,
+        "diskRange": null,
+        "visible": true,
+        "funcs": []
+      }
+    },
+    {
+      "eNetOS-1.2.8": {
+        "id": "cbc_resource_2023/providers/Microsoft.Compute/galleries/ecros1280/images/ECROS_128/versions/1.2.2",
+        "os": "1.2.8",
+        "type": "ecr",
+        "name": null,
+        "nameTemp": null,
+        "diskRange": null,
+        "visible": true,
+        "funcs": []
+      }
+    },
+    {
+      "eNetOS-1.2.8": {
+        "id": "enetos_japan/providers/Microsoft.Compute/galleries/eNetOS/images/ECR128/versions/2023.05.15",
+        "os": "1.2.8",
+        "type": "ecr",
+        "name": null,
+        "nameTemp": null,
+        "diskRange": null,
+        "visible": true,
+        "funcs": []
+      }
+    }
+  ],
+  "sites": [
+    {
+      "city": "北京",
+      "country": "中国",
+      "id": 1,
+      "name": "BJ2-BJRW",
+      "region": "华北"
+    },
+    {
+      "city": "北京",
+      "country": "中国",
+      "id": 5,
+      "name": "BJ3-BJTN",
+      "region": "华北"
+    },
+    {
+      "city": "成都",
+      "country": "中国",
+      "id": 7,
+      "name": "CD2-XXG",
+      "region": "西南"
+    },
+    {
+      "city": "大连",
+      "country": "中国",
+      "id": 4,
+      "name": "DL2-SZY",
+      "region": "华北"
+    },
+    {
+      "city": "法兰克福",
+      "country": "德国",
+      "id": 59,
+      "name": "EU1",
+      "region": "东部"
+    },
+    {
+      "city": "广州",
+      "country": "中国",
+      "id": 10,
+      "name": "GUZ1-HK",
+      "region": "华南"
+    },
+    {
+      "city": "广州",
+      "country": "中国",
+      "id": 13,
+      "name": "GZ3-GZAF",
+      "region": "华南"
+    },
+    {
+      "city": "香港",
+      "country": "中国",
+      "id": 9,
+      "name": "HK2-HKTKO",
+      "region": "特别行政区"
+    },
+    {
+      "city": "东京",
+      "country": "日本",
+      "id": 346,
+      "name": "JP2",
+      "region": "亚太地区"
+    },
+    {
+      "city": "青岛",
+      "country": "中国",
+      "id": 3,
+      "name": "QID1-HX",
+      "region": "华北"
+    },
+    {
+      "city": "上海",
+      "country": "中国",
+      "id": 8,
+      "name": "SH406",
+      "region": "华东"
+    },
+    {
+      "city": "上海",
+      "country": "中国",
+      "id": 2,
+      "name": "SH5-GDS",
+      "region": "华东"
+    },
+    {
+      "city": "上海",
+      "country": "中国",
+      "id": 1,
+      "name": "SH8",
+      "region": "华东"
+    },
+    {
+      "city": "新加坡",
+      "country": "新加坡",
+      "id": 14,
+      "name": "SIG1",
+      "region": "新加坡"
+    },
+    {
+      "city": "武汉",
+      "country": "中国",
+      "id": 11,
+      "name": "WUH2-ZX",
+      "region": "华南"
+    },
+    {
+      "city": "西安",
+      "country": "中国",
+      "id": 12,
+      "name": "XA1-ZX",
+      "region": "西北"
+    },
+    {
+      "city": "厦门",
+      "country": "中国",
+      "id": 342,
+      "name": "XM1",
+      "region": "亚太地区"
+    }
+  ],
+  "platforms": [
+    {
+      "id": "0212e1e5-6412-4d11-bfd9-f4180cfa40ae",
+      "type": "Azure",
+      "name": "Azure",
+      "disk": [
+        {
+          "size": 10,
+          "isDefault": true
+        },
+        {
+          "size": 20,
+          "isDefault": null
+        },
+        {
+          "size": 50,
+          "isDefault": null
+        }
+      ]
+    },
+    {
+      "id": "544ae4fd-8dd3-4367-a706-27e1acd7b80e",
+      "type": "AliCloud",
+      "name": "AliCloud",
+      "disk": [
+        {
+          "size": 40,
+          "isDefault": true
+        },
+        {
+          "size": 100,
+          "isDefault": null
+        }
+      ]
+    },
+    {
+      "id": "927c952e-74cb-45a6-80f4-60d381930ff1",
+      "type": "Azure-CN",
+      "name": "Azure-CN",
+      "disk": [
+        {
+          "size": 10,
+          "isDefault": true
+        },
+        {
+          "size": 20,
+          "isDefault": null
+        },
+        {
+          "size": 50,
+          "isDefault": null
+        }
+      ]
+    },
+    {
+      "id": "98876a28-c166-11ed-a93a-0050568d69ef",
+      "type": "AWS",
+      "name": "AWS",
+      "disk": [
+        {
+          "size": 10,
+          "isDefault": true
+        },
+        {
+          "size": 20,
+          "isDefault": null
+        },
+        {
+          "size": 50,
+          "isDefault": null
+        },
+        {
+          "size": 100,
+          "isDefault": null
+        }
+      ]
+    },
+    {
+      "id": "9e3c2c6f-2776-4956-9c35-80c674091f96",
+      "type": "Tencent",
+      "name": "Tencent",
+      "disk": [
+        {
+          "size": 20,
+          "isDefault": true
+        },
+        {
+          "size": 50,
+          "isDefault": null
+        },
+        {
+          "size": 100,
+          "isDefault": null
+        }
+      ]
+    },
+    {
+      "id": "a01b2ab7-c166-11ed-a93a-0050568d69ef",
+      "type": "Oracle",
+      "name": "Oracle",
+      "disk": [
+        {
+          "size": 50,
+          "isDefault": true
+        },
+        {
+          "size": 100,
+          "isDefault": null
+        }
+      ]
+    },
+    {
+      "id": "b150d014-58ca-11ed-a93a-0050568d69ef",
+      "type": "vCenter",
+      "name": "CBC",
+      "disk": [
+        {
+          "size": 10,
+          "isDefault": true
+        },
+        {
+          "size": 20,
+          "isDefault": null
+        },
+        {
+          "size": 100,
+          "isDefault": null
+        }
+      ]
+    },
+    {
+      "id": "d88526fc-c857-11ed-a93a-0050568d69ef",
+      "type": "AWS-CN",
+      "name": "AWS-CN",
+      "disk": [
+        {
+          "size": 10,
+          "isDefault": true
+        },
+        {
+          "size": 20,
+          "isDefault": null
+        },
+        {
+          "size": 50,
+          "isDefault": null
+        },
+        {
+          "size": 100,
+          "isDefault": null
+        }
+      ]
+    }
+  ],
+  "config_templates": [
+    {
+      "cloudType": 1,
+      "cpuCores": 1,
+      "id": "18999031-5068-11ed-a93a-0050568d69ef",
+      "instanceTemplate": "1Core/1G",
+      "memorySize": 1024,
+      "platformName": "CBC",
+      "siteName": null,
+      "sortOrder": 1
+    },
+    {
+      "cloudType": 1,
+      "cpuCores": 1,
+      "id": "c822ce44-424a-41ba-9ccd-8c26a2d215d0",
+      "instanceTemplate": "1Core/2G",
+      "memorySize": 2048,
+      "platformName": "CBC",
+      "siteName": null,
+      "sortOrder": 2
+    },
+    {
+      "cloudType": 1,
+      "cpuCores": 2,
+      "id": "1db2e48e-5a7a-11ed-a93a-0050568d69ef",
+      "instanceTemplate": "2Core/1G",
+      "memorySize": 1024,
+      "platformName": "CBC",
+      "siteName": null,
+      "sortOrder": 3
+    },
+    {
+      "cloudType": 1,
+      "cpuCores": 2,
+      "id": "1db7e77f-5a7a-11ed-a93a-0050568d69ef",
+      "instanceTemplate": "2Core/2G",
+      "memorySize": 2048,
+      "platformName": "CBC",
+      "siteName": null,
+      "sortOrder": 4
+    },
+    {
+      "cloudType": 1,
+      "cpuCores": 2,
+      "id": "839c35a5-2260-11ef-a93a-0050568d69ef",
+      "instanceTemplate": "2Core/4G",
+      "memorySize": 4096,
+      "platformName": "CBC",
+      "siteName": null,
+      "sortOrder": 5
+    },
+    {
+      "cloudType": 1,
+      "cpuCores": 4,
+      "id": "1dc24b26-5a7a-11ed-a93a-0050568d69ef",
+      "instanceTemplate": "4Core/2G",
+      "memorySize": 2048,
+      "platformName": "CBC",
+      "siteName": null,
+      "sortOrder": 6
+    },
+    {
+      "cloudType": 1,
+      "cpuCores": 4,
+      "id": "83a0f930-2260-11ef-a93a-0050568d69ef",
+      "instanceTemplate": "4Core/4G",
+      "memorySize": 4096,
+      "platformName": "CBC",
+      "siteName": null,
+      "sortOrder": 7
+    },
+    {
+      "cloudType": 1,
+      "cpuCores": 4,
+      "id": "f5583d8c-72e3-11ee-a93a-0050568d69ef",
+      "instanceTemplate": "4Core/8G",
+      "memorySize": 8192,
+      "platformName": "CBC",
+      "siteName": null,
+      "sortOrder": 8
+    },
+    {
+      "cloudType": 1,
+      "cpuCores": 8,
+      "id": "1dc7366e-5a7a-11ed-a93a-0050568d69ef",
+      "instanceTemplate": "8Core/2G",
+      "memorySize": 2048,
+      "platformName": "CBC",
+      "siteName": null,
+      "sortOrder": 9
+    },
+    {
+      "cloudType": 1,
+      "cpuCores": 8,
+      "id": "6ae5de24-8f97-4843-824b-632871bbb471",
+      "instanceTemplate": "8Core/4G",
+      "memorySize": 4096,
+      "platformName": "CBC",
+      "siteName": null,
+      "sortOrder": 10
+    },
+    {
+      "cloudType": 1,
+      "cpuCores": 8,
+      "id": "286f03b5-3cae-4dae-af2b-73b8f10bbc26",
+      "instanceTemplate": "8Core/8G",
+      "memorySize": 8192,
+      "platformName": "CBC",
+      "siteName": null,
+      "sortOrder": 11
+    },
+    {
+      "cloudType": 1,
+      "cpuCores": 8,
+      "id": "8bf69da8-485a-4ebd-9715-933f5a67acd9",
+      "instanceTemplate": "8Core/16G",
+      "memorySize": 16384,
+      "platformName": "CBC",
+      "siteName": null,
+      "sortOrder": 12
+    },
+    {
+      "cloudType": 1,
+      "cpuCores": 16,
+      "id": "1dcd444c-5a7a-11ed-a93a-0050568d69ef",
+      "instanceTemplate": "16Core/2G",
+      "memorySize": 2048,
+      "platformName": "CBC",
+      "siteName": null,
+      "sortOrder": 13
+    },
+    {
+      "cloudType": 1,
+      "cpuCores": 16,
+      "id": "b6e83994-8d28-4a23-a307-0e601875e7b0",
+      "instanceTemplate": "16Core/4G",
+      "memorySize": 4096,
+      "platformName": "CBC",
+      "siteName": null,
+      "sortOrder": 14
+    },
+    {
+      "cloudType": 1,
+      "cpuCores": 16,
+      "id": "7a73ea06-1482-4f4d-afe2-1f72487483fd",
+      "instanceTemplate": "16Core/8G",
+      "memorySize": 8192,
+      "platformName": "CBC",
+      "siteName": null,
+      "sortOrder": 15
+    },
+    {
+      "cloudType": 1,
+      "cpuCores": 16,
+      "id": "2c95664c-5aa6-41ac-9289-86f9a48ca19b",
+      "instanceTemplate": "16Core/16G",
+      "memorySize": 16384,
+      "platformName": "CBC",
+      "siteName": null,
+      "sortOrder": 16
+    },
+    {
+      "cloudType": 1,
+      "cpuCores": 16,
+      "id": "c4d15441-504d-42b2-bd3a-fe818fee0211",
+      "instanceTemplate": "16Core/32G",
+      "memorySize": 32768,
+      "platformName": "CBC",
+      "siteName": null,
+      "sortOrder": 17
+    }
+  ]
+}
