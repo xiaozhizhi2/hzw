@@ -149,10 +149,35 @@ def _xq_json(url: str) -> dict:
     return json.loads(_xq_opener.open(url, timeout=10).read().decode("utf-8", "ignore"))
 
 
+def _xq_night_quotes(codes: list[str]) -> dict[str, dict]:
+    """雪球批量报价，取出隔夜（夜盘）时段的价、涨跌幅。返回 {us<symbol>: {...}}。"""
+    if not codes:
+        return {}
+    syms = [_us_symbol(c) for c in codes]
+    url = (
+        "https://stock.xueqiu.com/v5/stock/batch/quote.json"
+        f"?symbol={urllib.parse.quote(','.join(syms))}&extend=detail"
+    )
+    try:
+        items = (_xq_json(url).get("data") or {}).get("items") or []
+    except Exception:
+        return {}
+    out: dict[str, dict] = {}
+    for it in items:
+        q = it.get("quote") or {}
+        sym = str(q.get("symbol", "")).lstrip(".").lower()
+        if not sym:
+            continue
+        out["us" + sym] = q
+    return out
+
+
 def _fetch_us_quotes(codes: list[str]) -> dict[str, Quote]:
     """美股实时行情（新浪 gb_<symbol>，一次批量）。
 
     字段：0名称 1现价 2涨跌幅 3时间 4涨跌额 5开盘 6最高 7最低 8/9 52周高低 10成交量
+
+    23/5 隔夜时段新浪价格不刷新，改用雪球 batch quote 的夜盘价覆盖。
     """
     symbols = [c[2:].lower() for c in codes]
     url = "https://hq.sinajs.cn/list=" + ",".join("gb_" + s for s in symbols)
@@ -176,6 +201,13 @@ def _fetch_us_quotes(codes: list[str]) -> dict[str, Quote]:
         if len(fields) < 8 or _f(fields[1]) <= 0:
             continue  # 空数据（代码不存在或停牌）
         price, change = _f(fields[1]), _f(fields[4])
+        pct = _f(fields[2])
+        if change == 0 and pct == 0 and len(fields) > 26:
+            # 部分美指（如 SOX）新浪不给涨跌字段，用第 27 位昨收自行计算
+            prev = _f(fields[26])
+            if prev > 0 and price > 0:
+                change = price - prev
+                pct = change / prev * 100.0
         results["us" + symbol] = Quote(
             code="us" + symbol,
             name=fields[0],
@@ -185,12 +217,46 @@ def _fetch_us_quotes(codes: list[str]) -> dict[str, Quote]:
             high=_f(fields[6]),
             low=_f(fields[7]),
             change=change,
-            change_pct=_f(fields[2]),
+            change_pct=pct,
             volume=_f(fields[10]) if len(fields) > 10 else 0.0,
             amount=0.0,
             time=re.sub(r"\D", "", fields[3])[:14] if len(fields) > 3 else "",
         )
+    _apply_us_night_session(results, codes)
     return results
+
+
+def _apply_us_night_session(results: dict[str, Quote], codes: list[str]) -> None:
+    """隔夜时段（23/5）新浪价格不刷新，用雪球夜盘价覆盖。"""
+    night = _xq_night_quotes(codes)
+    for key, q in results.items():
+        nq = night.get(key)
+        if not nq:
+            continue
+        px = _f(nq.get("current_night_session"))
+        ts_night = _f(nq.get("timestamp_night_session"))
+        ts_reg = _f(nq.get("timestamp"))
+        if px <= 0 or ts_night <= ts_reg:
+            continue  # 常规时段，夜盘数据是旧的
+        prev = _f(nq.get("current")) or q.prev_close
+        pct = _f(nq.get("percent_night_session"))
+        change = px - prev if prev > 0 else 0.0
+        if pct == 0 and prev > 0:
+            pct = change / prev * 100.0
+        results[key] = Quote(
+            code=q.code,
+            name=q.name,
+            price=px,
+            prev_close=prev,
+            open=q.open,
+            high=q.high,
+            low=q.low,
+            change=change,
+            change_pct=pct,
+            volume=q.volume,
+            amount=q.amount,
+            time=_dt.datetime.fromtimestamp(ts_night / 1000).strftime("%Y%m%d%H%M%S"),
+        )
 
 
 def _fetch_us_kline(code: str, period: str, count: int) -> list[list]:
