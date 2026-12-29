@@ -12,7 +12,7 @@ A股/港股/美股数据源（腾讯）：
 
 美股（代码以 us 开头，如 usSOX 费城半导体指数）：
 - 实时: https://hq.sinajs.cn/list=gb_<symbol>
-- K线/分时（雪球，需先取 cookie）: https://stock.xueqiu.com/v5/stock/chart/{kline|minute}.json?symbol=<symbol>
+- K线/分时：腾讯 usfqkline / UsMinute，缺数据时回退到雪球
 
 外盘期货（代码以 hf 开头，如 hfNQ 纳斯达克100期货）/ 上金所现货（gds 开头，如 gdsAU9999）：
 - 实时: https://hq.sinajs.cn/list=hf_<symbol> / gds_<symbol>
@@ -23,14 +23,20 @@ from __future__ import annotations
 import datetime as _dt
 import http.cookiejar
 import json
+import math
 import re
 import time
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Optional
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+TIMEOUT = 5
+A_VOLUME = "avol"
+A_VOLUME_NAME = "A股成交量"
+A_INDICES = ("sh000002", "sz399107")  # 上证 A 股指数、深证 A 股指数
 
 _PERIOD_KEYS = {
     "day": ("qfqday", "day"),
@@ -41,7 +47,7 @@ _PERIOD_KEYS = {
 
 @dataclass
 class Quote:
-    """行情快照（A股 / 韩国）。"""
+    """行情快照。time 为行情源给出的时间，各市场时区可能不同。"""
 
     code: str
     name: str
@@ -55,6 +61,7 @@ class Quote:
     volume: float  # 手
     amount: float  # 万元
     time: str  # yyyymmddHHMMSS
+    overnight: bool = False
 
     @property
     def is_up(self) -> bool:
@@ -63,12 +70,96 @@ class Quote:
     @property
     def short_name(self) -> str:
         """ETF 类名称只取 'ETF' 前部分，避免悬浮球/表格溢出。"""
-        return self.name.split("ETF", 1)[0].strip() if "ETF" in self.name else self.name
+        return self.name.partition("ETF")[0].strip() or self.name
+
+    @property
+    def primary_text(self) -> str:
+        return f"{self.price:.{decimals(self.code)}f}"
+
+    @property
+    def secondary_text(self) -> str:
+        return f"{self.change_pct:+.2f}%"
+
+    @property
+    def timestamp(self) -> str:
+        t = self.time
+        if len(t) != 14 or not t.isdigit():
+            return ""
+        return f"{t[4:6]}-{t[6:8]} {t[8:10]}:{t[10:12]}:{t[12:]}"
+
+
+def format_lots(lots: float) -> str:
+    if lots >= 1e8:
+        return f"{lots / 1e8:.3f}亿手"
+    if lots >= 1e4:
+        return f"{lots / 1e4:.2f}万手"
+    return f"{lots:,.0f}手"
+
+
+def format_amount(wan: float) -> str:
+    """输入万元，悬浮球用紧凑的金额单位。"""
+    if wan >= 1e8:
+        return f"{wan / 1e8:.3f}万亿"
+    if wan >= 1e4:
+        return f"{wan / 1e4:.1f}亿"
+    return f"{wan:,.0f}万"
+
+
+@dataclass(frozen=True)
+class MarketVolume:
+    """沪深 A 股当日累计量额。没有股价或涨跌幅，不参与涨跌统计。"""
+    sh: Quote
+    sz: Quote
+    prev_amount: float = 0.0  # 上一交易日同一时刻沪深合计成交额（万元）
+    code = A_VOLUME
+    name = short_name = A_VOLUME_NAME
+
+    @property
+    def timestamp(self) -> str:
+        return min(self.sh.timestamp, self.sz.timestamp)
+
+    @property
+    def volume(self) -> float:
+        return self.sh.volume + self.sz.volume
+
+    @property
+    def amount(self) -> float:
+        return self.sh.amount + self.sz.amount
+
+    @property
+    def primary_text(self) -> str:
+        # 主显示：今日成交额较上一日同一时刻的增减额（亿元），与同花顺"较上一日此时"口径一致。
+        if self.prev_amount > 0:
+            return f"{(self.amount - self.prev_amount) / 1e4:+.0f}亿"
+        return format_amount(self.amount)
+
+    @property
+    def secondary_text(self) -> str:
+        return format_amount(self.amount)
+
+    @property
+    def tooltip(self) -> str:
+        return (f"沪深 A 股（不含北交所）  {self.timestamp}\n"
+                f"成交量 {self.volume:,.0f} 手   成交额 {self.amount / 1e4:,.2f} 亿元\n"
+                f"沪市 {format_lots(self.sh.volume)}   深市 {format_lots(self.sz.volume)}")
+
+
+Snapshot = Quote | MarketVolume
+
+
+def decimals(code: str) -> int:
+    if code.startswith(("sh5", "sz1")):
+        return 3
+    if code.startswith("kr") and code[2:].isdigit():
+        return 0
+    return 2
 
 
 def normalize_code(code: str) -> Optional[str]:
     """'600000' / 'sh600000' / 'kr005930' => 规范化代码；按代码段自动推导市场前缀。"""
     code = code.strip().lower()
+    if code.replace(" ", "") in (A_VOLUME, "a股成交量", "沪深a股成交量", "沪深成交量", "成交量"):
+        return A_VOLUME
     if re.fullmatch(r"(sh|sz|bj)\d{6}", code):
         return code
     # 韩国：kr + 6位代码，或 kr + KOSPI/KOSDAQ 指数
@@ -101,9 +192,9 @@ def normalize_code(code: str) -> Optional[str]:
     return None
 
 
-def _fetch(url: str, encoding: str = "gbk") -> str:
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=10) as resp:
+def _fetch(url: str, encoding: str = "gbk", headers: dict | None = None) -> str:
+    req = urllib.request.Request(url, headers=headers or HEADERS)
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
         return resp.read().decode(encoding, errors="ignore")
 
 
@@ -142,15 +233,17 @@ def _xq_json(url: str) -> dict:
             ("Referer", "https://xueqiu.com/"),
         ]
         try:
-            opener.open("https://xueqiu.com/", timeout=10).read()
+            with opener.open("https://xueqiu.com/", timeout=TIMEOUT) as response:
+                response.read()
         except Exception:
             pass
         _xq_opener = opener
-    return json.loads(_xq_opener.open(url, timeout=10).read().decode("utf-8", "ignore"))
+    with _xq_opener.open(url, timeout=TIMEOUT) as response:
+        return json.load(response)
 
 
 def _xq_night_quotes(codes: list[str]) -> dict[str, dict]:
-    """雪球批量报价，取出隔夜（夜盘）时段的价、涨跌幅。返回 {us<symbol>: {...}}。"""
+    """雪球批量报价（备用）。雪球接口经常返回 400，仅作兜底。"""
     if not codes:
         return {}
     syms = [_us_symbol(c) for c in codes]
@@ -177,14 +270,12 @@ def _fetch_us_quotes(codes: list[str]) -> dict[str, Quote]:
 
     字段：0名称 1现价 2涨跌幅 3时间 4涨跌额 5开盘 6最高 7最低 8/9 52周高低 10成交量
 
-    23/5 隔夜时段新浪价格不刷新，改用雪球 batch quote 的夜盘价覆盖。
+    23/5 隔夜时段使用新浪夜盘字段。
     """
     symbols = [c[2:].lower() for c in codes]
     url = "https://hq.sinajs.cn/list=" + ",".join("gb_" + s for s in symbols)
     try:
-        raw = urllib.request.urlopen(
-            urllib.request.Request(url, headers=US_HEADERS), timeout=10
-        ).read().decode("gbk", errors="ignore")
+        raw = _fetch(url, headers=US_HEADERS)
     except Exception:
         return {}
     results: dict[str, Quote] = {}
@@ -196,8 +287,8 @@ def _fetch_us_quotes(codes: list[str]) -> dict[str, Quote]:
             symbol, body = line.split("=", 1)
         except ValueError:
             continue
-        symbol = symbol.replace("var hq_str_gb_", "").strip()
-        fields = body.strip().strip(';").').split(",")
+        symbol = symbol.replace("var hq_str_gb_", "").strip().lower()
+        fields = body.strip().strip('";').split(",")
         if len(fields) < 8 or _f(fields[1]) <= 0:
             continue  # 空数据（代码不存在或停牌）
         price, change = _f(fields[1]), _f(fields[4])
@@ -222,41 +313,45 @@ def _fetch_us_quotes(codes: list[str]) -> dict[str, Quote]:
             amount=0.0,
             time=re.sub(r"\D", "", fields[3])[:14] if len(fields) > 3 else "",
         )
-    _apply_us_night_session(results, codes)
+        _apply_us_night(fields, results["us" + symbol])
     return results
 
 
-def _apply_us_night_session(results: dict[str, Quote], codes: list[str]) -> None:
-    """隔夜时段（23/5）新浪价格不刷新，用雪球夜盘价覆盖。"""
-    night = _xq_night_quotes(codes)
-    for key, q in results.items():
-        nq = night.get(key)
-        if not nq:
-            continue
-        px = _f(nq.get("current_night_session"))
-        ts_night = _f(nq.get("timestamp_night_session"))
-        ts_reg = _f(nq.get("timestamp"))
-        if px <= 0 or ts_night <= ts_reg:
-            continue  # 常规时段，夜盘数据是旧的
-        prev = _f(nq.get("current")) or q.prev_close
-        pct = _f(nq.get("percent_night_session"))
-        change = px - prev if prev > 0 else 0.0
-        if pct == 0 and prev > 0:
-            pct = change / prev * 100.0
-        results[key] = Quote(
-            code=q.code,
-            name=q.name,
-            price=px,
-            prev_close=prev,
-            open=q.open,
-            high=q.high,
-            low=q.low,
-            change=change,
-            change_pct=pct,
-            volume=q.volume,
-            amount=q.amount,
-            time=_dt.datetime.fromtimestamp(ts_night / 1000).strftime("%Y%m%d%H%M%S"),
-        )
+def _us_ts(text: str) -> _dt.datetime | None:
+    """接口日期无年份。用同一个闰年比较邻近的两个交易时段。"""
+    try:
+        return _dt.datetime.strptime("2000 " + text.strip().removesuffix(" EST").removesuffix(" EDT"),
+                                     "%Y %b %d %I:%M%p")
+    except ValueError:
+        return None
+
+
+def _apply_us_night(fields: list[str], q: Quote) -> None:
+    """新浪下标 21/22/23 分别是夜盘价、涨跌幅、涨跌额。
+
+    仅当夜盘成交时间（第 24 位）晚于常规收盘时间（第 25 位）时才覆盖。
+    """
+    if len(fields) < 26:
+        return
+    night_px = _f(fields[21])
+    if night_px <= 0:
+        return
+    night, regular = _us_ts(fields[24]), _us_ts(fields[25])
+    if not night or not regular:
+        return
+    # 跨年取最近的时间差，避免 12 月旧报价覆盖 1 月新报价。
+    elapsed = (night - regular) % _dt.timedelta(days=366)
+    if not _dt.timedelta(0) < elapsed < _dt.timedelta(days=183):
+        return
+    prev = (_f(fields[35]) if len(fields) > 35 else 0) or q.price
+    if prev <= 0:
+        return
+    change = night_px - prev
+    q.price = night_px
+    q.prev_close = prev
+    q.change = change
+    q.change_pct = change / prev * 100
+    q.overnight = True
 
 
 def _fetch_us_kline(code: str, period: str, count: int) -> list[list]:
@@ -325,15 +420,13 @@ def _fetch_ext_quotes(codes: list[str]) -> dict[str, Quote]:
     tag_to_code = {_tag(c): c for c in codes}
     url = "https://hq.sinajs.cn/list=" + ",".join(tags)
     try:
-        raw = urllib.request.urlopen(
-            urllib.request.Request(url, headers=US_HEADERS), timeout=10
-        ).read().decode("gbk", errors="ignore")
+        raw = _fetch(url, headers=US_HEADERS)
     except Exception:
         return {}
     results: dict[str, Quote] = {}
     for line in raw.splitlines():
         line = line.strip()
-        if not line.startswith("var hq_str_"):
+        if not line.startswith("var hq_str_") or "=" not in line:
             continue
         head, body = line.split("=", 1)
         tag = head.replace("var hq_str_", "").strip()
@@ -448,6 +541,8 @@ def _fetch_kr_quotes(codes: list[str]) -> dict[str, Quote]:
                 # 指数用英文简称（KOSPI / KOSDAQ）更易读
                 name = d.get("stockExchangeType", {}).get("nameEng") or name
             price = _f(d.get("closePriceRaw"))
+            if price <= 0:
+                continue
             change = _f(d.get("compareToPreviousClosePriceRaw"))
             q = Quote(
                 code="kr" + d.get("itemCode", "").lower(),
@@ -467,13 +562,13 @@ def _fetch_kr_quotes(codes: list[str]) -> dict[str, Quote]:
     return results
 
 
-def fetch_quotes(codes: list[str], retries: int = 2) -> dict[str, Quote]:
+def fetch_quotes(codes: list[str], retries: int = 2) -> dict[str, Snapshot]:
     """批量拉取实时行情，返回 {code: Quote}。网络异常时按批次重试。"""
     codes = [c.strip().lower() for c in codes]
     kr_codes = [c for c in codes if _is_kr(c)]
     us_codes = [c for c in codes if _is_us(c)]
     ext_codes = [c for c in codes if _is_hf(c) or _is_gds(c)]
-    results: dict[str, Quote] = {}
+    results: dict[str, Snapshot] = {}
     if kr_codes:
         results.update(_fetch_kr_quotes(kr_codes))
     if us_codes:
@@ -481,6 +576,9 @@ def fetch_quotes(codes: list[str], retries: int = 2) -> dict[str, Quote]:
     if ext_codes:
         results.update(_fetch_ext_quotes(ext_codes))
     todo = [c for c in codes if not _is_kr(c) and not _is_us(c) and not _is_hf(c) and not _is_gds(c)]
+    if A_VOLUME in codes:
+        # 两市放在同一批请求，兼容单独自选其中一个指数。
+        todo = [*A_INDICES, *(c for c in todo if c != A_VOLUME and c not in A_INDICES)]
     for _ in range(retries):
         failed: list[str] = []
         for i in range(0, len(todo), 60):
@@ -492,14 +590,14 @@ def fetch_quotes(codes: list[str], retries: int = 2) -> dict[str, Quote]:
                 continue
             for line in raw.replace(";", "\n").splitlines():
                 line = line.strip()
-                if not line.startswith("v_"):
+                if not line.startswith("v_") or '="' not in line:
                     continue
                 # 行前缀 v_<market><code> 是权威市场标识，如 v_sh000300（指数与股票代码段相同，不能用代码段反推）
                 key = line[2:].split("=", 1)[0].strip()
                 if not key:
                     continue
                 fields = line.split('="', 1)[1].rstrip('";').split("~")
-                if len(fields) < 40:
+                if len(fields) < 40 or _f(fields[3]) <= 0:
                     continue
                 q = Quote(
                     code=key,
@@ -519,58 +617,152 @@ def fetch_quotes(codes: list[str], retries: int = 2) -> dict[str, Quote]:
         todo = failed
         if not todo:
             break
+    if A_VOLUME in codes:
+        sh, sz = (results.get(c) for c in A_INDICES)
+        if (sh and sz and sh.timestamp and sz.timestamp and sh.time[:8] == sz.time[:8]
+                and min(sh.volume, sz.volume, sh.amount, sz.amount) > 0):
+            prev = _prev_same_time_amount(sh.time[:8], sh.time[8:12])
+            results[A_VOLUME] = MarketVolume(sh, sz, prev)
+        for c in A_INDICES:
+            if c not in codes:
+                results.pop(c, None)
     return results
 
 
+@lru_cache(maxsize=128)
+def _us_tencent_code(code: str) -> str:
+    """历史 K 线需要带交易所后缀的代码，如 usSOXX.OQ。"""
+    raw = _fetch("https://qt.gtimg.cn/q=us" + code[2:].upper())
+    fields = raw.split("~")
+    if len(fields) < 4 or not re.fullmatch(r"[A-Za-z0-9.\-]+", fields[2]):
+        raise ValueError("无腾讯美股代码")
+    return "us" + fields[2]
+
+
 def fetch_kline(code: str, period: str = "day", count: int = 320) -> list[list]:
-    """日/周/月K，返回 [date, open, close, high, low, volume] 列表。"""
+    """日/周/月K 返回 [date, open, close, high, low, volume]，成交量汇总返回 [date, 手数]。"""
+    if code == A_VOLUME:
+        sh, sz = (_tencent_kline(c, period, count) for c in A_INDICES)
+        return _combined_volume(sh, sz, 5)
     if _is_kr(code):
         return _fetch_kr_kline(code, period, count)
     if _is_us(code):
+        try:
+            rows = _tencent_kline(_us_tencent_code(code), period, count)
+            if rows:
+                return rows
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
         return _fetch_us_kline(code, period, count)
     if _is_hf(code):
         return _fetch_hf_kline(code, period, count)
     if _is_gds(code):
         return []
+    return _tencent_kline(code, period, count)
+
+
+@lru_cache(maxsize=8)
+def _yesterday_amount_minutes(today: str) -> dict[str, float]:
+    """上一交易日沪深合计的分时累计成交额 {HHMM: 元}，按日缓存。today 为 yyyymmdd。"""
+    days: dict[str, dict[str, float]] = {}
+    for c in A_INDICES:
+        url = f"https://web.ifzq.gtimg.cn/appstock/app/day/query?code={c}"
+        try:
+            node = json.loads(_fetch(url, "utf-8"))["data"][c]["data"]
+        except (OSError, ValueError, KeyError, TypeError):
+            return {}
+        prev = [d for d in node if d.get("date", "") < today]
+        if not prev:
+            return {}
+        latest = max(prev, key=lambda d: d["date"])
+        days[c] = {r.split()[0]: _f(r.split()[3]) for r in latest["data"] if len(r.split()) >= 4}
+    sh, sz = days.get(A_INDICES[0], {}), days.get(A_INDICES[1], {})
+    return {t: sh[t] + sz[t] for t in sh if t in sz}
+
+
+def _prev_same_time_amount(today: str, hhmm: str) -> float:
+    """上一交易日同一时刻的沪深合计累计成交额（万元），用于放量/缩量对比。"""
+    minutes = _yesterday_amount_minutes(today)
+    valid = [t for t in minutes if t <= hhmm]
+    return minutes[max(valid)] / 1e4 if valid else 0.0  # 元→万元
+
+
+def _tencent_kline(code: str, period: str, count: int) -> list[list]:
+    endpoint = "usfqkline" if _is_us(code) else "fqkline"
     url = (
-        "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get"
+        f"https://web.ifzq.gtimg.cn/appstock/app/{endpoint}/get"
         f"?param={code},{period},,,{count},qfq"
     )
-    payload = json.loads(_fetch(url))["data"]
-    node = payload.get(code, {})
+    node = json.loads(_fetch(url))["data"][code]
     keys = _PERIOD_KEYS.get(period, _PERIOD_KEYS["day"])
     rows = node.get(keys[0]) or node.get(keys[1]) or []
     data = []
     for r in rows:
-        date, open_, close, high, low = r[0], r[1], r[2], r[3], r[4]
-        vol = r[5] if len(r) > 5 else 0
-        data.append([date, float(open_), float(close), float(high), float(low), float(vol)])
+        if not isinstance(r, list) or len(r) < 5:
+            continue
+        prices = [_f(n) for n in r[1:5]]
+        if min(prices) > 0:
+            data.append([r[0], *prices, _f(r[5]) if len(r) > 5 else 0])
+    # 前复权接口有时把 ETF 当日蜡烛舍入到两位小数。同日快照保留三位。
+    if data and period == "day" and decimals(code) == 3:
+        qt = (node.get("qt") or {}).get(code) or []
+        if len(qt) > 34 and str(qt[30])[:8] == data[-1][0].replace("-", ""):
+            prices = [_f(qt[i]) for i in (5, 3, 33, 34)]
+            if min(prices) > 0:
+                data[-1][1:5] = prices
     return data
 
 
 def fetch_minute(code: str) -> tuple[str, list[list]]:
-    """当日分时，返回 (日期, [[时间HHMM, 价格, 成交量, 成交额, 均价], ...])。"""
+    """返回日期与分时数据。普通行是 [HHMM, 价格, 量, 额, 均价]，成交量汇总行是 [HHMM, 累计手数]。"""
+    if code == A_VOLUME:
+        (date, sh), (other, sz) = (_tencent_minute(c) for c in A_INDICES)
+        if not date or date != other:
+            return "", []
+        return date, _combined_volume(sh, sz, 2)
     if _is_kr(code):
         return _fetch_kr_minute(code)
     if _is_us(code):
+        try:
+            date, rows = _tencent_minute("us" + _us_symbol(code))
+            if rows:
+                return date, rows
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
         return _fetch_us_minute(code)
     if _is_hf(code):
         return _fetch_hf_minute(code)
     if _is_gds(code):
         return "", []
-    url = f"https://web.ifzq.gtimg.cn/appstock/app/minute/query?code={code}"
+    return _tencent_minute(code)
+
+
+def _combined_volume(sh: list[list], sz: list[list], col: int) -> list[list]:
+    """仅叠加同一时点的有效量，返回 [时间, 手数]。分时源已是当日累计值。"""
+    by_time = {r[0]: r[col] for r in sz if r[col] > 0}
+    return [[r[0], r[col] + by_time[r[0]]] for r in sh if r[0] in by_time and r[col] > 0]
+
+
+def _tencent_minute(code: str) -> tuple[str, list[list]]:
+    endpoint = "UsMinute" if _is_us(code) else "minute"
+    url = f"https://web.ifzq.gtimg.cn/appstock/app/{endpoint}/query?code={code}"
     node = json.loads(_fetch(url))["data"][code]["data"]
     date = node.get("date", "")
     rows: list[list] = []
-    cum_amt = cum_vol = 0.0
+    # 指数的成交额/成交量无法换算成指数点位。美股接口也不提供成交额。
+    per_share = not code.startswith(("us", "sh000", "sz399", "bj899"))
     for r in node.get("data", []):
-        # 腾讯分时: [时间, 价格, 成交量(手), 成交额(元)]
-        price, vol = float(r[1]), float(r[2])
-        amt = float(r[3])
-        cum_vol += vol
-        cum_amt += amt
-        avg = cum_amt / cum_vol if cum_vol else 0.0
-        rows.append([r[0], price, vol, amt, avg])
+        fields = r.split() if isinstance(r, str) else r
+        if not isinstance(fields, list) or len(fields) < 3:
+            continue
+        stamp = str(fields[0])
+        price, vol = _f(fields[1]), _f(fields[2])
+        if not re.fullmatch(r"(?:[01]\d|2[0-3])[0-5]\d", stamp) or price <= 0:
+            continue
+        amt = _f(fields[3]) if len(fields) > 3 else 0.0
+        # 每行已经是累计量（手）和累计额（元），每手 100 股。
+        avg = amt / (vol * 100) if per_share and vol > 0 and amt > 0 else 0.0
+        rows.append([stamp, price, vol, amt, avg])
     return date, rows
 
 
@@ -629,6 +821,7 @@ def now_str() -> str:
 
 def _f(v: str) -> float:
     try:
-        return float(v)
+        n = float(v)
+        return n if math.isfinite(n) else 0.0
     except (TypeError, ValueError):
         return 0.0

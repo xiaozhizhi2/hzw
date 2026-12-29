@@ -7,15 +7,17 @@ import os
 import random
 
 from PySide6.QtCore import QPoint, QPointF, QRectF, Qt, QTimer, Signal
-from PySide6.QtGui import QColor, QFont, QPainter, QPen
+from PySide6.QtGui import QColor, QFont, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import QMenu, QWidget
 
-from data_api import Quote
+from data_api import A_VOLUME, A_VOLUME_NAME, MarketVolume, Quote, Snapshot, decimals
+from charts import LINE
+from watchlist import save_json
 
 SIZE = 88
-UP = "#e0453c"
-DOWN = "#00a860"
-FLAT = "#8a919e"
+UP = "#ff686b"
+DOWN = "#32cf9a"
+FLAT = "#d3dbe7"
 EPS_CHANGE = 0.0005  # 涨跌额平盘判定阈值（以分为最小单位，仅排除 0 附近误差）
 DEFAULT_OPACITY = 50  # 默认透明度（%）
 DEFAULT_BORDER = True  # 默认显示边框
@@ -28,8 +30,10 @@ def _config_path() -> str:
 
 def _load_config() -> dict:
     try:
-        with open(_config_path(), "r", encoding="utf-8") as f:
+        with open(_config_path(), "r", encoding="utf-8-sig") as f:
             data = json.load(f)
+        if not isinstance(data, dict):
+            raise ValueError("配置格式错误")
         return {
             "opacity": int(data.get("opacity", DEFAULT_OPACITY)),
             "border": bool(data.get("border", DEFAULT_BORDER)),
@@ -45,8 +49,7 @@ def _load_config() -> dict:
 
 def _save_config(cfg: dict) -> None:
     try:
-        with open(_config_path(), "w", encoding="utf-8") as f:
-            json.dump(cfg, f, ensure_ascii=False, indent=2)
+        save_json(_config_path(), cfg)
     except OSError:
         pass
 
@@ -55,12 +58,16 @@ class FloatBall(QWidget):
     """悬浮球。左键单击开/关面板，拖拽移动，滚轮切换自选股，右键菜单。"""
 
     toggled = Signal()
+    spread_requested = Signal()
+    appearance_changed = Signal()
     cycle = Signal(int)  # +1 下一只 / -1 上一只
     quit_requested = Signal()
 
     def __init__(self):
         super().__init__(None)
-        self._quote: Quote | None = None
+        self._quote: Snapshot | None = None
+        self._code = None
+        self._stale = False
         self._pressed, self._moved = False, False
         self._dragging = False
         self._drag_pos = QPoint()
@@ -89,6 +96,8 @@ class FloatBall(QWidget):
         self._menu = QMenu(self)
         act_open = self._menu.addAction("打开/隐藏面板")
         act_open.triggered.connect(self.toggled.emit)
+        self.spread_action = self._menu.addAction("展开 / 收起自选\tAlt+F")
+        self.spread_action.triggered.connect(self.spread_requested.emit)
         self._menu.addSeparator()
 
         # 边框设置：可勾选
@@ -107,7 +116,7 @@ class FloatBall(QWidget):
 
         # 透明度设置：子菜单，可勾选
         self._menu_opacity = self._menu.addMenu("透明度")
-        self._opacity_values = (30, 40, 50, 60, 70, 80, 90)
+        self._opacity_values = (30, 40, 50, 60, 70, 80, 90, 100)
         self._opacity_actions = {}
         for v in self._opacity_values:
             act = self._menu_opacity.addAction(f"{v}%")
@@ -124,37 +133,68 @@ class FloatBall(QWidget):
             "QMenu::item{padding:6px 18px;}"
             "QMenu::item:selected{background:#3a4150;}"
         )
-        self.apply_opacity(self._opacity)
+        self.apply_opacity(self._opacity, save=False)
 
         # 特效动画定时器（约 30ms/帧）
         self._fx_timer = QTimer(self)
         self._fx_timer.setInterval(30)
         self._fx_timer.timeout.connect(self.step_fx)
-        self._fx_timer.start()
 
-    def apply_opacity(self, value: int) -> None:
+    def apply_opacity(self, value: int, save: bool = True) -> None:
         """设置悬浮球透明度（30-100%），同步菜单勾选并持久化。"""
         value = max(30, min(100, value))
         self._opacity = value
         self.setWindowOpacity(value / 100.0)
-        self._persist()
+        self.appearance_changed.emit()
+        if save:
+            self._persist()
         for v, act in self._opacity_actions.items():
             act.setChecked(v == value)
 
     def toggle_border(self, checked: bool) -> None:
         """切换悬浮球边框显示，并持久化。"""
         self._show_border = checked
+        self.appearance_changed.emit()
         self._persist()
         self.update()
+
+    @property
+    def border_visible(self) -> bool:
+        return self._show_border
 
     def toggle_fx(self, checked: bool) -> None:
         """切换涨跌特效（涨=烟花 跌=雨），并持久化。"""
         self._show_fx = checked
         self._persist()
-        if not checked:
-            self._particles_fx.clear()
-            self._particles_rain.clear()
+        self._sync_fx()
         self.update()
+
+    def _sync_fx(self) -> None:
+        animate = (self.isVisible() and self._show_fx and not self._stale
+                   and isinstance(self._quote, Quote) and abs(self._quote.change) > EPS_CHANGE)
+        if animate:
+            if not self._fx_timer.isActive():
+                self._fx_timer.start()
+            return
+        self._fx_timer.stop()
+        self._particles_fx.clear()
+        self._particles_rain.clear()
+        self._fx_dir = 0
+        self._reset_jump()
+
+    def _reset_jump(self):
+        if self._jump_amp and not self._dragging and self._base_pos is not None:
+            self.move(self._base_pos)
+        self._jump_amp = 0.0
+        self._jump_t = 0
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        self._sync_fx()
+
+    def hideEvent(self, event):
+        super().hideEvent(event)
+        self._sync_fx()
 
     def _persist(self) -> None:
         """把透明度/边框/特效设置写入配置文件。"""
@@ -170,7 +210,7 @@ class FloatBall(QWidget):
     def step_fx(self) -> None:
         """推进粒子动画：涨=持续烟花，跌=持续下雨。"""
         self._step_jump()
-        if not self._quote or not self._show_fx:
+        if not isinstance(self._quote, Quote) or not self._show_fx:
             if self._particles_fx or self._particles_rain:
                 self._particles_fx.clear()
                 self._particles_rain.clear()
@@ -292,20 +332,34 @@ class FloatBall(QWidget):
                 QPointF(rp["x"], rp["y"] + rp["len"]),
             )
 
-    def update_quote(self, quote: Quote) -> None:
-        # 与上一次刷新相比，涨跌幅变化超 1% 时触发一次弹跳
-        prev_pct = self._last_pct
-        self._last_pct = quote.change_pct
-        if prev_pct is not None:
-            delta = abs(quote.change_pct - prev_pct)
+    def show_quote(self, code: str | None, quote: Snapshot | None, stale: bool) -> None:
+        if self._code != code or stale:
+            self._last_pct = None
+            self._reset_jump()
+            self._particles_fx.clear()
+            self._particles_rain.clear()
+        self._code, self._quote, self._stale = code, quote, stale
+        if not isinstance(quote, Quote):
+            self._last_pct = None
+            tip = A_VOLUME_NAME if code == A_VOLUME else code or "点击添加自选"
+            self.setToolTip((quote.tooltip if quote else tip) + ("\n未更新" if stale else ""))
+            self._sync_fx()
+            self.update()
+            return
+        # 只比较同一标的的连续有效报价。
+        if self._last_pct is not None:
+            delta = abs(quote.change_pct - self._last_pct)
             if delta > 1.0:
                 self._jump_amp = min(16.0, (delta - 1.0) * 2.0)
                 self._jump_t = 0
-        self._quote = quote
+        self._last_pct = None if stale else quote.change_pct
+        self._sync_fx()
+        n = decimals(quote.code)
+        state = "未更新" if stale else "夜盘" if quote.overnight else ""
         self.setToolTip(
-            f"{quote.name} {quote.code}\n"
-            f"现价 {quote.price:.2f}  涨跌 {quote.change:+.2f} ({quote.change_pct:+.2f}%)\n"
-            f"今开 {quote.open:.2f}  最高 {quote.high:.2f}  最低 {quote.low:.2f}"
+            f"{quote.name} {quote.code}  {state}  {quote.timestamp}\n"
+            f"现价 {quote.price:.{n}f}  涨跌 {quote.change:+.{n}f} ({quote.change_pct:+.2f}%)\n"
+            f"今开 {quote.open:.{n}f}  最高 {quote.high:.{n}f}  最低 {quote.low:.{n}f}"
         )
         self.update()
 
@@ -345,9 +399,13 @@ class FloatBall(QWidget):
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         rect = self.rect().adjusted(3, 3, -3, -3)
         ball_fill = QColor(30, 34, 43, 245)
-        change = self._quote.change if self._quote else 0.0
+        change = self._quote.change if isinstance(self._quote, Quote) else 0.0
         # 涨=红 跌=绿 平盘=暗白
-        color = UP if change > 0 else DOWN if change < 0 else FLAT
+        color = UP if change > EPS_CHANGE else DOWN if change < -EPS_CHANGE else FLAT
+        if self._code == A_VOLUME:
+            color = LINE
+        if self._stale:
+            color = "#f4bf62"
         if self._show_border:
             border_pen = QPen(QColor(color), 2)
         else:
@@ -359,7 +417,8 @@ class FloatBall(QWidget):
             p.drawEllipse(rect)
             p.setPen(QColor("#e8eaed"))
             p.setFont(QFont("Microsoft YaHei", 9))
-            p.drawText(rect, Qt.AlignmentFlag.AlignCenter, "看盘")
+            text = ("暂无报价" if self._stale else "加载中") if self._code else "看盘"
+            p.drawText(rect, Qt.AlignmentFlag.AlignCenter, text)
             p.end()
             return
 
@@ -367,31 +426,43 @@ class FloatBall(QWidget):
         p.setBrush(ball_fill)
         p.drawEllipse(rect)
 
-        font_small = QFont("Microsoft YaHei", 7)
-        font_big = QFont("Microsoft YaHei", 10, QFont.Weight.Bold)
+        if self._particles_rain or self._particles_fx:
+            p.save()
+            clip = QPainterPath()
+            clip.addEllipse(QRectF(rect.adjusted(1, 1, -1, -1)))
+            p.setClipPath(clip)
+            self._draw_fx(p)
+            p.restore()
+        font_small = QFont("Microsoft YaHei UI")
+        font_small.setPixelSize(10)
+        font_big = QFont("Segoe UI")
+        font_big.setBold(True)
+        font_big.setPixelSize(16)
 
         p.setFont(font_small)
         p.setPen(QColor("#e8eaed"))
-        p.drawText(rect.adjusted(2, 6, -2, -rect.height() // 2),
+        p.drawText(rect.adjusted(2, 8, -2, -rect.height() // 2),
                    Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop,
-                   self._quote.short_name)
+                   p.fontMetrics().elidedText(self._quote.short_name, Qt.TextElideMode.ElideRight, 58))
 
         p.setFont(font_big)
+        price = self._quote.primary_text
+        while p.fontMetrics().horizontalAdvance(price) > 72 and font_big.pixelSize() > 10:
+            font_big.setPixelSize(font_big.pixelSize() - 1)
+            p.setFont(font_big)
         p.setPen(QColor(color))
         p.drawText(rect.adjusted(2, rect.height() // 2 - 13, -2, -rect.height() // 2 + 10),
                    Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop,
-                   f"{self._quote.price:.2f}")
+                   price)
 
         p.setFont(font_small)
-        # 涨跌幅文字：涨红、跌绿、平盘白
-        pct_color = UP if self._quote.change > EPS_CHANGE \
-            else DOWN if self._quote.change < -EPS_CHANGE else "#ffffff"
-        p.setPen(QColor(pct_color))
+        # 成交量球下方显示金额，证券报价显示涨跌幅。
+        p.setPen(QColor(color))
         p.drawText(rect.adjusted(2, rect.height() - 26, -2, -8),
                    Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop,
-                   f"{self._quote.change_pct:+.2f}%")
-        self._draw_face(p)
-        self._draw_fx(p)
+                   "未更新" if self._stale else self._quote.secondary_text)
+        if not self._stale and not isinstance(self._quote, MarketVolume):
+            self._draw_face(p)
         p.end()
 
     def _draw_face(self, p: QPainter) -> None:
