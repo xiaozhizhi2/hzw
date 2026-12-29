@@ -7,11 +7,11 @@ import os
 import random
 
 from PySide6.QtCore import QPoint, QPointF, QRectF, Qt, QTimer, Signal
-from PySide6.QtGui import QColor, QFont, QPainter, QPainterPath, QPen
+from PySide6.QtGui import QColor, QFont, QGuiApplication, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import QMenu, QWidget
 
 from data_api import A_VOLUME, A_VOLUME_NAME, MarketVolume, Quote, Snapshot, decimals
-from charts import LINE
+from charts import LINE, change_color
 from watchlist import save_json
 
 SIZE = 88
@@ -35,6 +35,7 @@ def _load_config() -> dict:
         if not isinstance(data, dict):
             raise ValueError("配置格式错误")
         return {
+            **data,
             "opacity": int(data.get("opacity", DEFAULT_OPACITY)),
             "border": bool(data.get("border", DEFAULT_BORDER)),
             "effect": bool(data.get("effect", DEFAULT_EFFECT)),
@@ -79,6 +80,11 @@ class FloatBall(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         self.setFixedSize(SIZE, SIZE)
         cfg = _load_config()
+        self._config = cfg
+        self._save_timer = QTimer(self)
+        self._save_timer.setSingleShot(True)
+        self._save_timer.setInterval(450)
+        self._save_timer.timeout.connect(self._persist)
         self._show_border = cfg["border"]
         self._opacity = cfg["opacity"]
         self._show_fx = cfg["effect"]
@@ -196,15 +202,38 @@ class FloatBall(QWidget):
         super().hideEvent(event)
         self._sync_fx()
 
+    def restore_position(self) -> None:
+        """按逻辑像素恢复位置。原显示器断开时回到主屏右侧。"""
+        xy = self._config.get("position")
+        if (isinstance(xy, list) and len(xy) == 2
+                and all(type(n) is int and abs(n) < 1_000_000 for n in xy)):
+            pos = QPoint(*xy)
+            screen = QGuiApplication.screenAt(pos + self.rect().center())
+            if screen:
+                area = screen.availableGeometry()
+                self.move(max(area.left(), min(pos.x(), area.right() - SIZE + 1)),
+                          max(area.top(), min(pos.y(), area.bottom() - SIZE + 1)))
+                return
+        area = QGuiApplication.primaryScreen().availableGeometry()
+        self.move(area.right() - SIZE - 24, area.center().y() - SIZE // 2)
+
+    @property
+    def saved_code(self) -> str | None:
+        code = self._config.get("active")
+        return code if isinstance(code, str) else None
+
+    def remember_code(self, code: str | None) -> None:
+        self._config["active"] = code
+        self._save_timer.start()  # 连续滚轮切换只写入最后一项。
+
+    def flush_settings(self) -> None:
+        if self._save_timer.isActive():
+            self._persist()
+
     def _persist(self) -> None:
-        """把透明度/边框/特效设置写入配置文件。"""
-        _save_config(
-            {
-                "opacity": self._opacity,
-                "border": self._show_border,
-                "effect": self._show_fx,
-            }
-        )
+        self._save_timer.stop()
+        self._config.update(opacity=self._opacity, border=self._show_border, effect=self._show_fx)
+        _save_config(self._config)
 
     # ------- 涨跌特效粒子引擎 -------
     def step_fx(self) -> None:
@@ -385,6 +414,8 @@ class FloatBall(QWidget):
                 self._base_pos = self.pos()
                 self._jump_t = 0
                 self._jump_amp = 0.0
+                self._config["position"] = [self.x(), self.y()]
+                self._persist()
         self._moved = False
         self._dragging = False
 
@@ -450,7 +481,10 @@ class FloatBall(QWidget):
         while p.fontMetrics().horizontalAdvance(price) > 72 and font_big.pixelSize() > 10:
             font_big.setPixelSize(font_big.pixelSize() - 1)
             p.setFont(font_big)
-        p.setPen(QColor(color))
+        number_color = color
+        if isinstance(self._quote, MarketVolume) and not self._stale and self._quote.volume_change is not None:
+            number_color = change_color(self._quote.volume_change)
+        p.setPen(QColor(number_color))
         p.drawText(rect.adjusted(2, rect.height() // 2 - 13, -2, -rect.height() // 2 + 10),
                    Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop,
                    price)

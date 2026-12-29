@@ -1,5 +1,10 @@
 {
   "opacity": 40,
   "border": true,
-  "effect": true
+  "effect": true,
+  "position": [
+    709,
+    344
+  ],
+  "active": "ussoxx"
 }

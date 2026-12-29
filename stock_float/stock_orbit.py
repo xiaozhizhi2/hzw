@@ -74,6 +74,7 @@ class StockOrbit(QWidget):
         self._codes: list[str] = []
         self._points: list[QPoint] = []
         self._hover = None
+        self._pressed_code = None
         self._size = 80
         self._origin = QPoint()
         self._progress = 0.0
@@ -120,6 +121,9 @@ class StockOrbit(QWidget):
         self._animation.stop()
         self.expanded = False
         self._hover = None
+        self._pressed_code = None
+        self.unsetCursor()
+        self.setToolTip("")
         self._progress = 0.0
         self._codes.clear()
         self._quotes = {}
@@ -161,7 +165,9 @@ class StockOrbit(QWidget):
         if not quotes:
             self._reset()
             return
-        ordered = self._sorted_codes(quotes)
+        # 指针停留时只更新数字，避免按下与抬起之间标的换位。
+        locked = (self._hover or self._pressed_code) and quotes.keys() == self._quotes.keys()
+        ordered = self._codes if locked else self._sorted_codes(quotes)
         if ordered != self._codes:
             # 仅排名变化时重排位置，排名不变只更新数据，避免频繁跳动。
             self._codes = ordered
@@ -172,6 +178,8 @@ class StockOrbit(QWidget):
             if not self.expanded:
                 return
         self._quotes = quotes
+        if self._hover:
+            self._update_tooltip()
         self.update()
 
     def _layout(self):
@@ -204,22 +212,35 @@ class StockOrbit(QWidget):
         if code != self._hover:
             self._hover = code
             self.setCursor(Qt.CursorShape.PointingHandCursor if code else Qt.CursorShape.ArrowCursor)
-            self.setToolTip("")
-            if code:
-                quote, stale = self._quotes[code]
-                name = f"{quote.name}   {code}   {quote.timestamp}" if quote else code
-                if isinstance(quote, MarketVolume):
-                    name = quote.tooltip
-                self.setToolTip(name + ("   未更新" if stale else "") + "\n单击切换到中心")
+            self._update_tooltip()
             self.update()
+
+    def _update_tooltip(self):
+        code = self._hover
+        if not code:
+            self.setToolTip("")
+            return
+        quote, stale = self._quotes[code]
+        name = f"{quote.name}   {code}   {quote.timestamp}" if quote else code
+        if isinstance(quote, MarketVolume):
+            name = quote.tooltip
+        self.setToolTip(name + ("   未更新" if stale else "") + "\n单击切换到中心")
 
     def leaveEvent(self, event):
         self._hover = None
-        self.update()
+        self.unsetCursor()
+        self.setToolTip("")
+        self.refresh()
+
+    def mousePressEvent(self, event):
+        if event.button() == Qt.MouseButton.LeftButton:
+            self._pressed_code = self._hit(event.position())
+            self._hover = self._pressed_code
 
     def mouseReleaseEvent(self, event):
         code = self._hit(event.position())
-        if code and event.button() == Qt.MouseButton.LeftButton:
+        pressed, self._pressed_code = self._pressed_code, None
+        if code and pressed == code and event.button() == Qt.MouseButton.LeftButton:
             QToolTip.hideText()
             self.selected.emit(code)
 
@@ -272,8 +293,12 @@ class StockOrbit(QWidget):
         while p.fontMetrics().horizontalAdvance(price) > 68 and font.pixelSize() > 10:
             font.setPixelSize(font.pixelSize() - 1)
             p.setFont(font)
-        p.setPen(QColor(color))
+        number_color = color
+        if isinstance(q, MarketVolume) and not stale and q.volume_change is not None:
+            number_color = change_color(q.volume_change)
+        p.setPen(QColor(number_color))
         p.drawText(QRectF(-37, -12, 74, 23), Qt.AlignmentFlag.AlignCenter, price)
+        p.setPen(QColor(color))
         font.setFamily("Microsoft YaHei UI")
         font.setPixelSize(11)
         font.setBold(False)

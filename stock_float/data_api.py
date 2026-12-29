@@ -28,7 +28,7 @@ import re
 import time
 import urllib.parse
 import urllib.request
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from typing import Optional
 
@@ -105,12 +105,30 @@ def format_amount(wan: float) -> str:
     return f"{wan:,.0f}万"
 
 
+def volume_pct(current: float, previous: float | None) -> float | None:
+    if not previous or previous <= 0 or current <= 0:
+        return None
+    return round((current - previous) * 100 / previous, 2) or 0.0
+
+
+@dataclass(frozen=True)
+class VolumeTrend:
+    date: str
+    previous_date: str
+    rows: list[tuple[str, float, float | None]]  # 分钟、当日累计手数、上一交易日同期手数
+    amount_delta: float | None  # 同期成交额之差（亿元）
+
+    @property
+    def key(self) -> tuple[str, str]:
+        return self.date, self.rows[-1][0]
+
+
 @dataclass(frozen=True)
 class MarketVolume:
-    """沪深 A 股当日累计量额。没有股价或涨跌幅，不参与涨跌统计。"""
+    """沪深 A 股实时量额与上一交易日同期对比，不参与证券涨跌统计。"""
     sh: Quote
     sz: Quote
-    prev_amount: float = 0.0  # 上一交易日同一时刻沪深合计成交额（万元）
+    trend: VolumeTrend | None = None
     code = A_VOLUME
     name = short_name = A_VOLUME_NAME
 
@@ -127,11 +145,26 @@ class MarketVolume:
         return self.sh.amount + self.sz.amount
 
     @property
+    def trend_key(self) -> tuple[str, str] | None:
+        stamp = min(self.sh.time, self.sz.time)
+        minute = stamp[8:12]
+        if minute < "0930":
+            return None
+        if "1130" < minute < "1300":
+            minute = "1130"
+        return stamp[:8], min(minute, "1500")
+
+    @property
+    def volume_change(self) -> float | None:
+        if not self.trend:
+            return None
+        _, current, previous = self.trend.rows[-1]
+        return volume_pct(current, previous)
+
+    @property
     def primary_text(self) -> str:
-        # 主显示：今日成交额较上一日同一时刻的增减额（亿元），与同花顺"较上一日此时"口径一致。
-        if self.prev_amount > 0:
-            return f"{(self.amount - self.prev_amount) / 1e4:+.0f}亿"
-        return format_amount(self.amount)
+        pct = self.volume_change
+        return f"{pct:+.2f}%" if pct is not None else "—"
 
     @property
     def secondary_text(self) -> str:
@@ -139,8 +172,16 @@ class MarketVolume:
 
     @property
     def tooltip(self) -> str:
+        comparison = "暂无上一交易日同期数据"
+        if self.trend and self.volume_change is not None:
+            stamp, current, previous = self.trend.rows[-1]
+            date = self.trend.previous_date
+            comparison = (f"{stamp[:2]}:{stamp[2:]}  较上个交易日 {date[4:6]}-{date[6:]} 同期  "
+                          f"{self.primary_text}\n当日 {current:,.0f} 手   上日 {previous:,.0f} 手")
+            if self.trend.amount_delta is not None:
+                comparison += f"\n同期成交额变化 {self.trend.amount_delta:+,.2f} 亿元"
         return (f"沪深 A 股（不含北交所）  {self.timestamp}\n"
-                f"成交量 {self.volume:,.0f} 手   成交额 {self.amount / 1e4:,.2f} 亿元\n"
+                f"{comparison}\n最新成交量 {self.volume:,.0f} 手   成交额 {self.amount / 1e4:,.2f} 亿元\n"
                 f"沪市 {format_lots(self.sh.volume)}   深市 {format_lots(self.sz.volume)}")
 
 
@@ -562,7 +603,7 @@ def _fetch_kr_quotes(codes: list[str]) -> dict[str, Quote]:
     return results
 
 
-def fetch_quotes(codes: list[str], retries: int = 2) -> dict[str, Snapshot]:
+def fetch_quotes(codes: list[str], retries: int = 2, *, include_trend: bool = True) -> dict[str, Snapshot]:
     """批量拉取实时行情，返回 {code: Quote}。网络异常时按批次重试。"""
     codes = [c.strip().lower() for c in codes]
     kr_codes = [c for c in codes if _is_kr(c)]
@@ -621,8 +662,13 @@ def fetch_quotes(codes: list[str], retries: int = 2) -> dict[str, Snapshot]:
         sh, sz = (results.get(c) for c in A_INDICES)
         if (sh and sz and sh.timestamp and sz.timestamp and sh.time[:8] == sz.time[:8]
                 and min(sh.volume, sz.volume, sh.amount, sz.amount) > 0):
-            prev = _prev_same_time_amount(sh.time[:8], sh.time[8:12])
-            results[A_VOLUME] = MarketVolume(sh, sz, prev)
+            volume = MarketVolume(sh, sz)
+            if include_trend and volume.trend_key:
+                try:
+                    volume = replace(volume, trend=fetch_volume_trend(*volume.trend_key))
+                except (OSError, ValueError, KeyError, TypeError, IndexError):
+                    pass  # 同期数据失败时仍返回实时成交额。
+            results[A_VOLUME] = volume
         for c in A_INDICES:
             if c not in codes:
                 results.pop(c, None)
@@ -661,30 +707,38 @@ def fetch_kline(code: str, period: str = "day", count: int = 320) -> list[list]:
     return _tencent_kline(code, period, count)
 
 
-@lru_cache(maxsize=8)
-def _yesterday_amount_minutes(today: str) -> dict[str, float]:
-    """上一交易日沪深合计的分时累计成交额 {HHMM: 元}，按日缓存。today 为 yyyymmdd。"""
-    days: dict[str, dict[str, float]] = {}
-    for c in A_INDICES:
-        url = f"https://web.ifzq.gtimg.cn/appstock/app/day/query?code={c}"
-        try:
-            node = json.loads(_fetch(url, "utf-8"))["data"][c]["data"]
-        except (OSError, ValueError, KeyError, TypeError):
-            return {}
-        prev = [d for d in node if d.get("date", "") < today]
-        if not prev:
-            return {}
-        latest = max(prev, key=lambda d: d["date"])
-        days[c] = {r.split()[0]: _f(r.split()[3]) for r in latest["data"] if len(r.split()) >= 4}
-    sh, sz = days.get(A_INDICES[0], {}), days.get(A_INDICES[1], {})
-    return {t: sh[t] + sz[t] for t in sh if t in sz}
+@lru_cache(maxsize=4)
+def fetch_volume_trend(date: str, minute: str) -> VolumeTrend:
+    """两市同一完整分钟的累计量。成功才缓存，行情日期自然跳过休市日。"""
+    histories = []
+    for code in A_INDICES:
+        url = f"https://web.ifzq.gtimg.cn/appstock/app/day/query?code={code}"
+        node = json.loads(_fetch(url, "utf-8"))["data"][code]
+        days = {day["date"]: day for day in node["data"] if re.fullmatch(r"\d{8}", day["date"])}
+        # 分时源最后一行可能是下一分钟的未完成值。排除整分钟切换时的旧快照。
+        stamp = node["qt"][code][30]
+        if date not in days or stamp[:8] != date or stamp[8:12] < minute:
+            raise ValueError("分时数据尚未更新到目标分钟")
+        previous = max((d for d in days if d < date), default="")
+        histories.append((previous, days))
 
+    (prev_sh, sh), (prev_sz, sz) = histories
+    if not prev_sh or prev_sh != prev_sz:
+        raise ValueError("两市上一交易日缺失或不一致")
 
-def _prev_same_time_amount(today: str, hhmm: str) -> float:
-    """上一交易日同一时刻的沪深合计累计成交额（万元），用于放量/缩量对比。"""
-    minutes = _yesterday_amount_minutes(today)
-    valid = [t for t in minutes if t <= hhmm]
-    return minutes[max(valid)] / 1e4 if valid else 0.0  # 元→万元
+    def totals(day):
+        left, right = (_minute_rows(code, days[day]) for code, days in zip(A_INDICES, (sh, sz)))
+        volumes = dict(_combined_volume(left, right, 2))
+        amounts = dict(_combined_volume(left, right, 3))
+        if minute not in volumes:
+            raise ValueError("缺少同期成交量")
+        return volumes, amounts.get(minute)
+
+    current, amount = totals(date)
+    previous, prior_amount = totals(prev_sh)
+    rows = [(t, current[t], previous.get(t)) for t in sorted(current) if t <= minute]
+    delta = (amount - prior_amount) / 1e8 if amount and prior_amount else None
+    return VolumeTrend(date, prev_sh, rows, delta)
 
 
 def _tencent_kline(code: str, period: str, count: int) -> list[list]:
@@ -747,7 +801,10 @@ def _tencent_minute(code: str) -> tuple[str, list[list]]:
     endpoint = "UsMinute" if _is_us(code) else "minute"
     url = f"https://web.ifzq.gtimg.cn/appstock/app/{endpoint}/query?code={code}"
     node = json.loads(_fetch(url))["data"][code]["data"]
-    date = node.get("date", "")
+    return node.get("date", ""), _minute_rows(code, node)
+
+
+def _minute_rows(code: str, node: dict) -> list[list]:
     rows: list[list] = []
     # 指数的成交额/成交量无法换算成指数点位。美股接口也不提供成交额。
     per_share = not code.startswith(("us", "sh000", "sz399", "bj899"))
@@ -763,7 +820,7 @@ def _tencent_minute(code: str) -> tuple[str, list[list]]:
         # 每行已经是累计量（手）和累计额（元），每手 100 股。
         avg = amt / (vol * 100) if per_share and vol > 0 and amt > 0 else 0.0
         rows.append([stamp, price, vol, amt, avg])
-    return date, rows
+    return rows
 
 
 def _fetch_kr_kline(code: str, period: str, count: int) -> list[list]:

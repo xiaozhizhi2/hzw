@@ -43,14 +43,63 @@ class FeedTests(unittest.TestCase):
         sh = self.index_line("sh000002", 210000000, 32000000, "20261228133009")
         sz = self.index_line("sz399107", 300000000, 70000000, "20261228133006")
         with patch.object(api, "_fetch", return_value=sh + sz) as fetch:
-            result = api.fetch_quotes(["sh000002", api.A_VOLUME])
+            result = api.fetch_quotes(["sh000002", api.A_VOLUME], include_trend=False)
             fetch.assert_called_once_with("https://qt.gtimg.cn/q=sh000002,sz399107")
             self.assertEqual(set(result), {"sh000002", api.A_VOLUME})
             total = result[api.A_VOLUME]
-            self.assertEqual((total.primary_text, total.secondary_text), ("5.100亿手", "1.020万亿"))
+            self.assertEqual((total.primary_text, total.secondary_text), ("—", "1.020万亿"))
+            self.assertEqual(total.volume, 510000000)
             self.assertEqual(total.timestamp, "12-28 13:30:06")
             self.assertEqual(api.format_amount(60789000), "6078.9亿")
             self.assertEqual(api.normalize_code("A 股成交量"), api.A_VOLUME)
+
+    @staticmethod
+    def history(code, lots, prior, previous_date="20261225"):
+        days = [
+            {"date": "20261224", "data": ["1030 3000 1 5"]},
+            {"date": "20261228", "data": [f"1030 3000 {lots} 450000000", "1031 3000 9999 600000000"]},
+            {"date": previous_date, "data": [f"1030 3000 {prior} 500000000"]},
+        ]
+        qt = {code: [""] * 30 + ["20261228103030"]}
+        return json.dumps({"data": {code: {"qt": qt, "data": days}}})
+
+    def test_volume_compares_lots_at_complete_minute_and_caches_success(self):
+        api.fetch_volume_trend.cache_clear()
+        self.addCleanup(api.fetch_volume_trend.cache_clear)
+        sh, sz = api.A_INDICES
+        raw = self.index_line(sh, 400, 60, "20261228103102") + self.index_line(sz, 450, 65, "20261228103057")
+        with patch.object(api, "_fetch", side_effect=[
+                raw, self.history(sh, 130, 100), self.history(sz, 170, 140), raw]) as fetch:
+            q = api.fetch_quotes([api.A_VOLUME])[api.A_VOLUME]
+            self.assertEqual(q.primary_text, "+25.00%")
+            self.assertEqual(q.trend.amount_delta, -1)
+            self.assertEqual(q.trend.previous_date, "20261225")
+            self.assertEqual(q.trend.rows, [("1030", 300, 240)])
+            self.assertEqual(api.fetch_quotes([api.A_VOLUME])[api.A_VOLUME].trend, q.trend)
+            self.assertEqual(fetch.call_count, 4)
+        self.assertIsNone(api.volume_pct(10, 0))
+        self.assertEqual(api.volume_pct(10, 20), -50)
+        self.assertEqual(api.volume_pct(20, 20), 0)
+
+    def test_volume_history_mismatch_and_transient_errors_do_not_poison_cache(self):
+        api.fetch_volume_trend.cache_clear()
+        self.addCleanup(api.fetch_volume_trend.cache_clear)
+        sh, sz = api.A_INDICES
+        history = self.history(sh, 10, 20)
+        with patch.object(api, "_fetch", side_effect=[
+                TimeoutError(), history, self.history(sz, 20, 25, "20261223"),
+                history, self.history(sz, 20, 0), history, self.history(sz, 20, 25)]):
+            for error in (TimeoutError, ValueError, ValueError):
+                with self.assertRaises(error):
+                    api.fetch_volume_trend("20261228", "1030")
+            trend = api.fetch_volume_trend("20261228", "1030")
+            self.assertEqual(trend.rows, [("1030", 30, 45)])
+
+    def test_volume_lunch_break_and_close(self):
+        q = api.MarketVolume(quote("sh000002"), quote("sz399107"))
+        for stamp, expected in [("092500", None), ("120000", "1130"), ("161505", "1500")]:
+            q.sh.time = q.sz.time = "20261228" + stamp
+            self.assertEqual(q.trend_key, ("20261228", expected) if expected else None)
 
     def test_missing_or_mixed_day_never_returns_partial_total(self):
         sh = self.index_line("sh000002", 100, 200, "20261228133009")
@@ -267,6 +316,14 @@ class PanelTests(unittest.TestCase):
         panel._on_batch([A], {A: quote(A)})
         self.assertFalse(panel._stale)
 
+    def test_repeat_quotes_skip_repaint_but_stale_recovery_notifies(self):
+        changed = Mock()
+        self.panel.watch_changed.connect(changed)
+        for data in ({A: quote(A)}, {A: quote(A)}, {}, {}, {A: quote(A)}):
+            self.panel._on_batch([A], data)
+        self.assertEqual(changed.call_count, 3)
+        self.assertNotIn(A, self.panel._stale)
+
     def test_ball_switch_stale_and_clear(self):
         ball = FloatBall()
         self.addCleanup(ball.deleteLater)
@@ -314,10 +371,12 @@ class PanelTests(unittest.TestCase):
         panel = self.panel
         panel._search.setText("A股成交量")
         panel._on_add()
-        volume = api.MarketVolume(quote("sh000002"), quote("sz399107"))
+        trend = api.VolumeTrend("20261228", "20261225", [("1030", 24, 32)], 13.4)
+        volume = api.MarketVolume(quote("sh000002"), quote("sz399107"), trend)
         panel._on_batch([api.A_VOLUME], {api.A_VOLUME: volume})
-        self.assertEqual(panel._price.text(), "24手")
+        self.assertEqual(panel._price.text(), "-25.00%")
         self.assertIn("20万元", panel._change.text())
+        self.assertIn("+13.4亿", panel._amount_delta.text())
         self.assertIn("平 0", panel._breadth.text())
         self.assertIn("已刷新", panel._connection.text())
         panel.set_active(A)
@@ -328,7 +387,12 @@ class PanelTests(unittest.TestCase):
         self.assertIs(ball._quote, volume)
         self.assertFalse(ball._fx_timer.isActive())
         self.assertIn("24 手", ball.toolTip())
+        self.assertIn("12-25", ball.toolTip())
         self.assertEqual(panel._tabs.tabText(1), "日量")
+        panel._chart.set_data(trend.date, trend.rows)
+        self.assertEqual(panel._chart._lines["上日同期"][0], [32])
+        self.assertGreater(panel._chart._high, 32)
+        self.assertFalse(panel._chart.grab().isNull())
         for i in range(4):
             panel._tabs.setCurrentIndex(i)
             panel._chart.set_data("20261228", [["0930" if not i else "2026-12-28", 24]])
@@ -342,6 +406,85 @@ class PanelTests(unittest.TestCase):
         self.assertEqual(panel._metric_titles[0].text(), "今开")
         self.assertEqual(self.watch.codes, [A, B])
         ball.hide()
+
+    def test_slow_history_never_holds_current_quotes_or_replaces_removed_volume(self):
+        release = threading.Event()
+        started = threading.Event()
+        volume = api.MarketVolume(quote("sh000002"), quote("sz399107"))
+        trend = api.VolumeTrend("20261228", "20261225", [("1030", 24, 32)], 13.4)
+
+        def delayed(*_):
+            started.set()
+            release.wait(3)
+            return trend
+
+        self.panel._add_direct(api.A_VOLUME)
+        with patch.object(api, "fetch_quotes", return_value={A: quote(A), B: quote(B), api.A_VOLUME: volume}), \
+                patch.object(api, "fetch_volume_trend", side_effect=delayed):
+            try:
+                self.panel.start()
+                self.wait_for(started.is_set)
+                self.assertIn(A, self.panel._quotes)
+                self.assertIn("20万元", self.panel._change.text())
+                self.panel._remove_code(api.A_VOLUME)
+                release.set()
+                self.wait_for(lambda: not self.panel.loader._trend_busy)
+                self.assertNotIn(api.A_VOLUME, self.panel._quotes)
+            finally:
+                release.set()
+                self.panel.shutdown()
+
+    def test_same_minute_shares_history_with_chart(self):
+        panel = self.panel
+        panel._add_direct(api.A_VOLUME)
+        volume = api.MarketVolume(quote("sh000002"), quote("sz399107"))
+        trend = api.VolumeTrend("20261228", "20261225", [("1030", 24, 32)], 13.4)
+        with patch.object(api, "fetch_quotes", side_effect=lambda *a, **kw: {api.A_VOLUME: volume}), \
+                patch.object(api, "fetch_volume_trend", return_value=trend) as fetch, \
+                patch.object(api, "fetch_minute") as minute:
+            panel.start()
+            panel.show()
+            self.wait_for(lambda: panel._chart.rows == trend.rows)
+            panel.refresh()
+            self.wait_for(lambda: not panel.loader._busy)
+            self.assertEqual(panel._price.text(), "-25.00%")
+            minute.assert_not_called()
+            fetch.assert_called_once_with("20261228", "1030")
+            panel.shutdown()
+
+    def test_pressed_orbit_keeps_rank_but_updates_quote(self):
+        self.panel._add_direct("ussoxx")
+        self.panel.set_active(A)
+        ball, orbit = self.make_orbit()
+        orbit.toggle()
+        self.wait_for(lambda: orbit._progress == 1)
+        pos = orbit._points[0]
+        QTest.mousePress(orbit, Qt.MouseButton.LeftButton, pos=pos)
+        self.panel._on_batch(["ussoxx"], {"ussoxx": quote("ussoxx", 2.0)})
+        self.assertEqual(orbit._codes[0], B)
+        self.assertEqual(orbit._quotes["ussoxx"][0].price, 2.0)
+        QTest.mouseRelease(orbit, Qt.MouseButton.LeftButton, pos=pos)
+        self.assertEqual(ball._code, B)
+        self.assertEqual(orbit._codes[0], "ussoxx")
+        ball.hide()
+
+    def test_restore_settings_and_disconnected_screen(self):
+        with tempfile.TemporaryDirectory() as tmp, patch("float_ball._config_path", return_value=tmp + "/cfg"):
+            path = Path(tmp) / "cfg"
+            path.write_text('{"position": [123, 123], "opacity": 60, "active": "avol"}', encoding="utf-8")
+            ball = FloatBall()
+            self.addCleanup(ball.deleteLater)
+            ball.restore_position()
+            self.assertEqual(ball.pos(), QPoint(123, 123))
+            self.assertEqual(ball.saved_code, "avol")
+            ball.remember_code(A)
+            ball.remember_code(B)
+            ball.flush_settings()
+            cfg = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual((cfg["active"], cfg["opacity"], cfg["position"]), (B, 60, [123, 123]))
+            ball._config["position"] = [-50000, 45000]
+            ball.restore_position()
+            self.assertTrue(self.app.primaryScreen().availableGeometry().contains(ball.geometry()))
 
     def test_expand_select_update_and_collapse(self):
         self.panel._add_direct("ussoxx")

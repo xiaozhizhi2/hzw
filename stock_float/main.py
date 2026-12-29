@@ -12,7 +12,7 @@ from PySide6.QtCore import QAbstractNativeEventFilter
 from PySide6.QtGui import QFont
 from PySide6.QtWidgets import QApplication
 
-from float_ball import SIZE, FloatBall
+from float_ball import FloatBall
 from main_panel import MainPanel
 from stock_orbit import StockOrbit
 from watchlist import Watchlist
@@ -127,6 +127,10 @@ def main() -> int:
     ball.quit_requested.connect(app.quit)
 
     panel.quote_changed.connect(ball.show_quote)
+    if ball.saved_code in watchlist.codes:
+        panel.set_active(ball.saved_code)
+    panel.active_changed.connect(ball.remember_code)
+    app.aboutToQuit.connect(ball.flush_settings)
 
     # 由系统过滤按住不放的重复消息，允许连续按两次反向播放动画。
     user32 = ctypes.windll.user32
@@ -154,9 +158,7 @@ def main() -> int:
 
     app.aboutToQuit.connect(unregister_hotkeys)
 
-    # 初始布局：悬浮球贴右缘
-    screen = app.primaryScreen().availableGeometry()
-    ball.move(screen.right() - SIZE - 24, screen.height() // 2 - SIZE // 2)
+    ball.restore_position()
     # 隐藏状态重启时仍可用 Alt+D 唤出。热键不可用时保留可见入口。
     if "--hidden" not in sys.argv or HOTKEY_TOGGLE not in registered:
         ball.show()

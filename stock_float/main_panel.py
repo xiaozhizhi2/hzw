@@ -83,7 +83,7 @@ class MainPanel(QMainWindow):
         for name, code in QUICK:
             button = QPushButton(name)
             if code == A_VOLUME:
-                button.setToolTip("沪深 A 股累计成交量、成交额（不含北交所）")
+                button.setToolTip("沪深 A 股成交量较上一交易日同期的变化，另显示实时成交额")
             button.clicked.connect(lambda _=False, c=code: self._add_direct(c))
             toolbar.addWidget(button)
         layout.addLayout(toolbar)
@@ -99,6 +99,7 @@ class MainPanel(QMainWindow):
         watch.setSpacing(0)
         summary = QHBoxLayout()
         summary.setContentsMargins(13, 11, 13, 11)
+        summary.setSpacing(6)
         self._count = _label("", "section")
         summary.addWidget(self._count)
         ths = QPushButton("导入同花顺")
@@ -160,6 +161,8 @@ class MainPanel(QMainWindow):
         self._change = _label("", "change")
         prices.addWidget(self._price)
         prices.addWidget(self._change)
+        self._amount_delta = _label()
+        prices.addWidget(self._amount_delta)
         prices.addStretch()
         detail.addLayout(prices)
         metrics = QHBoxLayout()
@@ -385,20 +388,27 @@ class MainPanel(QMainWindow):
         self._on_batch(self.watchlist.codes, quotes)
 
     def _on_batch(self, codes, quotes) -> None:
+        changed = set()
         for code in codes:
             if code not in self._rows:
                 continue
             q = quotes.get(code)
             if q is None:
+                if code in self._stale:
+                    continue
                 self._stale.add(code)
             else:
+                if code not in self._stale and self._quotes.get(code) == q:
+                    continue
                 self._stale.discard(code)
                 self._quotes[code] = q
+            changed.add(code)
             self._update_row(code)
-        if self._active in codes:
+        if self._active in changed:
             self._update_active()
         self._summary()
-        self.watch_changed.emit()
+        if changed:
+            self.watch_changed.emit()
 
     def surrounding_quotes(self) -> dict[str, tuple[data_api.Snapshot | None, bool]]:
         """外围球直接复用当前自选行情，包含加载中和本轮未更新的标的。"""
@@ -488,7 +498,7 @@ class MainPanel(QMainWindow):
         name = A_VOLUME_NAME if volume else q.name if q else "等待报价" if code else "暂无自选"
         self._name.setText(self._name.fontMetrics().elidedText(name, Qt.TextElideMode.ElideRight, 188))
         self._name.setToolTip(name)
-        self._code.setText("沪深合计" if volume else code or "")
+        self._code.setText("沪深 · 较上日同期" if volume else code or "")
         self._code.setToolTip("上证 A 股指数 + 深证 A 股指数，不含北交所" if volume else "")
         stamp = q.timestamp if q else ""
         night = isinstance(q, data_api.Quote) and q.overnight
@@ -500,10 +510,11 @@ class MainPanel(QMainWindow):
         self._price.setToolTip(q.tooltip if isinstance(q, MarketVolume) else "")
         titles = ("沪市", "", "深市", "") if volume else METRICS
         values = ["—"] * 4
-        change, color = "", MUTED
+        change, color, delta = "", MUTED, None
         if isinstance(q, MarketVolume):
             change = f"成交额  {q.secondary_text}元"
             color = LINE
+            delta = q.trend.amount_delta if q.trend else None
             values = [v for part in (q.sh, q.sz)
                       for v in (data_api.format_lots(part.volume), data_api.format_amount(part.amount) + "元")]
         elif q:
@@ -512,8 +523,14 @@ class MainPanel(QMainWindow):
             color = change_color(q.change)
             values = [f"{v:.{n}f}" if v > 0 else "—" for v in (q.open, q.high, q.low, q.prev_close)]
         self._change.setText(change)
-        for widget in (self._price, self._change):
-            widget.setStyleSheet(f"color:{MUTED if stale else color}")
+        self._change.setStyleSheet(f"color:{MUTED if stale else color}")
+        if isinstance(q, MarketVolume) and q.volume_change is not None:
+            color = change_color(q.volume_change)
+        self._price.setStyleSheet(f"color:{MUTED if stale else color}")
+        self._amount_delta.setVisible(delta is not None)
+        if delta is not None:
+            self._amount_delta.setText(f"同期 {delta:+.1f}亿")
+            self._amount_delta.setStyleSheet(f"color:{MUTED if stale else change_color(delta)}")
         for title, text, label, value in zip(self._metric_titles, titles, self._metrics, values):
             title.setText(text)
             title.setVisible(bool(text))

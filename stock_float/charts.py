@@ -5,7 +5,7 @@ from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QColor, QFont, QLinearGradient, QPainter, QPainterPath, QPen
 from PySide6.QtWidgets import QWidget
 
-from data_api import A_VOLUME, decimals, format_lots
+from data_api import A_VOLUME, decimals, format_lots, volume_pct
 
 UP = "#ff686b"
 DOWN = "#32cf9a"
@@ -57,6 +57,7 @@ class MarketChart(QWidget):
         self._digits = decimals(code)
         self._minute = period == "minute"
         self._volume_only = code == A_VOLUME
+        self._compare = self._volume_only and self._minute
         self._line_chart = self._minute or self._volume_only
         self._date = ""
         self.rows = []
@@ -75,8 +76,12 @@ class MarketChart(QWidget):
         self._cursor = None
         if self._volume_only:
             lots = [r[1] for r in rows]
-            self._lines = {"累计成交量" if self._minute else "成交量": (lots, LINE)}
+            self._lines = {"当日" if self._minute else "成交量": (lots, LINE)}
             low, high = 0, max(lots)
+            if self._compare:
+                prior = [r[2] if len(r) > 2 else None for r in rows]
+                self._lines["上日同期"] = (prior, GOLD)
+                high = max(high, max(v or 0 for v in prior))
         elif self._minute:
             self._lines = {"价格": ([r[1] for r in rows], LINE)}
             avg = [r[4] if r[4] > 0 else None for r in rows]
@@ -132,10 +137,10 @@ class MarketChart(QWidget):
                 return format_lots(n)
             return f"{n:.{self._digits}f}"
 
-        side = max(51, p.fontMetrics().horizontalAdvance(fmt(self._high)) + 12)
+        side = max(88 if self._volume_only else 51, p.fontMetrics().horizontalAdvance(fmt(self._high)) + 12)
         bottom = height - 31
         right = width - side
-        top = 43 if self._line_chart else 65
+        top = 43 if self._line_chart and not self._compare else 65
         floor = bottom if self._line_chart else bottom - max(48, int(height * .2))
         self._plot = QRectF(10, top, right - 10, bottom - top)
         step = self._plot.width() / len(self.rows)
@@ -195,7 +200,10 @@ class MarketChart(QWidget):
                         started = True
                     else:
                         path.lineTo(x(i), y(value))
-            if title == "价格" or self._volume_only:
+                else:
+                    started = False
+            filled = title == "价格" or (self._volume_only and title != "上日同期")
+            if filled:
                 area = QPainterPath(path)
                 area.lineTo(x(len(values) - 1), floor)
                 area.lineTo(x(0), floor)
@@ -203,7 +211,8 @@ class MarketChart(QWidget):
                 gradient.setColorAt(0, QColor(61, 158, 255, 60))
                 gradient.setColorAt(1, QColor(61, 158, 255, 3))
                 p.fillPath(area, gradient)
-            p.setPen(QPen(QColor(color), 1.7 if title == "价格" or self._volume_only else 1.2))
+            style = Qt.PenStyle.DashLine if title == "上日同期" else Qt.PenStyle.SolidLine
+            p.setPen(QPen(QColor(color), 1.7 if filled else 1.3, style))
             p.drawPath(path)
 
         # 固定的读数区避免工具提示遮住当前蜡烛。
@@ -217,6 +226,12 @@ class MarketChart(QWidget):
             text = f"{day}  {row[0][:2]}:{row[0][2:]}"
             label(QRectF(offset, 2, 135, 22), text, NEUTRAL)
             offset += p.fontMetrics().horizontalAdvance(text) + 16
+            if self._compare:
+                pct = volume_pct(row[1], row[2] if len(row) > 2 else None)
+                text = f"较上日同期 {pct:+.2f}%" if pct is not None else "暂无同期数据"
+                label(QRectF(offset, 2, width - offset, 22), text,
+                      change_color(pct) if pct is not None else MUTED)
+                offset = 9
         elif self._volume_only:
             label(QRectF(offset, 2, 104, 22), row[0], NEUTRAL)
             offset += 104
@@ -229,7 +244,7 @@ class MarketChart(QWidget):
             if values[index] is not None:
                 text = f"{name} {fmt(values[index])}"
                 size = p.fontMetrics().horizontalAdvance(text)
-                label(QRectF(offset, 2 if self._line_chart else 26, size + 4, 22), text, color)
+                label(QRectF(offset, top - 40, size + 4, 22), text, color)
                 offset += size + 16
 
         xx, yy = x(index), y(row[1 if self._line_chart else 2])
