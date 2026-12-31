@@ -16,7 +16,7 @@ from charts import GOLD, LINE, MUTED, NEUTRAL, MarketChart, change_color
 from data_api import A_VOLUME, A_VOLUME_NAME, MarketVolume
 from refresh import QUOTE_MS, MarketLoader
 import ths_sync
-from watchlist import Watchlist, supermind_codes
+from watchlist import Watchlist
 
 PERIODS = [("minute", "分时"), ("day", "日 K"), ("week", "周 K"), ("month", "月 K")]
 QUICK = [("上证指数", "sh000001"), ("深证成指", "sz399001"),
@@ -102,10 +102,6 @@ class MainPanel(QMainWindow):
         summary.setSpacing(6)
         self._count = _label("", "section")
         summary.addWidget(self._count)
-        ths = QPushButton("导入同花顺")
-        ths.setObjectName("refresh")
-        ths.clicked.connect(self._open_supermind)
-        summary.addWidget(ths)
         pc = QPushButton("PC同步")
         pc.setObjectName("refresh")
         pc.setToolTip("与同花顺PC客户端自选股合并去重，只增不减")
@@ -210,61 +206,6 @@ class MainPanel(QMainWindow):
     def update_status(self, text: str) -> None:
         self._status.setText(text)
         self._message_timer.start(3500)
-
-    def _open_supermind(self):
-        dialog = QDialog(self)
-        dialog.setWindowTitle("从同花顺 SuperMind 导入自选")
-        dialog.resize(520, 315)
-        layout = QVBoxLayout(dialog)
-        layout.addWidget(_label("在 SuperMind 的研究环境中运行查询代码，仅查询“我的自选”。", "metric"))
-        actions = QHBoxLayout()
-        copy = QPushButton("复制只读查询代码")
-        visit = QPushButton("打开 SuperMind 官网")
-        actions.addWidget(copy)
-        actions.addWidget(visit)
-        layout.addLayout(actions)
-        result = QPlainTextEdit()
-        result.setPlaceholderText("粘贴查询输出的 JSON，不要输入密码、验证码或密钥")
-        layout.addWidget(result)
-        preview = _label("导入前自动备份当前自选，不修改同花顺账号。")
-        preview.setWordWrap(True)
-        layout.addWidget(preview)
-        apply = QPushButton("替换本地自选")
-        apply.setEnabled(False)
-        layout.addWidget(apply)
-
-        def copy_query():
-            script = Path(__file__).with_name("supermind_export.py")
-            try:
-                QApplication.clipboard().setText(script.read_text(encoding="utf-8"))
-                copy.setText("已复制查询代码")
-            except OSError:
-                preview.setText("无法读取 supermind_export.py")
-
-        def validate():
-            try:
-                codes = supermind_codes(result.toPlainText())
-            except ValueError as exc:
-                preview.setText(str(exc))
-                apply.setEnabled(False)
-                return
-            preview.setText(f"共 {len(codes)} 只 · 将自动备份原自选。前几项为 " + "、".join(codes[:4]))
-            apply.setEnabled(True)
-
-        def import_result():
-            try:
-                self.import_supermind(result.toPlainText())
-            except (OSError, ValueError) as exc:
-                preview.setText(f"导入失败，原列表已保留。{exc}")
-                return
-            dialog.accept()
-
-        copy.clicked.connect(copy_query)
-        visit.clicked.connect(lambda: QDesktopServices.openUrl(QUrl("https://quant.10jqka.com.cn/")))
-        result.textChanged.connect(validate)
-        apply.clicked.connect(import_result)
-        dialog.exec()
-        dialog.deleteLater()
 
     def import_supermind(self, text: str):
         if not self.watchlist.import_supermind(text):
